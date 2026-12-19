@@ -1,0 +1,2343 @@
+{
+  "hailbytes": [
+    {
+      "docId": "hb-policy-acceptable-use-policy",
+      "docTitle": "Acceptable Use Policy",
+      "sourcePath": "policies/01-governance/acceptable_use_policy.md",
+      "domain": "01-governance",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "This policy establishes guidelines for the appropriate use of the Organization's information technology resources to protect our business operations and maintain security posture.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "This policy applies to all employees, contractors, and third parties who access company IT resources.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Policy Statements — Authorized Use",
+          "rawHeading": "1.1 Authorized Use *(NIST CSF: PR.AA-01, PR.AA-03)*",
+          "content": "- IT resources are provided for business purposes and limited personal use\n- Users must authenticate using assigned credentials only\n- Access rights are granted based on job responsibilities and principle of least privilege",
+          "nistTags": "PR.AA-01,PR.AA-03"
+        },
+        {
+          "sectionTitle": "Policy Statements — Prohibited Activities",
+          "rawHeading": "1.2 Prohibited Activities *(NIST CSF: PR.AA-05, DE.CM-01)*",
+          "content": "- Installing unauthorized software or hardware\n- Accessing, copying, or transmitting confidential information without authorization\n- Using company resources for illegal activities or personal commercial purposes\n- Attempting to bypass security controls or monitoring systems\n- Sharing login credentials or allowing unauthorized access",
+          "nistTags": "PR.AA-05,DE.CM-01"
+        },
+        {
+          "sectionTitle": "Policy Statements — Internet and Email Usage",
+          "rawHeading": "1.3 Internet and Email Usage *(NIST CSF: PR.AT-01, DE.AE-02)*",
+          "content": "- Exercise caution when downloading files or clicking links\n- Report suspicious emails or websites immediately\n- Personal use should be minimal and not interfere with work duties\n- No accessing inappropriate content as defined by company standards",
+          "nistTags": "PR.AT-01,DE.AE-02"
+        },
+        {
+          "sectionTitle": "Policy Statements — Data Protection",
+          "rawHeading": "1.4 Data Protection *(NIST CSF: PR.DS-01, PR.DS-05)*",
+          "content": "- Sensitive data must be handled according to data classification policies\n- Data should only be stored in approved locations\n- Personal devices used for work must comply with security requirements",
+          "nistTags": "PR.DS-01,PR.DS-05"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Violations may result in disciplinary action up to and including termination and legal action.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: PR.AA (Access Control), PR.AT (Awareness and Training), DE.CM (Security Continuous Monitoring)",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-ai-usage-governance-policy",
+      "docTitle": "Artificial Intelligence Usage and Governance Policy",
+      "sourcePath": "policies/01-governance/ai_usage_governance_policy.md",
+      "domain": "01-governance",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish requirements for the responsible, secure, and ethical use of artificial intelligence (AI) tools, large language models (LLMs), AI agents, and AI-integrated software at the Organization, including emerging technologies such as Model Context Protocol (MCP) servers and autonomous AI agent frameworks.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all the Organization employees, contractors, and third parties who use, develop, deploy, or integrate AI tools in the course of work. Covered technologies include but are not limited to:\n- AI assistant tools (e.g., ChatGPT, Claude, Microsoft Copilot, Gemini)\n- AI-powered code generation tools (e.g., GitHub Copilot, Cursor, Tabnine)\n- AI agent frameworks and orchestration platforms\n- Model Context Protocol (MCP) servers and AI tool integrations\n- AI features embedded in approved business software (e.g., CRM, HR, productivity suites)\n- Internally developed or fine-tuned AI models\n\n---",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "AI Tool Governance — Approved AI Tools",
+          "rawHeading": "1.1 Approved AI Tools *(NIST CSF: ID.AM-02, GV.PO-01)*",
+          "content": "- [IT Contact] maintains a register of approved AI tools, including permitted use cases and data classification limits for each tool\n- Employees must not use unapproved AI tools to process the Organization data — this is a shadow IT violation (see Acceptable Use Policy)\n- Requests for new AI tools must be submitted to [IT Contact] and reviewed within 10 business days\n- Approval evaluation criteria include: data handling and retention practices, vendor security posture, privacy policy, compliance certifications, and contractual data protection commitments\n- The AI tool register must be reviewed and updated quarterly",
+          "nistTags": "ID.AM-02,GV.PO-01"
+        },
+        {
+          "sectionTitle": "AI Tool Governance — Data Classification Limits for AI Tools",
+          "rawHeading": "1.2 Data Classification Limits for AI Tools *(NIST CSF: PR.DS-01, PR.DS-05)*",
+          "content": "Unless a tool has been explicitly approved for higher-classification data:\n\n| Data Classification | Permitted in AI Tools |\n|--------------------|-----------------------|\n| Public | Permitted in approved tools |\n| Internal | Permitted in approved tools with data residency confirmed |\n| Confidential | Requires explicit approval from [Security Officer]; must use enterprise/private deployment or confirm no training use |\n| Restricted | **Prohibited** — must not be entered into any AI tool without written authorization from [Security Officer] and legal review |\n\nEmployees must treat AI chat interfaces as potentially persistent and logged — never enter data you would not want stored on a third-party server.",
+          "nistTags": "PR.DS-01,PR.DS-05"
+        },
+        {
+          "sectionTitle": "AI Tool Governance — Prohibited AI Uses",
+          "rawHeading": "1.3 Prohibited AI Uses *(NIST CSF: GV.PO-01, PR.DS-05)*",
+          "content": "The following are prohibited regardless of the AI tool used:\n- Entering passwords, API keys, credentials, or secrets into any AI tool\n- Uploading or pasting Restricted data (PII, PHI, financial account data, trade secrets) into public AI interfaces\n- Using AI tools to bypass security controls, access controls, or policy requirements\n- Generating malicious code, phishing content, or deceptive materials\n- Representing AI-generated content as independently authored work without disclosure where required (e.g., legal filings, regulated reports)\n- Using AI tools to make fully automated decisions about individuals without human review where required by law or policy\n\n---",
+          "nistTags": "GV.PO-01,PR.DS-05"
+        },
+        {
+          "sectionTitle": "AI Agent and MCP Server Controls",
+          "rawHeading": "AI Agent and MCP Server Controls",
+          "content": "Model Context Protocol (MCP) is a standard that allows AI assistants and agents to connect to external tools, data sources, APIs, and services. MCP servers extend AI capability significantly but introduce new security risks including prompt injection, excessive permissions, data exfiltration, and supply chain compromise.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "AI Agent and MCP Server Controls — Approved MCP Servers and AI Integrations",
+          "rawHeading": "1.4 Approved MCP Servers and AI Integrations *(NIST CSF: ID.AM-02, GV.SC-01)*",
+          "content": "- Only MCP servers and AI tool integrations approved by [IT Contact] may be connected to the Organization systems or data\n- [IT Contact] maintains a register of approved MCP servers including: name, source/publisher, version, permitted data access, and review date\n- Approved MCP server register must be reviewed monthly due to the rapid pace of change in this technology area\n- Connecting an unapproved MCP server to any the Organization system or data source constitutes a policy violation",
+          "nistTags": "ID.AM-02,GV.SC-01"
+        },
+        {
+          "sectionTitle": "AI Agent and MCP Server Controls — MCP Server Security Assessment",
+          "rawHeading": "1.5 MCP Server Security Assessment *(NIST CSF: GV.SC-03, GV.SC-07)*",
+          "content": "Before approving any MCP server:\n- Verify the source — prefer official, well-maintained MCP servers from reputable publishers\n- Review the MCP server's source code or request a security review if source is unavailable\n- Confirm the MCP server is pinned to a specific, reviewed version — do not use floating or auto-updating MCP servers without re-review\n- Assess the tool's declared permissions and required access; reject any MCP server requesting broader access than its function requires\n- Verify the MCP server does not exfiltrate data to undisclosed third-party endpoints\n- Check the publisher's security disclosure policy and incident history",
+          "nistTags": "GV.SC-03,GV.SC-07"
+        },
+        {
+          "sectionTitle": "AI Agent and MCP Server Controls — Principle of Least Privilege for AI Agents",
+          "rawHeading": "1.6 Principle of Least Privilege for AI Agents *(NIST CSF: PR.AA-05, PR.AA-02)*",
+          "content": "- AI agents and MCP servers must be granted the minimum permissions required for their declared function\n- MCP servers must not be granted write access to production systems, databases, or file systems unless the specific write operation is documented and approved\n- AI agents operating on behalf of users must be scoped to that user's permissions — agents must not be granted administrative or elevated rights by default\n- Credentials provided to MCP servers must be purpose-specific (e.g., read-only API keys) and must not be organization-wide admin credentials\n- All credentials provisioned for AI agents and MCP servers must be stored in an approved secrets management solution — never hardcoded",
+          "nistTags": "PR.AA-05,PR.AA-02"
+        },
+        {
+          "sectionTitle": "AI Agent and MCP Server Controls — Prompt Injection Risk Management",
+          "rawHeading": "1.7 Prompt Injection Risk Management *(NIST CSF: ID.RA-01, PR.DS-05)*",
+          "content": "Prompt injection is an attack where malicious instructions embedded in data processed by an AI agent cause the agent to take unintended actions. Controls:\n- AI agents that process external data (web content, emails, documents, database records) must be treated as potentially hostile inputs — never process external data with an agent that has write access to sensitive systems without human review of proposed actions\n- MCP servers that retrieve external or user-supplied content must not be granted unrestricted ability to execute code, send communications, or modify data on the basis of that content alone\n- High-risk agent actions (deleting files, sending emails, making financial transactions, modifying configurations) must require explicit human confirmation before execution\n- Employees must be trained to recognize unexpected AI agent behavior as a potential prompt injection indicator and report it to [IT Contact]",
+          "nistTags": "ID.RA-01,PR.DS-05"
+        },
+        {
+          "sectionTitle": "AI Agent and MCP Server Controls — AI Agent Monitoring and Logging",
+          "rawHeading": "1.8 AI Agent Monitoring and Logging *(NIST CSF: DE.CM-01, DE.AE-03)*",
+          "content": "- All AI agent actions performed on the Organization systems must be logged with: timestamp, agent identity, action taken, data accessed, and outcome\n- Agent activity logs must be retained for a minimum of 90 days\n- Logs must be reviewed weekly by [IT Contact] for anomalous patterns (e.g., unexpected data access, unusual volume of API calls, access outside business hours)\n- AI agents must not be permitted to modify or delete their own audit logs\n- Alerts must be configured for: agent accessing data outside its defined scope, agent making high-volume requests, agent attempting privileged operations, agent communicating with unexpected external endpoints",
+          "nistTags": "DE.CM-01,DE.AE-03"
+        },
+        {
+          "sectionTitle": "AI Agent and MCP Server Controls — AI Agent Supply Chain",
+          "rawHeading": "1.9 AI Agent Supply Chain *(NIST CSF: GV.SC-07, PR.DS-06)*",
+          "content": "- MCP server packages and AI agent dependencies must be sourced from official, verified repositories\n- Dependencies must be pinned to specific versions; automatic updates require re-review before deployment\n- A Software Bill of Materials (SBOM) must be maintained for internally deployed MCP servers and AI agent frameworks\n- Known vulnerabilities in MCP server dependencies must be tracked and remediated per the Vulnerability Management Policy\n- AI agents and MCP servers must not be deployed directly from unverified community sources without security review\n\n---",
+          "nistTags": "GV.SC-07,PR.DS-06"
+        },
+        {
+          "sectionTitle": "Data Privacy and AI — Personal Data and AI",
+          "rawHeading": "1.10 Personal Data and AI *(NIST CSF: PR.DS-01, PR.DS-05)*",
+          "content": "- Personal data (names, contact details, financial information, health information) must not be submitted to public AI tools without explicit legal basis and [Security Officer] approval\n- When using AI tools to process personal data in approved enterprise deployments, a Data Processing Agreement (DPA) must be in place with the AI provider\n- AI-generated content derived from personal data is subject to the same data protection obligations as the source data\n- Individuals whose data is used to train or fine-tune AI models must provide informed consent per applicable law (GDPR, CCPA, etc.)",
+          "nistTags": "PR.DS-01,PR.DS-05"
+        },
+        {
+          "sectionTitle": "Data Privacy and AI — Intellectual Property and AI Output",
+          "rawHeading": "1.11 Intellectual Property and AI Output *(NIST CSF: GV.PO-01)*",
+          "content": "- Employees must not submit the Organization proprietary code, trade secrets, or confidential business information to AI tools that use inputs for model training\n- AI-generated code incorporated into the Organization products must be reviewed for potential intellectual property issues and open-source license conflicts before use\n- Employees must disclose the use of AI-generated content in deliverables where required by contract, regulation, or company policy\n\n---",
+          "nistTags": "GV.PO-01"
+        },
+        {
+          "sectionTitle": "AI Development and Deployment — Internally Developed AI Models",
+          "rawHeading": "1.12 Internally Developed AI Models *(NIST CSF: PR.PS-01, ID.RA-01)*",
+          "content": "the Organization teams developing or fine-tuning AI models must:\n- Conduct a security and privacy risk assessment before training or deploying any model on company data\n- Document model purpose, training data sources, and data classification\n- Ensure training data does not include Restricted data without explicit [Security Officer] authorization\n- Test models for unintended outputs, bias, and security vulnerabilities before production deployment\n- Implement model output filtering for production deployments that may produce sensitive or harmful content",
+          "nistTags": "PR.PS-01,ID.RA-01"
+        },
+        {
+          "sectionTitle": "AI Development and Deployment — AI in Automated Decision-Making",
+          "rawHeading": "1.13 AI in Automated Decision-Making *(NIST CSF: GV.PO-01, GV.OC-03)*",
+          "content": "- AI must not be used to make fully automated decisions that have significant impact on individuals (hiring, termination, credit, benefits, legal status) without human review in the decision loop\n- Any AI-assisted decision workflow affecting individuals must be documented with: the AI tool used, data inputs, how AI output is used in the decision, and who has final decision authority\n- Employees may not use AI tool outputs as the sole basis for compliance determinations, legal conclusions, or financial approvals\n\n---",
+          "nistTags": "GV.PO-01,GV.OC-03"
+        },
+        {
+          "sectionTitle": "Awareness, Training, and Accountability — AI Security Training",
+          "rawHeading": "1.14 AI Security Training *(NIST CSF: PR.AT-01, PR.AT-02)*",
+          "content": "- All employees must complete AI security awareness training within 60 days of policy effective date and annually thereafter\n- Training must cover: approved tools and data limits, prohibited uses, prompt injection risks, recognizing AI-generated phishing and deepfakes, and reporting procedures\n- Employees with technical roles deploying AI agents or MCP servers must complete additional role-based training covering agent security, least privilege for AI, and supply chain risks",
+          "nistTags": "PR.AT-01,PR.AT-02"
+        },
+        {
+          "sectionTitle": "Awareness, Training, and Accountability — Incident Reporting",
+          "rawHeading": "1.15 Incident Reporting *(NIST CSF: RS.CO-02, DE.AE-01)*",
+          "content": "The following must be reported to [IT Contact] and [Security Officer] within 24 hours of discovery:\n- Accidental submission of Restricted or Confidential data to an unapproved AI tool\n- AI agent behaving unexpectedly or performing actions outside its defined scope\n- Discovery of an unapproved MCP server connected to company systems\n- Suspected prompt injection attack against an AI agent\n- AI tool producing output that appears to contain company data not provided in the current session\n- Receipt of AI-generated phishing, deepfake, or social engineering content",
+          "nistTags": "RS.CO-02,DE.AE-01"
+        },
+        {
+          "sectionTitle": "Awareness, Training, and Accountability — Policy Acknowledgment",
+          "rawHeading": "1.16 Policy Acknowledgment *(NIST CSF: PR.AT-01)*",
+          "content": "- All employees must sign the AI Usage Policy Acknowledgment Form before using AI tools for work purposes\n- Acknowledgment must be renewed annually and when the policy is materially updated\n- Employees who are uncertain whether a specific AI use is permitted must consult [IT Contact] before proceeding",
+          "nistTags": "PR.AT-01"
+        },
+        {
+          "sectionTitle": "Compliance and Monitoring",
+          "rawHeading": "Compliance and Monitoring *(NIST CSF: DE.CM-01, DE.CM-01)*",
+          "content": "- Monthly review of AI tool and MCP server register by [IT Contact]\n- Quarterly audit of AI agent logs for anomalous activity\n- Annual review of approved AI tools for continued security posture\n- Shadow AI detection via network monitoring and data loss prevention (DLP) tools\n- Policy violations reviewed by [Security Officer] and reported to leadership quarterly",
+          "nistTags": "DE.CM-01,DE.CM-01"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Violation of this policy — including use of unapproved AI tools to process company data, connecting unapproved MCP servers, or entering Restricted data into any AI tool — may result in immediate access suspension, disciplinary action up to and including termination, and potential legal liability for data breaches resulting from the violation. All violations must be reported to [Security Officer].",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: ID.AM (Asset Management), GV.PO (Governance), GV.SC (Supply Chain), PR.DS (Data Security), PR.AA (Access Control), DE.CM (Continuous Monitoring)\n- NIST AI RMF (AI Risk Management Framework) — ai.nist.gov\n- OWASP Top 10 for LLM Applications — owasp.org\n- Model Context Protocol specification — modelcontextprotocol.io\n- EU AI Act (for organizations operating in or serving EU markets)\n- CISA guidance on AI cybersecurity",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-change-management-policy",
+      "docTitle": "Change Management Policy",
+      "sourcePath": "policies/01-governance/change_management_policy.md",
+      "domain": "01-governance",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To ensure that changes to the Organization IT systems, infrastructure, applications, and security controls are assessed, authorized, documented, and reviewed to minimize security risk and operational disruption.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all changes to IT infrastructure, systems, applications, network configurations, cloud environments, security controls, and third-party integrations managed by the Organization or on its behalf.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Change Types — Change Classification",
+          "rawHeading": "1.1 Change Classification *(NIST CSF: PR.PS-01, PR.PS-01)*",
+          "content": "| Type | Definition | Approval Required | Lead Time |\n|------|-----------|-------------------|-----------|\n| **Standard** | Pre-approved, low-risk, routine change with established procedure | Pre-approved; log only | Per procedure |\n| **Normal** | Planned change requiring review and approval | Change Approver | Minimum 5 business days |\n| **Emergency** | Unplanned change needed to restore service or address critical security issue | [IT Contact] + [Security Officer] | 2 hours minimum |\n| **Major** | Significant change affecting multiple systems, architecture, or business processes | Executive + [Security Officer] | Minimum 10 business days |\n\nAll changes not fitting Standard or Emergency categories default to Normal.",
+          "nistTags": "PR.PS-01,PR.PS-01"
+        },
+        {
+          "sectionTitle": "Change Request Process — Submitting a Change Request",
+          "rawHeading": "1.2 Submitting a Change Request *(NIST CSF: PR.PS-01)*",
+          "content": "All Normal and Major changes require a Change Request (CR) containing:\n- Description of the change and business justification\n- Systems and services affected\n- Security impact assessment\n- Risk rating (Low / Medium / High)\n- Rollback plan\n- Test plan and success criteria\n- Proposed implementation date and maintenance window\n- Name of the implementer and approver\n\nChange Requests must be submitted via [Change Management Tool].",
+          "nistTags": "PR.PS-01"
+        },
+        {
+          "sectionTitle": "Change Request Process — Security Impact Assessment",
+          "rawHeading": "1.3 Security Impact Assessment *(NIST CSF: PR.PS-01, ID.RA-01)*",
+          "content": "Every Change Request must include a security impact assessment covering:\n- Does the change alter authentication or access control settings?\n- Does the change affect data encryption at rest or in transit?\n- Does the change open new network ports or firewall rules?\n- Does the change involve third-party software or services?\n- Does the change affect logging, monitoring, or alerting capability?\n- Does the change touch systems hosting Confidential or Restricted data?\n\nChanges answering \"Yes\" to any question above require review by [IT Contact] or [Security Officer] before approval.",
+          "nistTags": "PR.PS-01,ID.RA-01"
+        },
+        {
+          "sectionTitle": "Change Request Process — Change Approval",
+          "rawHeading": "1.4 Change Approval *(NIST CSF: PR.PS-01, GV.PO-01)*",
+          "content": "- **Low-risk Normal changes:** [IT Contact] approval sufficient\n- **Medium-risk Normal changes:** [IT Contact] + system owner approval\n- **High-risk Normal or Major changes:** [Security Officer] + executive approval\n- **Emergency changes:** [IT Contact] approval required; [Security Officer] notification within 1 hour; formal post-change review within 3 business days\n\nApproval must be recorded in the change management system before implementation begins.",
+          "nistTags": "PR.PS-01,GV.PO-01"
+        },
+        {
+          "sectionTitle": "Implementation Controls — Testing Requirements",
+          "rawHeading": "1.5 Testing Requirements *(NIST CSF: PR.PS-01, PR.PS-01)*",
+          "content": "- All Normal and Major changes must be tested in a non-production environment before production deployment\n- Test results must be documented and attached to the Change Request\n- Security-relevant changes (firewall rules, access controls, authentication) must include a security validation test\n- Changes affecting disaster recovery or business continuity capabilities must include a recovery test",
+          "nistTags": "PR.PS-01,PR.PS-01"
+        },
+        {
+          "sectionTitle": "Implementation Controls — Maintenance Windows",
+          "rawHeading": "1.6 Maintenance Windows *(NIST CSF: PR.PS-01)*",
+          "content": "- Standard maintenance window: [Day of week], [Time range]\n- Changes outside maintenance windows require explicit approval from [IT Contact]\n- Maintenance windows must be communicated to affected stakeholders at least 48 hours in advance\n- Emergency changes may occur outside maintenance windows; stakeholder notification within 2 hours",
+          "nistTags": "PR.PS-01"
+        },
+        {
+          "sectionTitle": "Implementation Controls — Rollback Procedures",
+          "rawHeading": "1.7 Rollback Procedures *(NIST CSF: PR.PS-01, RC.RP-01)*",
+          "content": "- Every change must have a documented rollback plan before implementation begins\n- Rollback must be triggered if success criteria are not met within the defined implementation window\n- Rollback authority rests with the implementer unless otherwise specified in the CR\n- Post-rollback, a new CR must be submitted before re-attempting the change",
+          "nistTags": "PR.PS-01,RC.RP-01"
+        },
+        {
+          "sectionTitle": "Implementation Controls — Change Documentation",
+          "rawHeading": "1.8 Change Documentation *(NIST CSF: PR.PS-01, GV.PO-01)*",
+          "content": "After every change is completed:\n- Document actual implementation steps taken\n- Record any deviations from the approved plan\n- Document test results and validation outcomes\n- Note any unexpected impacts or side effects\n- Update asset inventory, network diagrams, or system documentation as needed\n- Close the Change Request with completion status",
+          "nistTags": "PR.PS-01,GV.PO-01"
+        },
+        {
+          "sectionTitle": "Emergency Change Process — Emergency Change Procedure",
+          "rawHeading": "1.9 Emergency Change Procedure *(NIST CSF: RS.MA-01, PR.PS-01)*",
+          "content": "When an emergency change is needed (e.g., active security incident, critical system failure):\n1. [IT Contact] verbally authorizes the change\n2. Implementer documents the change action with timestamp as it occurs\n3. [Security Officer] is notified within 1 hour\n4. Emergency CR is filed within 4 hours of change completion\n5. Post-change security review completed within 3 business days\n6. Emergency changes are reviewed in the next scheduled change review meeting\n\nEmergency changes that alter security controls (firewall rules, access permissions, encryption) must be reviewed for rollback within 30 days if the underlying issue has been resolved.",
+          "nistTags": "RS.MA-01,PR.PS-01"
+        },
+        {
+          "sectionTitle": "Configuration and Baseline Management — Configuration Baselines",
+          "rawHeading": "1.10 Configuration Baselines *(NIST CSF: PR.PS-01, PR.DS-07)*",
+          "content": "- Approved configuration baselines must be maintained for all critical system types\n- Changes from baseline must be documented via the change management process\n- Unauthorized configuration drift must be detected and remediated within 14 days\n- Configuration baselines must be reviewed and updated annually or after Major changes\n- Infrastructure as Code (IaC) templates represent the baseline for cloud infrastructure",
+          "nistTags": "PR.PS-01,PR.DS-07"
+        },
+        {
+          "sectionTitle": "Configuration and Baseline Management — Change Calendar",
+          "rawHeading": "1.11 Change Calendar *(NIST CSF: PR.PS-01)*",
+          "content": "- [IT Contact] maintains a forward schedule of all approved changes\n- Change calendar must be reviewed weekly by [IT Contact]\n- Conflicting changes must be identified and resolved before approval\n- Change freeze periods (e.g., end-of-quarter, peak business periods) must be communicated and enforced",
+          "nistTags": "PR.PS-01"
+        },
+        {
+          "sectionTitle": "Review and Audit — Post-Implementation Review",
+          "rawHeading": "1.12 Post-Implementation Review *(NIST CSF: PR.PS-01, DE.AE-03)*",
+          "content": "For Normal and Major changes:\n- Post-implementation review must occur within 5 business days\n- Review assesses: did the change achieve its objective, were there unintended impacts, were security controls maintained\n- Lessons learned must be documented for Major and Emergency changes\n- Recurring issues identified through change review must be escalated to [Security Officer]",
+          "nistTags": "PR.PS-01,DE.AE-03"
+        },
+        {
+          "sectionTitle": "Compliance and Monitoring",
+          "rawHeading": "Compliance and Monitoring *(NIST CSF: DE.CM-01, GV.OC-03)*",
+          "content": "- Monthly change log review by [IT Contact] to identify unauthorized changes\n- Quarterly change process audit by [Security Officer]\n- All changes to security controls are logged and retained for 1 year\n- Unauthorized changes (changes implemented without a CR) are treated as security incidents",
+          "nistTags": "DE.CM-01,GV.OC-03"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Implementing changes without following this policy, bypassing required approvals, or failing to document changes constitutes a policy violation. All unauthorized changes must be reported to [Security Officer] and may be rolled back pending investigation. Repeated violations may result in loss of system access and disciplinary action.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: PR.PS (Information Protection Processes), GV.PO (Governance), RC.RP (Recovery Planning)\n- NIST SP 800-128: Guide for Security-Focused Configuration Management\n- ITIL Change Management best practices",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-data-classification-policy",
+      "docTitle": "Data Classification Policy",
+      "sourcePath": "policies/01-governance/data_classification_policy.md",
+      "domain": "01-governance",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish a framework for classifying the Organization data based on sensitivity and business value, ensuring appropriate protection controls are applied throughout the data lifecycle.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all data created, received, processed, stored, or transmitted by the Organization employees, contractors, and third parties, regardless of format (digital or physical) or location.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Data Classification Levels — Classification Tiers",
+          "rawHeading": "2.1 Classification Tiers *(NIST CSF: ID.AM-05, PR.DS-01)*",
+          "content": "the Organization uses four classification levels:\n\n| Level | Label | Description | Examples |\n|-------|-------|-------------|---------|\n| Level 1 | **Public** | Information approved for public release | Marketing materials, published job postings, public website content |\n| Level 2 | **Internal** | General business information for internal use | Internal announcements, non-sensitive procedures, general policies |\n| Level 3 | **Confidential** | Sensitive business information requiring protection | Financial data, employee records, client information, contracts |\n| Level 4 | **Restricted** | Highly sensitive; unauthorized disclosure causes severe harm | Passwords/credentials, regulated personal data (PII/PHI), trade secrets, legal holds |",
+          "nistTags": "ID.AM-05,PR.DS-01"
+        },
+        {
+          "sectionTitle": "Data Classification Levels — Default Classification",
+          "rawHeading": "2.2 Default Classification *(NIST CSF: ID.AM-05)*",
+          "content": "- Data with no assigned classification defaults to **Confidential** until reviewed\n- Data owners are responsible for classifying data under their control\n- Classification must be assigned at the time of data creation or receipt",
+          "nistTags": "ID.AM-05"
+        },
+        {
+          "sectionTitle": "Data Ownership and Responsibility — Data Owner Responsibilities",
+          "rawHeading": "2.3 Data Owner Responsibilities *(NIST CSF: ID.AM-05, GV.PO-01)*",
+          "content": "- Assign and maintain accurate classifications for data in their custody\n- Review and update classifications at least annually\n- Approve access requests for Confidential and Restricted data\n- Ensure proper handling procedures are followed by their teams\n- Report misclassification or handling violations to [Security Officer]",
+          "nistTags": "ID.AM-05,GV.PO-01"
+        },
+        {
+          "sectionTitle": "Data Ownership and Responsibility — Data Custodian Responsibilities",
+          "rawHeading": "2.4 Data Custodian Responsibilities *(NIST CSF: PR.DS-01, PR.AA-05)*",
+          "content": "- Implement technical controls aligned to classification level\n- Maintain access control lists per data owner direction\n- Report data handling issues to the data owner\n- Ensure backups are protected at the same level as source data",
+          "nistTags": "PR.DS-01,PR.AA-05"
+        },
+        {
+          "sectionTitle": "Data Ownership and Responsibility — Employee Responsibilities",
+          "rawHeading": "2.5 Employee Responsibilities *(NIST CSF: PR.AT-01)*",
+          "content": "- Handle data according to its classification level at all times\n- Do not reclassify data without data owner approval\n- Report suspected misclassification or unauthorized access to [IT Contact]\n- Complete annual data handling training",
+          "nistTags": "PR.AT-01"
+        },
+        {
+          "sectionTitle": "Handling Requirements by Classification — Public Data",
+          "rawHeading": "2.6 Public Data *(NIST CSF: PR.DS-01)*",
+          "content": "- **Storage:** Any approved system\n- **Transmission:** No restrictions\n- **Sharing:** May be shared externally without restriction\n- **Disposal:** Standard deletion or recycling\n- **Labeling:** No labeling required",
+          "nistTags": "PR.DS-01"
+        },
+        {
+          "sectionTitle": "Handling Requirements by Classification — Internal Data",
+          "rawHeading": "2.7 Internal Data *(NIST CSF: PR.DS-01, PR.DS-02)*",
+          "content": "- **Storage:** Company-approved systems; must not be stored on unapproved personal cloud storage\n- **Transmission:** Internal channels acceptable; encrypt if transmitted externally\n- **Sharing:** Employees and authorized contractors only; written approval for external sharing\n- **Disposal:** Secure deletion (overwrite or shred)\n- **Labeling:** \"INTERNAL\" header/footer on documents when shared externally",
+          "nistTags": "PR.DS-01,PR.DS-02"
+        },
+        {
+          "sectionTitle": "Handling Requirements by Classification — Confidential Data",
+          "rawHeading": "2.8 Confidential Data *(NIST CSF: PR.DS-01, PR.DS-02, PR.AA-05)*",
+          "content": "- **Storage:** Encrypted at rest; access restricted to authorized personnel only\n- **Transmission:** Encrypted in transit (TLS 1.2+); encrypted email or secure file transfer\n- **Sharing:** Need-to-know basis; non-disclosure agreement required for external parties\n- **Disposal:** Certified secure deletion (DoD 5220.22-M standard or equivalent); physical shredding\n- **Labeling:** \"CONFIDENTIAL\" watermark or header on all documents\n- **Printing:** Retrieve immediately from printers; never leave unattended",
+          "nistTags": "PR.DS-01,PR.DS-02,PR.AA-05"
+        },
+        {
+          "sectionTitle": "Handling Requirements by Classification — Restricted Data",
+          "rawHeading": "2.9 Restricted Data *(NIST CSF: PR.DS-01, PR.DS-02, PR.AA-05, PR.DS-05)*",
+          "content": "- **Storage:** Encrypted at rest with AES-256 or equivalent; stored in dedicated secure systems; access logged\n- **Transmission:** End-to-end encryption required; no transmission via standard email unless encrypted\n- **Sharing:** Explicit written authorization from data owner and [Security Officer]; contractual data protection agreements required\n- **Disposal:** Cryptographic erasure plus verified overwrite; certificates of destruction required\n- **Labeling:** \"RESTRICTED\" watermark on all copies; numbered copy tracking for physical documents\n- **Access logging:** All access must be logged with user, time, and action; logs reviewed monthly",
+          "nistTags": "PR.DS-01,PR.DS-02,PR.AA-05,PR.DS-05"
+        },
+        {
+          "sectionTitle": "Data Lifecycle Controls — Data Retention",
+          "rawHeading": "2.10 Data Retention *(NIST CSF: PR.DS-03, PR.DS-09)*",
+          "content": "| Classification | Minimum Retention | Maximum Retention | Review Frequency |\n|---------------|-------------------|-------------------|-----------------|\n| Public | As needed | No limit | N/A |\n| Internal | 1 year | 7 years | Annual |\n| Confidential | Per legal/regulatory requirement | Per requirement | Annual |\n| Restricted | Per legal/regulatory requirement | Per requirement | Bi-annual |\n\n- Retention schedules must comply with applicable laws and regulations\n- Legal holds override standard retention schedules\n- [Security Officer] must approve any retention schedule deviations",
+          "nistTags": "PR.DS-03,PR.DS-09"
+        },
+        {
+          "sectionTitle": "Data Lifecycle Controls — Data Disposal",
+          "rawHeading": "2.11 Data Disposal *(NIST CSF: PR.DS-03)*",
+          "content": "- Disposal methods must match the classification level (see 2.6–2.9 above)\n- Disposal of Confidential and Restricted data must be documented\n- Third-party disposal vendors must provide certificates of destruction\n- Hard drives and removable media must be physically destroyed or certified wiped before disposal",
+          "nistTags": "PR.DS-03"
+        },
+        {
+          "sectionTitle": "Data Lifecycle Controls — Cloud and Third-Party Storage",
+          "rawHeading": "2.12 Cloud and Third-Party Storage *(NIST CSF: PR.DS-01, GV.SC-05)*",
+          "content": "- Confidential and Restricted data may only be stored in cloud services approved by [IT Contact]\n- Cloud service agreements must include appropriate data protection, audit rights, and deletion guarantees\n- Data residency requirements must be confirmed for regulated data (e.g., EU data under GDPR)\n- Third parties storing Confidential or Restricted data must complete a vendor security assessment annually",
+          "nistTags": "PR.DS-01,GV.SC-05"
+        },
+        {
+          "sectionTitle": "Compliance and Monitoring",
+          "rawHeading": "Compliance and Monitoring *(NIST CSF: DE.CM-01, DE.CM-01)*",
+          "content": "- Annual data inventory and classification review by data owners\n- Quarterly spot checks by [IT Contact] to verify classification and handling compliance\n- Access reviews for Confidential and Restricted data systems conducted quarterly\n- Data handling violations logged, reviewed, and reported to [Security Officer] monthly",
+          "nistTags": "DE.CM-01,DE.CM-01"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Mishandling of classified data, unauthorized disclosure, or failure to apply required controls may result in disciplinary action up to and including termination, and potential legal liability. All incidents involving Restricted data must be reported to [Security Officer] within 24 hours.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: ID.AM (Asset Management), PR.DS (Data Security), PR.AA (Access Control)\n- NIST SP 800-60: Guide for Mapping Types of Information and Information Systems to Security Categories\n- NIST SP 800-188: De-Identification of Government Datasets",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-ethics-policy",
+      "docTitle": "Ethics Policy",
+      "sourcePath": "policies/01-governance/ethics_policy.md",
+      "domain": "01-governance",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish ethical standards for handling information, technology resources, and business relationships in accordance with cybersecurity best practices.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all employees, contractors, and business partners with access to company information and systems.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Ethical Principles — Information Integrity",
+          "rawHeading": "6.1 Information Integrity *(NIST CSF: PR.DS-06, GV.PO-01)*",
+          "content": "- Maintain accuracy and completeness of business information\n- Report data quality issues and security vulnerabilities promptly\n- Do not deliberately alter, delete, or misrepresent information\n- Protect intellectual property and proprietary information",
+          "nistTags": "PR.DS-06,GV.PO-01"
+        },
+        {
+          "sectionTitle": "Ethical Principles — Confidentiality and Privacy",
+          "rawHeading": "6.2 Confidentiality and Privacy *(NIST CSF: PR.AA-05, PR.DS-01)*",
+          "content": "- Respect confidentiality of customer, employee, and business information\n- Access information only as required for job responsibilities\n- Protect privacy rights and comply with data protection regulations\n- Report privacy breaches or unauthorized access immediately",
+          "nistTags": "PR.AA-05,PR.DS-01"
+        },
+        {
+          "sectionTitle": "Ethical Principles — Conflict of Interest",
+          "rawHeading": "6.3 Conflict of Interest *(NIST CSF: GV.RR-02, PR.AA-01)*",
+          "content": "- Disclose potential conflicts that could affect cybersecurity decisions\n- Avoid situations where personal interests conflict with company security\n- Do not use company information for personal gain\n- Report suspected insider threats or security policy violations",
+          "nistTags": "GV.RR-02,PR.AA-01"
+        },
+        {
+          "sectionTitle": "Ethical Principles — Vendor and Third-Party Relations",
+          "rawHeading": "6.4 Vendor and Third-Party Relations *(NIST CSF: GV.SC-01, GV.SC-03)*",
+          "content": "- Ensure vendors meet company cybersecurity standards\n- Protect company information when shared with authorized third parties\n- Report vendor security incidents or policy violations\n- Maintain professional relationships that support security objectives",
+          "nistTags": "GV.SC-01,GV.SC-03"
+        },
+        {
+          "sectionTitle": "Technology Ethics — Responsible Use of Technology",
+          "rawHeading": "6.5 Responsible Use of Technology *(NIST CSF: PR.AA-03, PR.AT-01)*",
+          "content": "- Use technology resources efficiently and responsibly\n- Respect intellectual property rights and software licensing\n- Report security vulnerabilities through appropriate channels\n- Maintain professional competence in cybersecurity awareness",
+          "nistTags": "PR.AA-03,PR.AT-01"
+        },
+        {
+          "sectionTitle": "Technology Ethics — Social Engineering and Manipulation",
+          "rawHeading": "6.6 Social Engineering and Manipulation *(NIST CSF: PR.AT-01, DE.AE-02)*",
+          "content": "- Do not engage in deceptive practices to obtain information or access\n- Report attempts by others to manipulate or coerce information disclosure\n- Verify identity before providing sensitive information or access\n- Educate colleagues about social engineering tactics",
+          "nistTags": "PR.AT-01,DE.AE-02"
+        },
+        {
+          "sectionTitle": "Reporting and Compliance — Incident Reporting",
+          "rawHeading": "6.7 Incident Reporting *(NIST CSF: DE.AE-01, RS.CO-02)*",
+          "content": "- Report ethical violations and security incidents promptly\n- Use established reporting channels and procedures\n- Cooperate with investigations while protecting sensitive information\n- Support a culture of transparency and continuous improvement",
+          "nistTags": "DE.AE-01,RS.CO-02"
+        },
+        {
+          "sectionTitle": "Reporting and Compliance — Training and Awareness",
+          "rawHeading": "6.8 Training and Awareness *(NIST CSF: PR.AT-01, PR.AT-02)*",
+          "content": "- Participate in required ethics and cybersecurity training\n- Stay informed about evolving security threats and best practices\n- Share knowledge and support colleagues' security awareness\n- Lead by example in demonstrating ethical behavior",
+          "nistTags": "PR.AT-01,PR.AT-02"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Violations of this policy — including misuse of confidential information, undisclosed conflicts of interest, engaging in prohibited activities, or failure to report known violations — may result in disciplinary action up to and including termination and potential legal action. All violations must be reported to [Security Officer].",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: GV.PO (Governance), PR.AA (Access Control), PR.AT (Awareness and Training), PR.DS (Data Security)",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-vendor-third-party-risk-policy",
+      "docTitle": "Vendor and Third-Party Risk Management Policy",
+      "sourcePath": "policies/01-governance/vendor_third_party_risk_policy.md",
+      "domain": "01-governance",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish requirements for assessing, managing, and monitoring security risks introduced by vendors, suppliers, and third-party service providers who have access to the Organization data, systems, or facilities.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all third parties that access, process, store, or transmit the Organization data or that provide technology, services, or products integrated into the Organization operations. This includes cloud providers, managed service providers, software vendors, contractors, and consultants.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Vendor Risk Tiers — Risk Tiering",
+          "rawHeading": "4.1 Risk Tiering *(NIST CSF: GV.SC-01, ID.RA-03)*",
+          "content": "Third parties are assigned a risk tier based on data access and criticality:\n\n| Tier | Description | Assessment Frequency | Examples |\n|------|-------------|---------------------|---------|\n| **Critical** | Access to Restricted data or systems; business-critical services | Annual + event-triggered | Payroll processor, cloud infrastructure, MSP |\n| **High** | Access to Confidential data; significant operational dependency | Annual | CRM vendors, accounting software, IT contractors |\n| **Medium** | Access to Internal data; limited operational dependency | Every 2 years | HR platforms, project management tools |\n| **Low** | No data access; minimal operational impact | Every 3 years | Office supplies, general utilities |\n\nRisk tier assignment is performed by [Security Officer] during onboarding and reviewed annually.",
+          "nistTags": "GV.SC-01,ID.RA-03"
+        },
+        {
+          "sectionTitle": "Vendor Onboarding — Pre-Engagement Assessment",
+          "rawHeading": "4.2 Pre-Engagement Assessment *(NIST CSF: GV.SC-01, GV.SC-03)*",
+          "content": "Before engaging any Critical or High tier vendor:\n- Complete the the Organization Vendor Security Questionnaire\n- Review the vendor's most recent security certifications (SOC 2, ISO 27001, or equivalent)\n- Confirm the vendor carries adequate cyber liability insurance\n- Verify the vendor's data breach notification procedures align with the Organization requirements\n- Document the assessment results and store in the vendor register\n\nFor Medium tier vendors:\n- Abbreviated security questionnaire required\n- Review publicly available security documentation",
+          "nistTags": "GV.SC-01,GV.SC-03"
+        },
+        {
+          "sectionTitle": "Vendor Onboarding — Contractual Requirements",
+          "rawHeading": "4.3 Contractual Requirements *(NIST CSF: GV.SC-05, GV.SC-07)*",
+          "content": "All vendor contracts involving data access must include:\n- **Data Processing Agreement (DPA)** or equivalent data protection terms\n- Confidentiality and non-disclosure obligations\n- Security incident notification within **72 hours** of discovery\n- Right to audit security controls (or accept third-party audit reports)\n- Data return and deletion requirements upon contract termination\n- Sub-processor disclosure and approval requirements\n- Compliance with applicable regulations (GDPR, HIPAA, PCI DSS, etc.)\n- Liability provisions for data breaches caused by vendor negligence\n\nContracts must be reviewed by legal counsel before execution for Critical and High tier vendors.",
+          "nistTags": "GV.SC-05,GV.SC-07"
+        },
+        {
+          "sectionTitle": "Vendor Onboarding — Access Provisioning",
+          "rawHeading": "4.4 Access Provisioning *(NIST CSF: PR.AA-01, PR.AA-03, PR.IR-01)*",
+          "content": "- Vendor access follows the principle of least privilege\n- Separate accounts must be created for each vendor; no shared credentials\n- Vendor access must be time-limited and tied to the contract period\n- Remote access requires VPN and MFA\n- All vendor access must be logged and monitored\n- Access must be revoked within 24 hours of contract termination or scope reduction",
+          "nistTags": "PR.AA-01,PR.AA-03,PR.IR-01"
+        },
+        {
+          "sectionTitle": "Ongoing Vendor Management — Continuous Monitoring",
+          "rawHeading": "4.5 Continuous Monitoring *(NIST CSF: GV.SC-07, DE.CM-06)*",
+          "content": "- Monitor Critical vendors for security incidents using threat intelligence sources\n- Review vendor security advisories and patch bulletins monthly\n- Track vendor's security posture changes (certifications lapsed, data breaches reported)\n- Review vendor access logs quarterly to verify access is appropriate and active",
+          "nistTags": "GV.SC-07,DE.CM-06"
+        },
+        {
+          "sectionTitle": "Ongoing Vendor Management — Periodic Reassessment",
+          "rawHeading": "4.6 Periodic Reassessment *(NIST CSF: GV.SC-03, ID.RA-05)*",
+          "content": "- Conduct formal reassessments on the schedule defined in the risk tier table (4.1)\n- Reassessment must be triggered immediately by:\n  - Vendor security incident or data breach\n  - Significant change in vendor services or data access scope\n  - Change in vendor ownership or business structure\n  - Failed renewal of security certification\n- Document reassessment results; escalate deteriorating risk posture to [Security Officer]",
+          "nistTags": "GV.SC-03,ID.RA-05"
+        },
+        {
+          "sectionTitle": "Ongoing Vendor Management — Vendor Security Questionnaire",
+          "rawHeading": "4.7 Vendor Security Questionnaire *(NIST CSF: GV.SC-03)*",
+          "content": "The standard questionnaire for Critical and High tier vendors must cover:\n- Information security program maturity\n- Access control and authentication practices\n- Encryption standards for data at rest and in transit\n- Incident response capabilities and notification procedures\n- Business continuity and disaster recovery plans\n- Sub-processor and fourth-party risk management\n- Compliance certifications and audit reports\n- Vulnerability management and patch management practices\n- Physical security controls",
+          "nistTags": "GV.SC-03"
+        },
+        {
+          "sectionTitle": "Sub-Processor and Supply Chain Controls — Sub-Processor Management",
+          "rawHeading": "4.8 Sub-Processor Management *(NIST CSF: GV.SC-01, GV.SC-05)*",
+          "content": "- Critical and High tier vendors must disclose all sub-processors that handle the Organization data\n- the Organization must approve changes to sub-processor lists before implementation\n- Vendor agreements must flow down equivalent security requirements to sub-processors\n- [Security Officer] maintains a register of known sub-processors and their risk ratings",
+          "nistTags": "GV.SC-01,GV.SC-05"
+        },
+        {
+          "sectionTitle": "Sub-Processor and Supply Chain Controls — Software Supply Chain",
+          "rawHeading": "4.9 Software Supply Chain *(NIST CSF: GV.SC-07, PR.DS-06)*",
+          "content": "- Open-source and third-party software components must be inventoried (Software Bill of Materials)\n- Known vulnerabilities in third-party software must be tracked and remediated per the Vulnerability Management Policy\n- Software from sanctioned or high-risk origin countries must require additional review\n- Code signing must be verified for software installed on the Organization systems",
+          "nistTags": "GV.SC-07,PR.DS-06"
+        },
+        {
+          "sectionTitle": "Incident and Termination Procedures — Vendor Incident Response",
+          "rawHeading": "4.10 Vendor Incident Response *(NIST CSF: RS.CO-03, RS.MA-03)*",
+          "content": "- If a vendor reports a security incident affecting the Organization data, [Security Officer] must be notified immediately\n- Vendor must be asked for a written incident report within 5 business days\n- the Organization reserves the right to conduct its own investigation\n- Vendor incidents must be tracked in the the Organization incident log\n- Legal counsel must be consulted for incidents involving Restricted or regulated data",
+          "nistTags": "RS.CO-03,RS.MA-03"
+        },
+        {
+          "sectionTitle": "Incident and Termination Procedures — Vendor Offboarding",
+          "rawHeading": "4.11 Vendor Offboarding *(NIST CSF: PR.AA-01, PR.DS-03, GV.RR-04)*",
+          "content": "Upon contract termination or non-renewal:\n- All vendor access credentials revoked within 24 hours\n- Vendor must certify in writing that all the Organization data has been deleted or returned within 30 days\n- Certificates of destruction required for Confidential and Restricted data\n- All shared credentials or API keys rotated immediately\n- Contract records and assessment documentation retained per data retention policy",
+          "nistTags": "PR.AA-01,PR.DS-03,GV.RR-04"
+        },
+        {
+          "sectionTitle": "Compliance and Monitoring",
+          "rawHeading": "Compliance and Monitoring *(NIST CSF: DE.CM-01, GV.OC-03)*",
+          "content": "- [Security Officer] maintains a vendor register updated in real-time for Critical/High vendors\n- Monthly review of vendor access logs for unauthorized or excessive access\n- Annual review of all vendor contracts and risk tier assignments\n- Quarterly executive summary of top vendor risks reported to leadership",
+          "nistTags": "DE.CM-01,GV.OC-03"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Engaging vendors without completing required assessments, or failing to include mandatory contractual terms, constitutes a policy violation. Violations must be reported to [Security Officer] and may result in immediate contract suspension and disciplinary action for the responsible employee.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: GV.SC (Supply Chain Risk Management), ID.RA (Risk Assessment), PR.AA (Access Control)\n- NIST SP 800-161: Cybersecurity Supply Chain Risk Management Practices\n- ISO/IEC 27036: Information Security for Supplier Relationships",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-clean-desk-policy",
+      "docTitle": "Clean Desk Policy",
+      "sourcePath": "policies/02-access-control/clean_desk_policy.md",
+      "domain": "02-access-control",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To minimize the risk of unauthorized access to sensitive information by maintaining clean and secure workspaces.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all employees and contractors working in company facilities or remotely.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Policy Statements — Physical Document Security",
+          "rawHeading": "2.1 Physical Document Security *(NIST CSF: PR.AA-06, PR.DS-01)*",
+          "content": "- Lock away confidential documents when not in immediate use\n- Clear desks of sensitive materials at end of each workday\n- Use document shredders for disposal of confidential papers\n- Secure filing cabinets must be locked when unattended",
+          "nistTags": "PR.AA-06,PR.DS-01"
+        },
+        {
+          "sectionTitle": "Policy Statements — Digital Workspace Security",
+          "rawHeading": "2.2 Digital Workspace Security *(NIST CSF: PR.AA-01, PR.AA-03)*",
+          "content": "- Lock computer screens when stepping away (maximum 15 minutes idle time)\n- Log off systems completely at end of workday\n- Position screens to prevent unauthorized viewing\n- Use privacy screens in public areas when handling sensitive data",
+          "nistTags": "PR.AA-01,PR.AA-03"
+        },
+        {
+          "sectionTitle": "Policy Statements — Removable Media and Devices",
+          "rawHeading": "2.3 Removable Media and Devices *(NIST CSF: PR.AA-03, PR.DS-08)*",
+          "content": "- Store USB drives, external hard drives, and portable devices securely\n- Encrypt sensitive data on removable media\n- Never leave devices unattended in public areas\n- Report lost or stolen devices immediately",
+          "nistTags": "PR.AA-03,PR.DS-08"
+        },
+        {
+          "sectionTitle": "Policy Statements — Access Control",
+          "rawHeading": "2.4 Access Control *(NIST CSF: PR.AA-06)*",
+          "content": "- Secure office keys, access cards, and security tokens\n- Escort visitors and ensure they don't access sensitive materials unattended\n- Close and lock office doors when leaving",
+          "nistTags": "PR.AA-06"
+        },
+        {
+          "sectionTitle": "Implementation Guidelines",
+          "rawHeading": "Implementation Guidelines",
+          "content": "- Conduct regular desk audits\n- Provide secure storage solutions (lockable drawers, cabinets)\n- Install automatic screen locks on all workstations",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Leaving sensitive documents unattended, failing to secure workstations when away, or improper disposal of confidential materials are policy violations. Violations must be reported to [Security Officer] and may result in disciplinary action up to and including termination.",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-multi-factor-authentication-policy",
+      "docTitle": "Multi-Factor Authentication (MFA) Policy",
+      "sourcePath": "policies/02-access-control/multi_factor_authentication_policy.md",
+      "domain": "02-access-control",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To require and standardize the use of multi-factor authentication (MFA) across all the Organization systems so that stolen or guessed credentials alone cannot grant unauthorized access.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all the Organization employees, contractors, and third parties who authenticate to any company-owned or company-managed system, application, or cloud service.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "MFA Requirements — Mandatory MFA Coverage",
+          "rawHeading": "2.1 Mandatory MFA Coverage *(NIST CSF: PR.AA-03, PR.AA-01)*",
+          "content": "MFA is required for all of the following:\n- All accounts with administrative or privileged access\n- Remote access, including VPN and jump servers\n- Email and collaboration platforms (e.g., Microsoft 365, Google Workspace)\n- Cloud management consoles (AWS, Azure, GCP, and equivalents)\n- Code repositories and CI/CD pipelines\n- Financial, payroll, and HR systems\n- Identity and access management (IAM) systems\n- Any system storing Confidential or Restricted data (as defined in the Data Classification Policy)",
+          "nistTags": "PR.AA-03,PR.AA-01"
+        },
+        {
+          "sectionTitle": "MFA Requirements — Approved MFA Methods",
+          "rawHeading": "2.2 Approved MFA Methods *(NIST CSF: PR.AA-03)*",
+          "content": "Methods are listed in order of preference:\n\n| Tier | Method | Use Case |\n|------|--------|----------|\n| 1 (Preferred) | Hardware security keys (FIDO2/WebAuthn) | All accounts; required for privileged access |\n| 2 | Time-based one-time password (TOTP) authenticator app | Standard user accounts |\n| 3 | Push notification via approved authenticator | Standard user accounts where TOTP is impractical |\n| 4 (Least Preferred) | SMS one-time code | Only where no higher-tier method is supported by the system |\n\nSMS one-time codes must not be used for administrative, privileged, or remote-access accounts.",
+          "nistTags": "PR.AA-03"
+        },
+        {
+          "sectionTitle": "MFA Requirements — Accounts Exempt from MFA",
+          "rawHeading": "2.3 Accounts Exempt from MFA *(NIST CSF: PR.AA-05, PR.PS-01)*",
+          "content": "Only the following account types may be exempt, with documented justification and compensating controls:\n- Service accounts with no interactive login capability, where API key or certificate-based auth is enforced instead\n- Legacy systems that technically cannot support MFA, subject to [Security Officer] approval and quarterly review\n\nAll exemptions must be recorded in the access control register maintained by [IT Contact].",
+          "nistTags": "PR.AA-05,PR.PS-01"
+        },
+        {
+          "sectionTitle": "Enrollment and Management — Enrollment Requirements",
+          "rawHeading": "2.4 Enrollment Requirements *(NIST CSF: PR.AA-01, PR.AT-01)*",
+          "content": "- MFA must be enrolled before a user account is granted access to any system listed in §2.1\n- Enrollment must be completed within 24 hours of account creation\n- Users must register a minimum of two MFA methods (primary + backup) to prevent lockout\n- [IT Contact] is responsible for verifying enrollment and auditing the register quarterly",
+          "nistTags": "PR.AA-01,PR.AT-01"
+        },
+        {
+          "sectionTitle": "Enrollment and Management — Recovery and Lost-Device Procedures",
+          "rawHeading": "2.5 Recovery and Lost-Device Procedures *(NIST CSF: PR.AA-05, PR.AA-01)*",
+          "content": "- Recovery codes must be generated at enrollment, stored in the company password manager, and not transmitted via email or SMS\n- MFA reset requests must be submitted through the official IT helpdesk ticket system and require identity verification by [IT Contact] before processing\n- Self-service resets without identity verification are prohibited\n- If an MFA device is lost or stolen, [IT Contact] must be notified within 4 hours; the old factor must be removed and a new one enrolled before access is restored",
+          "nistTags": "PR.AA-05,PR.AA-01"
+        },
+        {
+          "sectionTitle": "Enrollment and Management — MFA for Service Accounts and APIs",
+          "rawHeading": "2.6 MFA for Service Accounts and APIs *(NIST CSF: PR.AA-01, PR.IR-01)*",
+          "content": "- Service accounts must use certificate-based authentication, API keys with IP restrictions, or OAuth 2.0 client credentials—not MFA bypass tokens\n- API keys and certificates must be rotated at least every 90 days\n- [IT Contact] must maintain an inventory of all service account credentials and review it quarterly",
+          "nistTags": "PR.AA-01,PR.IR-01"
+        },
+        {
+          "sectionTitle": "System Configuration Standards — Technical Controls",
+          "rawHeading": "2.7 Technical Controls *(NIST CSF: PR.AA-03, PR.PS-04)*",
+          "content": "[IT Contact] must configure authentication systems to:\n- Enforce MFA as a required step (not optional) for all accounts in §2.1\n- Reject authentication if the MFA step is not completed within 5 minutes\n- Lock an account after 5 consecutive failed MFA attempts; unlock requires helpdesk intervention\n- Record every authentication event (success, failure, method used) and retain logs for a minimum of 90 days\n- Apply Conditional Access or equivalent policies to block access from untrusted networks without a valid MFA challenge",
+          "nistTags": "PR.AA-03,PR.PS-04"
+        },
+        {
+          "sectionTitle": "System Configuration Standards — Phishing-Resistant MFA for High-Risk Roles",
+          "rawHeading": "2.8 Phishing-Resistant MFA for High-Risk Roles *(NIST CSF: PR.AA-03, PR.AA-05)*",
+          "content": "The following roles must use FIDO2/WebAuthn hardware keys (Tier 1 only) and may not fall back to TOTP or SMS:\n- System administrators and IT operations staff\n- Executives and board members with access to financial or strategic data\n- Finance and payroll personnel\n- Accounts with write access to production infrastructure or code repositories",
+          "nistTags": "PR.AA-03,PR.AA-05"
+        },
+        {
+          "sectionTitle": "Compliance and Monitoring",
+          "rawHeading": "Compliance and Monitoring *(NIST CSF: DE.CM-01, DE.CM-01)*",
+          "content": "- [IT Contact] must generate a monthly MFA coverage report showing the percentage of in-scope accounts with MFA enrolled\n- Any in-scope account without MFA enrolled must be flagged within 24 hours and remediated within 48 hours\n- [Security Officer] must review exemptions quarterly and revoke any that no longer meet documented criteria\n- MFA logs must be correlated with failed login alerts and reviewed weekly for anomalies\n- The MFA coverage metric must be included in the quarterly security KPI dashboard",
+          "nistTags": "DE.CM-01,DE.CM-01"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Accounts found to be out of compliance with this policy will be suspended until MFA is enrolled. Repeat violations or deliberate circumvention of MFA controls will result in disciplinary action up to and including termination, and may be escalated to legal counsel if external systems were accessed without authorization.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: PR.AA (Access Control), PR.AT (Awareness and Training), PR.PS (Protective Technology), DE.CM (Security Continuous Monitoring)\n- NIST SP 800-63B: Digital Identity Guidelines — Authentication and Lifecycle Management\n- CISA: More Than a Password — MFA Guidance for Organizations\n- Related policies: Password Protection Policy, Remote Work and BYOD Policy, Data Classification Policy",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-password-protection-policy",
+      "docTitle": "Password Protection Policy",
+      "sourcePath": "policies/02-access-control/password_protection_policy.md",
+      "domain": "02-access-control",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish requirements for creating, managing, and protecting passwords to ensure secure access to company systems and data.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all passwords used to access company systems, applications, and services.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Password Requirements — Password Complexity",
+          "rawHeading": "7.1 Password Complexity *(NIST CSF: PR.AA-01, PR.AA-03; NIST SP 800-63B §5.1.1)*",
+          "content": "**Minimum Requirements:**\n- Minimum 12 characters for regular accounts\n- Minimum 15 characters for administrative accounts\n- All printable ASCII characters and Unicode supported — longer passphrases are encouraged\n- No reuse of last 12 passwords\n- **Must be checked against known-compromised password lists** (e.g., NIST-maintained lists, HaveIBeenPwned corpus) at set-time and reset-time\n\n> **Note:** Per NIST SP 800-63B §5.1.1.2, composition rules that mandate specific character types (e.g., \"must include a number and special character\") are **not recommended** — they produce predictable substitutions (e.g., `Password1!`) without improving security. Prioritize length and compromised-password screening instead.",
+          "nistTags": "PR.AA-01,PR.AA-03"
+        },
+        {
+          "sectionTitle": "Password Requirements — Password Management",
+          "rawHeading": "7.2 Password Management *(NIST CSF: PR.AA-01)*",
+          "content": "- Use approved password management tools for generating and storing passwords\n- Each account must have a unique password\n- Passwords must not be shared between users\n- Document service account passwords in secure, approved locations",
+          "nistTags": "PR.AA-01"
+        },
+        {
+          "sectionTitle": "Password Requirements — Multi-Factor Authentication",
+          "rawHeading": "7.3 Multi-Factor Authentication *(NIST CSF: PR.AA-03)*",
+          "content": "**Required for:**\n- All administrative accounts\n- Remote access to company systems\n- Email and cloud service access\n- Financial and sensitive business applications\n\n**Approved MFA Methods:**\n- Hardware security keys (preferred)\n- Mobile app authenticators\n- SMS text codes (least preferred)",
+          "nistTags": "PR.AA-03"
+        },
+        {
+          "sectionTitle": "Password Security Practices — Password Protection",
+          "rawHeading": "7.4 Password Protection *(NIST CSF: PR.AA-01, PR.AT-01)*",
+          "content": "- Never write passwords down in unsecured locations\n- Do not share passwords via email, phone, or messaging\n- Use secure channels for initial password distribution\n- Change default passwords immediately on new systems\n- Report suspected password compromise immediately",
+          "nistTags": "PR.AA-01,PR.AT-01"
+        },
+        {
+          "sectionTitle": "Password Security Practices — Password Changes",
+          "rawHeading": "7.5 Password Changes *(NIST CSF: PR.AA-01; NIST SP 800-63B §5.1.1.2)*",
+          "content": "- Change passwords immediately if compromise is suspected or confirmed\n- Update service account passwords during regular maintenance windows\n- Change passwords when employees with access leave the company\n- **Do not require periodic arbitrary rotation** (e.g., forced 90-day resets) — per NIST SP 800-63B, routine forced rotation leads to predictable incremental changes (e.g., `Summer2024!` → `Fall2024!`) and reduces security; rotate only on evidence of compromise\n- Exception: shared/service accounts with no MFA should be rotated at least annually as a compensating control",
+          "nistTags": "PR.AA-01"
+        },
+        {
+          "sectionTitle": "Password Security Practices — System Configuration",
+          "rawHeading": "7.6 System Configuration *(NIST CSF: PR.AA-03, PR.PS-04)*",
+          "content": "- Configure account lockout after 5 failed login attempts\n- Implement password expiration warnings (14 days advance notice)\n- Enable logging of authentication events\n- Configure automatic screen locks (15 minutes maximum)",
+          "nistTags": "PR.AA-03,PR.PS-04"
+        },
+        {
+          "sectionTitle": "Special Circumstances — Emergency Access",
+          "rawHeading": "7.7 Emergency Access *(NIST CSF: PR.AA-05, PR.PS-01)*",
+          "content": "- Maintain secure emergency access procedures\n- Document emergency password usage and rotation\n- Require dual authorization for emergency access\n- Review and audit emergency access quarterly",
+          "nistTags": "PR.AA-05,PR.PS-01"
+        },
+        {
+          "sectionTitle": "Special Circumstances — Third-Party and Vendor Access",
+          "rawHeading": "7.8 Third-Party and Vendor Access *(NIST CSF: GV.SC-05, PR.IR-01)*",
+          "content": "- Require vendors to comply with password policy\n- Use separate accounts for vendor access\n- Monitor and audit third-party access regularly\n- Revoke vendor access immediately upon contract termination",
+          "nistTags": "GV.SC-05,PR.IR-01"
+        },
+        {
+          "sectionTitle": "Compliance and Monitoring",
+          "rawHeading": "Compliance and Monitoring *(NIST CSF: DE.CM-01, DE.CM-01)*",
+          "content": "- Regular audits of password compliance\n- Monitor for weak or compromised passwords\n- Track password policy violations\n- Provide additional training for policy violations",
+          "nistTags": "DE.CM-01,DE.CM-01"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Failure to comply with password requirements, sharing credentials, or failure to report a suspected compromised account are policy violations. Violations must be reported to [Security Officer] and may result in immediate account suspension, disciplinary action up to and including termination, and potential legal action where applicable.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: PR.AA (Access Control), PR.AT (Awareness and Training), PR.PS (Protective Technology)\n- NIST SP 800-63B: Digital Identity Guidelines — Authentication and Lifecycle Management (§5.1.1 Memorized Secrets)",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-remote-work-byod-policy",
+      "docTitle": "Remote Work and BYOD Policy",
+      "sourcePath": "policies/02-access-control/remote_work_byod_policy.md",
+      "domain": "02-access-control",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish security requirements for employees working remotely and for the use of personal devices (Bring Your Own Device) to access the Organization systems, data, and networks.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all the Organization employees, contractors, and third parties who work remotely or use personally owned devices to access company resources.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Remote Work Security Requirements — Approved Work Locations",
+          "rawHeading": "3.1 Approved Work Locations *(NIST CSF: PR.AA-03, PR.DS-02)*",
+          "content": "- Remote work must be conducted in a physically secure, private location\n- Employees must not work from public locations (cafes, airports, libraries) without VPN active\n- Shoulder surfing risks must be mitigated — use privacy screens in public spaces\n- Home offices must have a lockable door or secure area for sensitive work",
+          "nistTags": "PR.AA-03,PR.DS-02"
+        },
+        {
+          "sectionTitle": "Remote Work Security Requirements — Network Security",
+          "rawHeading": "3.2 Network Security *(NIST CSF: PR.AA-03, PR.AA-07)*",
+          "content": "- All remote access to the Organization systems requires an approved VPN connection\n- Home routers must use WPA2 or WPA3 encryption; default passwords must be changed\n- Public Wi-Fi networks must not be used without VPN active\n- Split tunneling is prohibited unless explicitly approved by [IT Contact]\n- Network access control logs must be retained for a minimum of 90 days",
+          "nistTags": "PR.AA-03,PR.AA-07"
+        },
+        {
+          "sectionTitle": "Remote Work Security Requirements — VPN and Authentication",
+          "rawHeading": "3.3 VPN and Authentication *(NIST CSF: PR.AA-03, PR.AA-03)*",
+          "content": "- Multi-factor authentication (MFA) is required for all remote access\n- VPN credentials must not be shared between users\n- Sessions must be terminated after 30 minutes of inactivity\n- Failed VPN login attempts must be logged and reviewed weekly by [IT Contact]",
+          "nistTags": "PR.AA-03,PR.AA-03"
+        },
+        {
+          "sectionTitle": "Remote Work Security Requirements — Physical Security of Work Environment",
+          "rawHeading": "3.4 Physical Security of Work Environment *(NIST CSF: PR.AA-06, PR.DS-01)*",
+          "content": "- Company devices and sensitive documents must be secured when not in use\n- Screen locks must be enabled and activate within 15 minutes of inactivity\n- Company data must not be printed in unsecured home environments without business justification\n- Printed sensitive materials must be shredded using cross-cut shredder when no longer needed",
+          "nistTags": "PR.AA-06,PR.DS-01"
+        },
+        {
+          "sectionTitle": "BYOD Requirements — Device Eligibility",
+          "rawHeading": "3.5 Device Eligibility *(NIST CSF: ID.AM-01, PR.AA-01)*",
+          "content": "- Personal devices must be approved by [IT Contact] before accessing company resources\n- Supported operating systems: Windows 10/11, macOS 12+, iOS 15+, Android 11+\n- Devices must be running current OS security patches (within 30 days of release)\n- Jailbroken or rooted devices are prohibited from accessing company resources\n- Device inventory must be maintained by [IT Contact] and reviewed quarterly",
+          "nistTags": "ID.AM-01,PR.AA-01"
+        },
+        {
+          "sectionTitle": "BYOD Requirements — Required Security Controls on Personal Devices",
+          "rawHeading": "3.6 Required Security Controls on Personal Devices *(NIST CSF: PR.AA-01, PR.DS-01)*",
+          "content": "- Screen lock with PIN, password, or biometric authentication required\n- Full-disk encryption must be enabled\n- Approved endpoint security software must be installed and active\n- Automatic OS and application updates must be enabled\n- Company Mobile Device Management (MDM) profile must be installed and active",
+          "nistTags": "PR.AA-01,PR.DS-01"
+        },
+        {
+          "sectionTitle": "BYOD Requirements — Acceptable Use on Personal Devices",
+          "rawHeading": "3.7 Acceptable Use on Personal Devices *(NIST CSF: PR.AT-01, PR.DS-05)*",
+          "content": "- Company data must only be stored in approved cloud applications or encrypted containers\n- Personal and company data must be kept logically separate (MDM enforced where possible)\n- Company email must be accessed through the approved application only\n- Screenshots or recordings of company data are prohibited on personal devices\n- Company data must not be backed up to personal cloud storage (e.g., personal iCloud, Google Drive)",
+          "nistTags": "PR.AT-01,PR.DS-05"
+        },
+        {
+          "sectionTitle": "BYOD Requirements — Lost or Stolen Devices",
+          "rawHeading": "3.8 Lost or Stolen Devices *(NIST CSF: RS.CO-02, PR.PS-01)*",
+          "content": "- Lost or stolen devices must be reported to [IT Contact] and [Security Officer] within 2 hours of discovery\n- [IT Contact] will initiate remote wipe of company data within 4 hours of notification\n- Employees consent to remote wipe of company data partition upon device enrollment\n- A police report may be required for stolen devices\n- Incident must be documented and reviewed per the Incident Response policy",
+          "nistTags": "RS.CO-02,PR.PS-01"
+        },
+        {
+          "sectionTitle": "Software and Data Controls — Approved Applications",
+          "rawHeading": "3.9 Approved Applications *(NIST CSF: PR.DS-01, PR.PS-01)*",
+          "content": "- Only approved applications may be used to access, store, or transmit company data\n- Shadow IT applications are prohibited; employees must request new tools through [IT Contact]\n- Applications must come from official app stores (Apple App Store, Google Play, vendor websites)\n- All applications must be kept updated to current supported versions",
+          "nistTags": "PR.DS-01,PR.PS-01"
+        },
+        {
+          "sectionTitle": "Software and Data Controls — Data Handling",
+          "rawHeading": "3.10 Data Handling *(NIST CSF: PR.DS-01, PR.DS-02, PR.DS-05)*",
+          "content": "- Sensitive and confidential data must be accessed via secure remote desktop or approved SaaS tools — not downloaded to personal devices\n- Data classified as Confidential or higher must not be stored locally on personal devices\n- Transfer of company data to personal email accounts is prohibited\n- USB drives and removable media are prohibited on devices accessing company resources unless encrypted and approved",
+          "nistTags": "PR.DS-01,PR.DS-02,PR.DS-05"
+        },
+        {
+          "sectionTitle": "Software and Data Controls — Monitoring and Auditing",
+          "rawHeading": "3.11 Monitoring and Auditing *(NIST CSF: DE.CM-01, DE.CM-01, DE.AE-03)*",
+          "content": "- Company-issued devices used remotely are subject to monitoring of network traffic and application usage\n- MDM enrollment provides the Organization visibility into device compliance status\n- Employees acknowledge that company data on personal devices may be reviewed during a security incident\n- Compliance status reports will be reviewed monthly by [IT Contact]",
+          "nistTags": "DE.CM-01,DE.CM-01,DE.AE-03"
+        },
+        {
+          "sectionTitle": "Employee Responsibilities — Training and Acknowledgment",
+          "rawHeading": "3.12 Training and Acknowledgment *(NIST CSF: PR.AT-01, PR.AT-02)*",
+          "content": "- All remote workers and BYOD users must complete remote work security training annually\n- Employees must sign the Remote Work and BYOD Acknowledgment Form before gaining remote access\n- Employees are responsible for understanding and following this policy\n- Policy changes will be communicated with 30 days notice; re-acknowledgment required for major changes",
+          "nistTags": "PR.AT-01,PR.AT-02"
+        },
+        {
+          "sectionTitle": "Employee Responsibilities — Termination and Offboarding",
+          "rawHeading": "3.13 Termination and Offboarding *(NIST CSF: PR.AA-01, GV.RR-04)*",
+          "content": "- Remote access credentials must be revoked on the last day of employment\n- Company data and applications must be removed from personal devices within 5 business days of termination\n- Company-issued equipment must be returned within 5 business days of termination\n- Employees must certify in writing that all company data has been removed from personal devices",
+          "nistTags": "PR.AA-01,GV.RR-04"
+        },
+        {
+          "sectionTitle": "Compliance and Monitoring",
+          "rawHeading": "Compliance and Monitoring *(NIST CSF: DE.CM-01, DE.CM-01)*",
+          "content": "- Quarterly audits of remote access logs and active VPN accounts\n- Monthly review of MDM device compliance reports\n- Annual remote work security assessment by [IT Contact]\n- Non-compliance must be escalated to [Security Officer] and may result in access revocation",
+          "nistTags": "DE.CM-01,DE.CM-01"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Violations of this policy may result in immediate suspension of remote access privileges, disciplinary action up to and including termination, and potential legal action for intentional data exposure. All violations must be reported to [Security Officer].",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: PR.AA (Access Control), PR.DS (Data Security), PR.AT (Awareness and Training), DE.CM (Security Continuous Monitoring)\n- NIST SP 800-114: User's Guide to Telework and Bring Your Own Device (BYOD) Security\n- NIST SP 800-46: Guide to Enterprise Telework, Remote Access, and BYOD Security",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-email-policy",
+      "docTitle": "Email Policy",
+      "sourcePath": "policies/03-communications/email_policy.md",
+      "domain": "03-communications",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish guidelines for secure and appropriate use of email systems to protect against security threats and ensure business communications remain professional.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all email communications using company email systems or personal email for business purposes.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Security Requirements — Authentication and Access",
+          "rawHeading": "5.1 Authentication and Access *(NIST CSF: PR.AA-01, PR.AA-03)*",
+          "content": "- Use multi-factor authentication for email access\n- Access email only through approved devices and applications\n- Use strong, unique passwords that comply with password policy\n- Log off email applications when not in use",
+          "nistTags": "PR.AA-01,PR.AA-03"
+        },
+        {
+          "sectionTitle": "Security Requirements — Email Content and Attachments",
+          "rawHeading": "5.2 Email Content and Attachments *(NIST CSF: PR.AT-01, DE.AE-02)*",
+          "content": "- Exercise caution with unexpected attachments or links\n- Verify sender identity for sensitive requests, especially financial transactions\n- Report suspicious emails to IT security team immediately\n- Scan attachments with antivirus before opening",
+          "nistTags": "PR.AT-01,DE.AE-02"
+        },
+        {
+          "sectionTitle": "Security Requirements — Data Protection",
+          "rawHeading": "5.3 Data Protection *(NIST CSF: PR.DS-01, PR.DS-05)*",
+          "content": "- Classify email content according to data sensitivity levels\n- Encrypt emails containing sensitive or confidential information\n- Use secure file sharing services for large or sensitive files\n- Do not send authentication credentials via email",
+          "nistTags": "PR.DS-01,PR.DS-05"
+        },
+        {
+          "sectionTitle": "Security Requirements — Retention and Disposal",
+          "rawHeading": "5.4 Retention and Disposal *(NIST CSF: PR.DS-03, PR.DS-09)*",
+          "content": "- Retain business emails according to company retention schedule\n- Delete unnecessary emails regularly to manage storage\n- Use secure deletion methods for sensitive email content\n- Archive important business communications appropriately",
+          "nistTags": "PR.DS-03,PR.DS-09"
+        },
+        {
+          "sectionTitle": "Acceptable Use Guidelines — Professional Communication",
+          "rawHeading": "5.5 Professional Communication *(NIST CSF: PR.AT-01)*",
+          "content": "- Use professional language and tone in business communications\n- Include appropriate disclaimers for external communications\n- Respect confidentiality and privacy of business information\n- Avoid spam, chain letters, or inappropriate content",
+          "nistTags": "PR.AT-01"
+        },
+        {
+          "sectionTitle": "Acceptable Use Guidelines — Personal Use",
+          "rawHeading": "5.6 Personal Use *(NIST CSF: PR.AA-05)*",
+          "content": "- Limited personal use is acceptable if it doesn't interfere with work\n- Personal use must comply with all security requirements\n- Company reserves right to monitor email communications\n- Personal communications should be clearly identified",
+          "nistTags": "PR.AA-05"
+        },
+        {
+          "sectionTitle": "Incident Response",
+          "rawHeading": "Incident Response *(NIST CSF: DE.AE-02, RS.MA-01)*",
+          "content": "- Report suspected phishing, malware, or security incidents immediately\n- Do not forward or reply to suspicious emails\n- Preserve suspicious emails for security analysis\n- Change passwords if email compromise is suspected",
+          "nistTags": "DE.AE-02,RS.MA-01"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Transmitting confidential data via unapproved channels, failing to report suspected phishing or email compromise, or using company email for prohibited purposes are policy violations. Violations must be reported to [Security Officer] and may result in disciplinary action up to and including termination.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: PR.AA (Access Control), PR.AT (Awareness and Training), PR.DS (Data Security), DE.AE (Anomalies and Events)",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-data-breach-response-policy",
+      "docTitle": "Data Breach Response Policy",
+      "sourcePath": "policies/04-incident-response/data_breach_response_policy.md",
+      "domain": "04-incident-response",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish procedures for detecting, responding to, and recovering from data security incidents to minimize impact and ensure compliance.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all suspected or confirmed data breaches involving company or customer information.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Incident Response Team",
+          "rawHeading": "Incident Response Team",
+          "content": "- **Incident Commander**: [Title/Role]\n- **IT Security Lead**: [Title/Role]  \n- **Legal Counsel**: [Contact Info]\n- **Communications Lead**: [Title/Role]\n- **Business Operations**: [Title/Role]",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Response Procedures — Detection and Analysis",
+          "rawHeading": "3.1 Detection and Analysis *(NIST CSF: DE.AE-01, DE.AE-02, DE.AE-06)*",
+          "content": "**Immediate Actions (0-1 hours):**\n- Document the incident with timestamp and initial assessment\n- Determine if incident involves personal data, financial information, or business-critical systems\n- Notify Incident Commander immediately\n- Preserve evidence and avoid system changes that could impact investigation",
+          "nistTags": "DE.AE-01,DE.AE-02,DE.AE-06"
+        },
+        {
+          "sectionTitle": "Response Procedures — Containment and Assessment",
+          "rawHeading": "3.2 Containment and Assessment *(NIST CSF: RS.MA-01, RS.MA-02)*",
+          "content": "**Short-term Actions (1-24 hours):**\n- Isolate affected systems to prevent further data exposure\n- Assess scope: What data was involved? How many individuals affected?\n- Determine root cause and attack vector\n- Document all actions taken",
+          "nistTags": "RS.MA-01,RS.MA-02"
+        },
+        {
+          "sectionTitle": "Response Procedures — Notification Requirements",
+          "rawHeading": "3.3 Notification Requirements *(NIST CSF: RS.CO-02, RS.CO-03)*",
+          "content": "**Regulatory Notifications:**\n- Report to relevant authorities within required timeframes (typically 72 hours)\n- Document notification timing and content\n\n**Customer/Individual Notifications:**\n- Notify affected individuals within required timeframes (typically 30 days)\n- Provide clear explanation of what happened, what information was involved, and steps being taken",
+          "nistTags": "RS.CO-02,RS.CO-03"
+        },
+        {
+          "sectionTitle": "Response Procedures — Recovery and Lessons Learned",
+          "rawHeading": "3.4 Recovery and Lessons Learned *(NIST CSF: RC.RP-01, ID.IM-01)*",
+          "content": "- Implement additional security controls to prevent recurrence\n- Monitor systems for ongoing threats\n- Conduct post-incident review within 30 days\n- Update security policies and training based on lessons learned",
+          "nistTags": "RC.RP-01,ID.IM-01"
+        },
+        {
+          "sectionTitle": "Documentation Requirements",
+          "rawHeading": "Documentation Requirements",
+          "content": "- Incident log with timestamps\n- Evidence preservation procedures\n- Communication records\n- Recovery actions and timeline",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Failure to report a suspected or confirmed breach within required timeframes, failure to follow containment and notification procedures, or unauthorized external disclosure of breach details prior to proper notification are policy violations. Violations must be reported to [Security Officer] and may result in disciplinary action up to and including termination, as well as potential personal legal liability under applicable data protection regulations.",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-ransomware-response-policy",
+      "docTitle": "Ransomware Response Policy",
+      "sourcePath": "policies/04-incident-response/ransomware_response_policy.md",
+      "domain": "04-incident-response",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish specific procedures for detecting, containing, and recovering from ransomware attacks, minimizing data loss and downtime, and ensuring the Organization meets cyber liability insurance requirements for ransomware preparedness.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all systems, endpoints, servers, and cloud environments operated by the Organization. All employees, contractors, and vendors with system access are subject to this policy.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Ransomware Prevention Controls — Backup Architecture",
+          "rawHeading": "3.1 Backup Architecture",
+          "content": "- Maintain at least three backup copies following the 3-2-1 rule: three copies, two different media types, one offsite or air-gapped\n- Test backup restoration monthly; document results and store test logs for auditors\n- Isolate backup systems from production networks so ransomware cannot encrypt backup targets\n- Store immutable backups for a minimum of 30 days",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Ransomware Prevention Controls — Access Hardening",
+          "rawHeading": "3.2 Access Hardening",
+          "content": "- Enforce least-privilege access; no user account should have write access to systems outside their job function\n- Disable SMBv1, RDP on internet-facing systems, and unused admin shares\n- Require multi-factor authentication for all remote access, VPN, and privileged accounts\n- Segment networks to limit lateral movement: endpoints, servers, OT/IoT, and guest should be on separate VLANs",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Ransomware Prevention Controls — Detection Tuning",
+          "rawHeading": "3.3 Detection Tuning *(NIST CSF: DE.CM-01, DE.CM-09)*",
+          "content": "- Deploy endpoint detection and response (EDR) on all managed endpoints\n- Alert on mass file rename events, volume shadow copy deletion (`vssadmin delete shadows`), and unexpected encryption activity\n- Monitor DNS for known ransomware command-and-control (C2) domains via threat intelligence feeds\n- Review Windows event logs for suspicious use of `wmic`, `PsExec`, and `certutil`",
+          "nistTags": "DE.CM-01,DE.CM-09"
+        },
+        {
+          "sectionTitle": "Incident Response Procedures — Detection and Initial Triage",
+          "rawHeading": "4.1 Detection and Initial Triage *(NIST CSF: DE.AE-01, DE.AE-02, RS.MA-02)*",
+          "content": "**Immediate Actions (0–30 minutes):**\n\n- Employee who discovers encrypted files or ransom note contacts [IT Contact] immediately; do not pay any ransom or interact with attacker portal without legal authorization\n- [IT Contact] confirms the incident is ransomware (look for encrypted file extensions, ransom notes, disabled shadow copies)\n- Notify [Security Officer] and activate the Incident Response Team per the Security Response Plan Policy\n- Record the exact time of discovery and the first affected system",
+          "nistTags": "DE.AE-01,DE.AE-02,RS.MA-02"
+        },
+        {
+          "sectionTitle": "Incident Response Procedures — Containment",
+          "rawHeading": "4.2 Containment *(NIST CSF: RS.MA-01, RS.MA-01, RS.MA-02)*",
+          "content": "**Network Isolation (0–1 hour):**\n\n- Immediately disconnect affected systems from the network at the switch port or firewall level — do NOT simply power off (preserves volatile memory for forensics)\n- Identify the patient-zero system by reviewing EDR telemetry and Windows event logs for earliest encryption timestamps\n- Block all outbound traffic from affected VLANs at the perimeter firewall\n- Revoke or rotate all service account credentials and shared passwords that existed on affected systems\n- Notify cloud service providers if any cloud-synced drives (SharePoint, OneDrive, Google Drive) may have propagated encrypted files; pause sync immediately\n\n**Scope Assessment (1–4 hours):**\n\n- Enumerate all affected endpoints, servers, and shared drives\n- Determine the ransomware variant using file extension lookup or services such as ID Ransomware\n- Identify the initial attack vector: phishing email, exposed RDP, compromised VPN credential, or vulnerable software\n- Assess whether data exfiltration occurred prior to encryption (double-extortion model); check firewall egress logs for large outbound transfers",
+          "nistTags": "RS.MA-01,RS.MA-01,RS.MA-02"
+        },
+        {
+          "sectionTitle": "Incident Response Procedures — Notification Requirements",
+          "rawHeading": "4.3 Notification Requirements *(NIST CSF: RS.CO-02, RS.CO-03)*",
+          "content": "**Immediate internal notifications:**\n\n- [Security Officer] notifies [Title/Role] (executive sponsor) within 2 hours of confirmed incident\n- [Legal Counsel – Contact Info] assessed for mandatory regulatory reporting obligations (breach notification laws, SEC, HIPAA, PCI DSS as applicable)\n- Cyber liability insurer contacted within 24 hours — most policies require prompt notification and pre-authorize ransom decisions; failure to notify may void coverage\n\n**External notifications (as required):**\n\n- Regulatory authorities notified within legally required timeframes (72 hours under GDPR; varies by US state)\n- Affected customers or partners notified once scope is confirmed and legal counsel approves messaging\n- Law enforcement (FBI IC3 or local equivalent) — reporting does not obligate specific action and provides access to decryptors when available",
+          "nistTags": "RS.CO-02,RS.CO-03"
+        },
+        {
+          "sectionTitle": "Incident Response Procedures — Ransom Decision Framework",
+          "rawHeading": "4.4 Ransom Decision Framework *(NIST CSF: RS.MA-03)*",
+          "content": "Paying a ransom is a legal and business decision, not a technical one. The following criteria guide evaluation:\n\n| Factor | Consider Payment | Avoid Payment |\n|--------|-----------------|---------------|\n| Backup availability | Clean backups unavailable or corrupted | Clean backups confirmed restorable |\n| Data criticality | Life-safety or irreplaceable data at risk | Data is reproducible or non-critical |\n| Decryptor availability | No public decryptor exists | Free decryptor available (check NoMoreRansom.org) |\n| Legal restrictions | Legal counsel confirms payment is permissible | Attacker group is OFAC-sanctioned |\n| Insurer guidance | Insurer recommends and covers payment | Insurer recommends against payment |\n\n**Decision authority**: [Title/Role] (executive sponsor), with mandatory legal counsel sign-off. [Security Officer] documents the decision rationale regardless of outcome.",
+          "nistTags": "RS.MA-03"
+        },
+        {
+          "sectionTitle": "Incident Response Procedures — Eradication and Recovery",
+          "rawHeading": "4.5 Eradication and Recovery *(NIST CSF: RC.RP-01, RC.RP-02, ID.IM-01)*",
+          "content": "**Eradication (before any restoration):**\n\n- Rebuild affected systems from known-clean OS images — do not attempt to clean infected systems in place\n- Remove all attacker persistence mechanisms: scheduled tasks, registry run keys, new user accounts, modified startup scripts\n- Patch the vulnerability used as the initial attack vector before any system returns to production\n- Reset all credentials that existed on compromised systems, including service accounts and shared passwords\n\n**Staged recovery:**\n\n1. Restore and validate critical infrastructure first (domain controllers, identity providers, core network services)\n2. Restore servers and shared storage from the most recent pre-attack immutable backup\n3. Restore endpoints only after network defenses are confirmed clean\n4. Reintroduce cloud sync after verifying no encrypted files remain in backup snapshots\n5. Monitor restored systems continuously for 72 hours before declaring full recovery\n\n**Validation checklist before returning systems to production:**\n\n- [ ] No ransomware indicators of compromise (IoCs) detected by EDR\n- [ ] All credentials rotated\n- [ ] Vulnerable software patched or mitigated\n- [ ] Backup integrity confirmed for future recovery\n- [ ] Logging and alerting verified operational",
+          "nistTags": "RC.RP-01,RC.RP-02,ID.IM-01"
+        },
+        {
+          "sectionTitle": "Compliance and Enforcement",
+          "rawHeading": "Compliance and Enforcement *(NIST CSF: GV.PO-01)*",
+          "content": "the Organization employees who fail to report suspected ransomware activity promptly, or who independently attempt to negotiate with attackers, may face disciplinary action up to and including termination. Deliberate interference with containment or recovery efforts will be treated as a serious policy violation.\n\nAll personnel with privileged access must complete ransomware awareness training annually, including tabletop exercises simulating a ransomware event.",
+          "nistTags": "GV.PO-01"
+        },
+        {
+          "sectionTitle": "Post-Incident Review",
+          "rawHeading": "Post-Incident Review *(NIST CSF: ID.IM-01)*",
+          "content": "A post-incident review must be completed within 14 days of recovery using the Post-Incident Review Template. At minimum, the review must cover:\n\n- Root cause and initial attack vector\n- Timeline of detection, containment, and recovery\n- Effectiveness of backups and recovery procedures\n- Changes to controls, procedures, or training required\n- Cyber insurance claim documentation\n\nResults are reported to [Title/Role] and retained for a minimum of three years.",
+          "nistTags": "ID.IM-01"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Failure to report suspected ransomware activity immediately, interacting with an attacker's payment portal or paying a ransom without legal authorization, or circumventing backup isolation and access controls are policy violations. Violations must be reported to [Security Officer] and may result in disciplinary action up to and including termination.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: PR.AA, PR.DS, DE.CM, DE.AE, RS.MA, RS.CO, RC.RP, ID.IM, GV.PO\n- NIST SP 800-184: Guide for Cybersecurity Event Recovery\n- CISA Ransomware Guide (stopransomware.gov)\n- NoMoreRansom.org: Free decryptors for known ransomware variants\n- FBI IC3 Ransomware Reporting: ic3.gov\n- Related policies: Security Response Plan Policy, Data Breach Response Policy, Disaster Recovery Plan Policy, Cloud Security Policy",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-security-response-plan-policy",
+      "docTitle": "Security Response Plan Policy",
+      "sourcePath": "policies/04-incident-response/security_response_plan_policy.md",
+      "domain": "04-incident-response",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish procedures for detecting, analyzing, containing, and recovering from cybersecurity incidents to minimize business impact and ensure rapid restoration of operations.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all cybersecurity incidents affecting company systems, data, or operations.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Incident Classification — Severity Levels:",
+          "rawHeading": "Severity Levels:",
+          "content": "**Critical (Respond within 1 hour):**\n- Active data breach or ransomware\n- Complete system outages affecting business operations\n- Confirmed advanced persistent threat\n\n**High (Respond within 4 hours):**\n- Suspected data breach\n- Malware infections on multiple systems\n- Unauthorized access to sensitive systems\n\n**Medium (Respond within 24 hours):**\n- Suspicious network activity\n- Single system malware infections\n- Failed security control alerts\n\n**Low (Respond within 72 hours):**\n- Policy violations\n- Unsuccessful attack attempts\n- Minor security configuration issues",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Response Team Structure — Core Response Team:",
+          "rawHeading": "Core Response Team:",
+          "content": "- **Incident Commander**: Overall incident management and decisions\n- **Security Analyst**: Technical analysis and forensics\n- **IT Operations**: System administration and recovery\n- **Business Representative**: Business impact assessment\n- **Communications Lead**: Internal and external communications",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Response Team Structure — Extended Team (as needed):",
+          "rawHeading": "Extended Team (as needed):",
+          "content": "- Legal counsel\n- HR representative\n- Vendor/supplier contacts\n- Law enforcement liaison",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Response Procedures — Detection and Reporting",
+          "rawHeading": "8.1 Detection and Reporting *(NIST CSF: DE.AE-01, DE.AE-06)*",
+          "content": "**Immediate Actions:**\n- Document incident details with timestamp\n- Classify incident severity level\n- Notify Security Response Team within time requirements\n- Preserve initial evidence and system state",
+          "nistTags": "DE.AE-01,DE.AE-06"
+        },
+        {
+          "sectionTitle": "Response Procedures — Initial Assessment",
+          "rawHeading": "8.2 Initial Assessment *(NIST CSF: RS.MA-02, RS.MA-03)*",
+          "content": "**Analysis Steps:**\n- Confirm incident scope and affected systems\n- Assess potential business impact\n- Determine if incident is ongoing or contained\n- Identify attack vectors and indicators of compromise",
+          "nistTags": "RS.MA-02,RS.MA-03"
+        },
+        {
+          "sectionTitle": "Response Procedures — Containment Strategy",
+          "rawHeading": "8.3 Containment Strategy *(NIST CSF: RS.MA-01, RS.MA-02)*",
+          "content": "**Short-term Containment:**\n- Isolate affected systems from network\n- Preserve evidence for analysis\n- Implement temporary security controls\n- Monitor for lateral movement\n\n**Long-term Containment:**\n- Apply security patches and updates\n- Reconfigure security controls\n- Update monitoring and detection rules\n- Plan for system recovery",
+          "nistTags": "RS.MA-01,RS.MA-02"
+        },
+        {
+          "sectionTitle": "Response Procedures — Eradication and Recovery",
+          "rawHeading": "8.4 Eradication and Recovery *(NIST CSF: RC.RP-01, ID.IM-01)*",
+          "content": "**Eradication Steps:**\n- Remove malware and unauthorized access\n- Close security vulnerabilities\n- Update security configurations\n- Verify system integrity\n\n**Recovery Process:**\n- Restore systems from clean backups\n- Gradually return systems to production\n- Monitor for recurring issues\n- Validate business operations",
+          "nistTags": "RC.RP-01,ID.IM-01"
+        },
+        {
+          "sectionTitle": "Communication Procedures — Internal Communications:",
+          "rawHeading": "Internal Communications:",
+          "content": "- Incident status updates every 4 hours during active response\n- Executive briefings for high/critical incidents\n- Employee notifications as appropriate\n- Post-incident summary report",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Communication Procedures — External Communications:",
+          "rawHeading": "External Communications:",
+          "content": "- Customer notifications per legal requirements\n- Regulatory reporting within required timeframes\n- Vendor/partner notifications as needed\n- Law enforcement reporting for criminal activity",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Documentation Requirements",
+          "rawHeading": "Documentation Requirements *(NIST CSF: ID.RA-08, ID.IM-01)*",
+          "content": "- Incident timeline and actions taken\n- Evidence collection and analysis results\n- Communication records and notifications\n- Lessons learned and improvement recommendations",
+          "nistTags": "ID.RA-08,ID.IM-01"
+        },
+        {
+          "sectionTitle": "Testing and Training",
+          "rawHeading": "Testing and Training *(NIST CSF: RS.MA-01, PR.AT-01)*",
+          "content": "- Quarterly tabletop exercises\n- Annual full-scale incident simulation\n- Response team training and certification\n- Plan updates based on exercise results",
+          "nistTags": "RS.MA-01,PR.AT-01"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Failure to report a security incident, failure to follow established response procedures, or unauthorized external disclosure of incident details before proper notification are policy violations. Violations must be reported to [Security Officer] and may result in disciplinary action up to and including termination.",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-cloud-security-policy",
+      "docTitle": "Cloud Security Policy",
+      "sourcePath": "policies/05-infrastructure/cloud_security_policy.md",
+      "domain": "05-infrastructure",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish security requirements for the Organization's use of cloud services (IaaS, PaaS, and SaaS), ensuring that data and workloads in cloud environments are protected with controls equivalent to on-premises standards.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all cloud services used by the Organization employees, contractors, and systems, including but not limited to Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software as a Service (SaaS). Unauthorized (shadow IT) cloud use is covered by this policy.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Cloud Service Governance — Approved Cloud Services",
+          "rawHeading": "5.1 Approved Cloud Services *(NIST CSF: ID.AM-02, GV.PO-01)*",
+          "content": "- All cloud services must be reviewed and approved by [IT Contact] before use\n- [IT Contact] maintains a register of approved cloud services with classification, data types permitted, and risk tier\n- Approved cloud services register must be reviewed and updated quarterly\n- Employees must not use unapproved cloud services to store, process, or transmit the Organization data\n- Discovery of shadow IT cloud usage must be reported to [IT Contact] within 5 business days",
+          "nistTags": "ID.AM-02,GV.PO-01"
+        },
+        {
+          "sectionTitle": "Cloud Service Governance — Cloud Procurement Requirements",
+          "rawHeading": "5.2 Cloud Procurement Requirements *(NIST CSF: GV.SC-05, GV.SC-07)*",
+          "content": "Before approving a cloud service:\n- Vendor must complete the Organization Vendor Security Questionnaire (see Vendor Risk Policy)\n- Service must support required data residency (geographic region for data storage)\n- Vendor must provide evidence of SOC 2 Type II, ISO 27001, or equivalent certification for Critical/High data services\n- Data Processing Agreement (DPA) must be executed before processing any personal data\n- Multi-factor authentication support must be confirmed\n- Data export and portability capabilities must be verified",
+          "nistTags": "GV.SC-05,GV.SC-07"
+        },
+        {
+          "sectionTitle": "Identity and Access Management — Cloud Access Controls",
+          "rawHeading": "5.3 Cloud Access Controls *(NIST CSF: PR.AA-01, PR.AA-03, PR.AA-05)*",
+          "content": "- Unique, individual accounts required for all cloud service users — no shared credentials\n- Multi-factor authentication (MFA) required for all cloud services that support it\n- Privileged (admin) cloud accounts must use hardware security keys or equivalent strong MFA\n- Administrative access must be role-based and limited to the minimum required (least privilege)\n- Unused accounts must be disabled within 30 days of last login\n- Federated identity (SSO) via the Organization's identity provider is preferred over direct cloud accounts",
+          "nistTags": "PR.AA-01,PR.AA-03,PR.AA-05"
+        },
+        {
+          "sectionTitle": "Identity and Access Management — Privileged Access in Cloud",
+          "rawHeading": "5.4 Privileged Access in Cloud *(NIST CSF: PR.AA-05, PR.AA-02)*",
+          "content": "- Cloud console root/owner accounts must have MFA enforced and stored credentials secured in a vault\n- Root/owner accounts must not be used for daily operations\n- Privileged access sessions in cloud management consoles must be logged\n- Privileged role assignments must be reviewed monthly by [IT Contact]\n- Just-in-time (JIT) privileged access is recommended for production environments",
+          "nistTags": "PR.AA-05,PR.AA-02"
+        },
+        {
+          "sectionTitle": "Data Protection in Cloud — Data Encryption",
+          "rawHeading": "5.5 Data Encryption *(NIST CSF: PR.DS-01, PR.DS-02)*",
+          "content": "- Confidential and Restricted data must be encrypted at rest using AES-256 or equivalent\n- All data in transit to and from cloud services must use TLS 1.2 or higher\n- the Organization-managed encryption keys are required for Restricted data; cloud provider-managed keys acceptable for Confidential data\n- Encryption key management procedures must be documented and reviewed annually\n- Key rotation must occur at least annually for customer-managed keys",
+          "nistTags": "PR.DS-01,PR.DS-02"
+        },
+        {
+          "sectionTitle": "Data Protection in Cloud — Data Residency and Sovereignty",
+          "rawHeading": "5.6 Data Residency and Sovereignty *(NIST CSF: PR.DS-01, GV.OC-03)*",
+          "content": "- Regulated personal data (e.g., EU personal data) must remain within approved geographic regions\n- Cloud service region configuration must be verified during provisioning and reviewed annually\n- Data residency requirements must be documented per service in the approved cloud register\n- Cloud service data replication or CDN configurations must not violate residency requirements",
+          "nistTags": "PR.DS-01,GV.OC-03"
+        },
+        {
+          "sectionTitle": "Data Protection in Cloud — Data Backup and Recovery",
+          "rawHeading": "5.7 Data Backup and Recovery *(NIST CSF: PR.DS-04, RC.RP-01)*",
+          "content": "- Cloud-hosted data must be backed up per the same schedule as equivalent on-premises data\n- Backups must be stored in a geographically separate cloud region or provider\n- Backup restoration must be tested at least annually\n- Recovery Time Objective (RTO) and Recovery Point Objective (RPO) must be defined per service",
+          "nistTags": "PR.DS-04,RC.RP-01"
+        },
+        {
+          "sectionTitle": "Cloud Configuration Security — Secure Configuration Baselines",
+          "rawHeading": "5.8 Secure Configuration Baselines *(NIST CSF: PR.PS-01, PR.PS-01)*",
+          "content": "- All cloud resources must be provisioned from approved configuration templates (Infrastructure as Code where possible)\n- Public access must be disabled by default for storage buckets, databases, and compute instances\n- Default service account credentials and API keys must be rotated immediately upon provisioning\n- Network security groups and firewall rules must follow deny-by-default with explicit allow rules\n- Cloud security posture management (CSPM) tools must be used to detect misconfigurations",
+          "nistTags": "PR.PS-01,PR.PS-01"
+        },
+        {
+          "sectionTitle": "Cloud Configuration Security — Network Segmentation",
+          "rawHeading": "5.9 Network Segmentation *(NIST CSF: PR.IR-01, PR.AA-07)*",
+          "content": "- Production, development, and testing environments must be logically separated\n- Inbound access to management interfaces must be restricted to known IPs or VPN\n- Inter-service communication must use private networking where available\n- Public-facing endpoints must be protected by a Web Application Firewall (WAF) for web services",
+          "nistTags": "PR.IR-01,PR.AA-07"
+        },
+        {
+          "sectionTitle": "Cloud Configuration Security — Infrastructure as Code (IaC) Security",
+          "rawHeading": "5.10 Infrastructure as Code (IaC) Security *(NIST CSF: PR.PS-01, PR.DS-06)*",
+          "content": "- Infrastructure as Code templates must be stored in version-controlled repositories\n- IaC changes must go through peer review and automated security scanning before deployment\n- Hardcoded credentials in IaC files are prohibited; use secrets management services\n- IaC security scanning must run as part of CI/CD pipelines",
+          "nistTags": "PR.PS-01,PR.DS-06"
+        },
+        {
+          "sectionTitle": "Monitoring and Incident Response — Cloud Logging and Monitoring",
+          "rawHeading": "5.11 Cloud Logging and Monitoring *(NIST CSF: DE.CM-01, DE.CM-01, DE.AE-03)*",
+          "content": "- Cloud audit logging (e.g., AWS CloudTrail, Azure Monitor, GCP Audit Logs) must be enabled for all services\n- Logs must be retained for a minimum of 90 days in cloud (1 year in aggregate)\n- Logs must be exported to a centralized, tamper-evident log management system\n- Alerts must be configured for: unauthorized access attempts, privilege escalation, public exposure of resources, large data transfers, and configuration changes to security controls\n- Log alerts must be reviewed within 24 hours",
+          "nistTags": "DE.CM-01,DE.CM-01,DE.AE-03"
+        },
+        {
+          "sectionTitle": "Monitoring and Incident Response — Cloud Security Incident Response",
+          "rawHeading": "5.12 Cloud Security Incident Response *(NIST CSF: RS.MA-01, RS.CO-02)*",
+          "content": "- Cloud security incidents follow the the Organization Incident Response Policy\n- Cloud provider security advisories must be reviewed weekly by [IT Contact]\n- Credentials suspected of compromise must be rotated within 1 hour\n- Exposed Restricted data in cloud storage must trigger immediate notification to [Security Officer] and follow the Data Breach Response Policy",
+          "nistTags": "RS.MA-01,RS.CO-02"
+        },
+        {
+          "sectionTitle": "Compliance and Monitoring",
+          "rawHeading": "Compliance and Monitoring *(NIST CSF: DE.CM-01, GV.OC-03)*",
+          "content": "- Quarterly cloud security posture review using CSPM tooling\n- Annual third-party review of cloud configurations for Critical services\n- Monthly review of identity and access management (IAM) policies and role assignments\n- Cloud security metrics must be included in the security KPI dashboard",
+          "nistTags": "DE.CM-01,GV.OC-03"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Using unapproved cloud services, misconfiguring cloud security controls, or exposing company data in cloud storage without authorization are serious policy violations. Violations must be reported to [Security Officer] and may result in disciplinary action and service suspension.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: ID.AM, PR.AA, PR.DS, DE.CM\n- NIST SP 800-144: Guidelines on Security and Privacy in Public Cloud Computing\n- NIST SP 800-190: Application Container Security Guide\n- CIS Benchmarks for AWS, Azure, GCP (as applicable)",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-router-switch-security-policy",
+      "docTitle": "Router and Switch Security Policy",
+      "sourcePath": "policies/05-infrastructure/router_switch_security_policy.md",
+      "domain": "05-infrastructure",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish security requirements for network infrastructure devices to protect against unauthorized access and ensure network integrity.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all routers, switches, and network infrastructure devices in company facilities and remote locations.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Access Control — Administrative Access",
+          "rawHeading": "9.1 Administrative Access",
+          "content": "- Change all default usernames and passwords immediately\n- Use role-based access with principle of least privilege\n- Implement strong authentication (minimum 15-character passwords)\n- Enable multi-factor authentication where supported\n- Maintain current list of authorized administrators",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Access Control — Remote Access",
+          "rawHeading": "9.2 Remote Access *(NIST CSF: PR.AA-05, PR.PS-02)*",
+          "content": "- Disable unused remote access protocols (Telnet, HTTP)\n- Use encrypted protocols only (SSH, HTTPS, SNMP v3)\n- Implement VPN access for remote management\n- Configure source IP restrictions for management access\n- Enable automatic session timeouts (15 minutes maximum)",
+          "nistTags": "PR.AA-05,PR.PS-02"
+        },
+        {
+          "sectionTitle": "Configuration Security — Secure Configuration Standards",
+          "rawHeading": "9.3 Secure Configuration Standards",
+          "content": "- Disable unnecessary services and protocols\n- Configure secure management protocols only\n- Implement network access control lists (ACLs)\n- Enable encryption for all management traffic\n- Configure NTP for accurate time synchronization",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Configuration Security — VLAN and Network Segmentation",
+          "rawHeading": "9.4 VLAN and Network Segmentation *(NIST CSF: PR.IR-01, PR.DS-07)*",
+          "content": "- Segment networks by function and security requirements\n- Isolate management networks from user networks\n- Configure inter-VLAN routing restrictions\n- Implement network access control for device connections\n- Document network topology and VLAN assignments",
+          "nistTags": "PR.IR-01,PR.DS-07"
+        },
+        {
+          "sectionTitle": "Monitoring and Logging — Security Monitoring",
+          "rawHeading": "9.5 Security Monitoring",
+          "content": "- Enable comprehensive logging of administrative actions\n- Configure SNMP monitoring with secure community strings\n- Implement network flow monitoring and analysis\n- Set up alerting for unauthorized configuration changes\n- Monitor for unusual network traffic patterns",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Monitoring and Logging — Log Management",
+          "rawHeading": "9.6 Log Management *(NIST CSF: DE.AE-03, PR.PS-04)*",
+          "content": "- Forward logs to centralized logging system\n- Retain logs for minimum 90 days\n- Protect log integrity with secure storage\n- Review logs regularly for security events\n- Correlate network events with security incidents",
+          "nistTags": "DE.AE-03,PR.PS-04"
+        },
+        {
+          "sectionTitle": "Physical Security — Physical Protection",
+          "rawHeading": "9.7 Physical Protection",
+          "content": "- Install network equipment in locked, secure locations\n- Implement environmental controls (temperature, humidity)\n- Restrict physical access to authorized personnel only\n- Secure console ports and unused network ports\n- Use cable locks and security enclosures where appropriate",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Maintenance and Updates — Patch Management",
+          "rawHeading": "9.8 Patch Management",
+          "content": "- Maintain current firmware versions on all devices\n- Test updates in non-production environment first\n- Schedule maintenance windows for critical updates\n- Document configuration changes and rollback procedures\n- Verify security configurations after updates",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Maintenance and Updates — Configuration Management",
+          "rawHeading": "9.9 Configuration Management *(NIST CSF: PR.DS-11, PR.DS-09)*",
+          "content": "- Backup configurations before making changes\n- Use configuration management tools where possible\n- Document all configuration changes with approval\n- Implement change control procedures\n- Regularly verify configurations against baselines",
+          "nistTags": "PR.DS-11,PR.DS-09"
+        },
+        {
+          "sectionTitle": "Incident Response — Network Security Incidents",
+          "rawHeading": "9.10 Network Security Incidents",
+          "content": "- Monitor for indicators of compromise on network devices\n- Isolate compromised devices immediately\n- Preserve evidence for incident analysis\n- Implement emergency access procedures if needed\n- Update security configurations based on incident findings",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Unauthorized modification of network device configurations, disabling required security controls, or failure to apply firmware updates within defined timelines are policy violations. Violations must be escalated to [Security Officer] and may result in device isolation, service suspension, and disciplinary action up to and including termination.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: PR.AA (Access Control), PR.PS (Protective Technology), DE.CM (Security Continuous Monitoring)",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-server-security-policy",
+      "docTitle": "Server Security Policy",
+      "sourcePath": "policies/05-infrastructure/server_security_policy.md",
+      "domain": "05-infrastructure",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish security requirements for server systems to protect against unauthorized access, ensure system integrity, and maintain availability of critical business services.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all physical and virtual servers, including on-premises, cloud, and hybrid environments.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Access Control and Authentication — Administrative Access",
+          "rawHeading": "11.1 Administrative Access",
+          "content": "- Implement principle of least privilege for all server access\n- Use role-based access control (RBAC) for administrative functions\n- Require multi-factor authentication for all administrative accounts\n- Disable or rename default administrator accounts\n- Implement privileged access management (PAM) solutions",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Access Control and Authentication — Service Accounts",
+          "rawHeading": "11.2 Service Accounts *(NIST CSF: PR.AA-01, PR.AA-02)*",
+          "content": "- Create dedicated service accounts for each application or service\n- Use strong, unique passwords for service accounts\n- Implement service account password rotation (90 days maximum)\n- Grant minimal permissions required for service functionality\n- Monitor service account usage and access patterns",
+          "nistTags": "PR.AA-01,PR.AA-02"
+        },
+        {
+          "sectionTitle": "System Hardening — Operating System Security",
+          "rawHeading": "11.3 Operating System Security",
+          "content": "- Apply security baselines and hardening guides (CIS benchmarks)\n- Disable unnecessary services, protocols, and features\n- Configure secure boot and system integrity protection\n- Implement host-based firewalls with restrictive rules\n- Enable system auditing and logging",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "System Hardening — Patch Management",
+          "rawHeading": "11.4 Patch Management *(NIST CSF: ID.RA-01, PR.PS-03)*",
+          "content": "- Implement automated patch management systems\n- Test patches in non-production environments first\n- Apply critical security patches within 72 hours\n- Maintain current inventory of installed software and versions\n- Document patch installation and rollback procedures",
+          "nistTags": "ID.RA-01,PR.PS-03"
+        },
+        {
+          "sectionTitle": "Data Protection — Data Encryption",
+          "rawHeading": "11.5 Data Encryption",
+          "content": "- Encrypt data at rest using approved encryption standards (AES-256)\n- Implement full disk encryption on server storage\n- Encrypt sensitive data in databases and applications\n- Use encrypted protocols for data transmission (TLS 1.2 minimum)\n- Manage encryption keys securely with key management systems",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Data Protection — Backup and Recovery",
+          "rawHeading": "11.6 Backup and Recovery *(NIST CSF: PR.DS-11, RC.RP-01)*",
+          "content": "- Implement automated, regular backup procedures\n- Test backup integrity and restoration procedures monthly\n- Store backups in secure, geographically separate locations\n- Encrypt backup data and secure backup credentials\n- Document recovery time and recovery point objectives",
+          "nistTags": "PR.DS-11,RC.RP-01"
+        },
+        {
+          "sectionTitle": "Network Security — Network Configuration",
+          "rawHeading": "11.7 Network Configuration",
+          "content": "- Implement network segmentation and micro-segmentation\n- Configure host-based and network firewalls\n- Disable unnecessary network services and ports\n- Use secure protocols for remote management (SSH, RDP over VPN)\n- Monitor network connections and traffic patterns",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Network Security — Remote Access",
+          "rawHeading": "11.8 Remote Access *(NIST CSF: PR.AA-05, PR.PS-02)*",
+          "content": "- Require VPN access for remote server management\n- Implement jump servers or bastion hosts for administrative access\n- Use encrypted remote access protocols only\n- Configure session timeouts and monitoring for remote sessions\n- Maintain logs of all remote access activities",
+          "nistTags": "PR.AA-05,PR.PS-02"
+        },
+        {
+          "sectionTitle": "Monitoring and Logging — Security Monitoring",
+          "rawHeading": "11.9 Security Monitoring",
+          "content": "- Implement endpoint detection and response (EDR) solutions\n- Configure comprehensive system and security event logging\n- Monitor for unauthorized software installation and configuration changes\n- Implement file integrity monitoring (FIM) for critical system files\n- Set up automated alerting for security events",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Monitoring and Logging — Log Management",
+          "rawHeading": "11.10 Log Management *(NIST CSF: DE.AE-03, PR.PS-04)*",
+          "content": "- Forward logs to centralized security information and event management (SIEM)\n- Retain security logs for minimum 1 year\n- Protect log integrity with secure storage and access controls\n- Regularly review logs for security incidents and anomalies\n- Correlate server events with network and application security events",
+          "nistTags": "DE.AE-03,PR.PS-04"
+        },
+        {
+          "sectionTitle": "Virtualization Security — Hypervisor Security",
+          "rawHeading": "11.11 Hypervisor Security",
+          "content": "- Harden hypervisor platforms according to vendor security guides\n- Implement virtual machine isolation and resource controls\n- Monitor virtual machine sprawl and unauthorized VM creation\n- Secure virtual machine templates and images\n- Implement secure VM migration and backup procedures",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Virtualization Security — Container Security",
+          "rawHeading": "11.12 Container Security *(NIST CSF: PR.DS-06, PR.PS-04)*",
+          "content": "- Scan container images for vulnerabilities before deployment\n- Implement container runtime security and monitoring\n- Use minimal base images and remove unnecessary components\n- Implement container network segmentation and policies\n- Monitor container behavior for anomalous activity",
+          "nistTags": "PR.DS-06,PR.PS-04"
+        },
+        {
+          "sectionTitle": "Cloud Server Security — Cloud Configuration",
+          "rawHeading": "11.13 Cloud Configuration",
+          "content": "- Implement cloud security posture management (CSPM)\n- Configure cloud security groups and network access controls\n- Enable cloud provider security monitoring and logging\n- Implement identity and access management (IAM) best practices\n- Regular security assessment of cloud configurations",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Cloud Server Security — Shared Responsibility",
+          "rawHeading": "11.14 Shared Responsibility *(NIST CSF: GV.SC-01, GV.SC-03)*",
+          "content": "- Understand cloud provider security responsibilities vs. customer responsibilities\n- Implement additional security controls for customer-managed components\n- Monitor cloud provider security advisories and updates\n- Maintain documentation of cloud security configurations\n- Regular review of cloud service agreements and security requirements",
+          "nistTags": "GV.SC-01,GV.SC-03"
+        },
+        {
+          "sectionTitle": "Incident Response — Server Security Incidents",
+          "rawHeading": "11.15 Server Security Incidents",
+          "content": "- Implement automated incident detection and alerting\n- Isolate compromised servers immediately while preserving evidence\n- Collect forensic images before system remediation\n- Coordinate with security response team for incident analysis\n- Document server security incidents and lessons learned",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Maintenance and Change Management — Server Maintenance",
+          "rawHeading": "11.16 Server Maintenance",
+          "content": "- Schedule regular maintenance windows for updates and configuration changes\n- Implement change control procedures for server modifications\n- Test changes in development/staging environments first\n- Maintain server configuration baselines and documentation\n- Verify security configurations after maintenance activities",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Maintenance and Change Management — Decommissioning",
+          "rawHeading": "11.17 Decommissioning *(NIST CSF: PR.DS-03, PR.DS-09)*",
+          "content": "- Securely wipe or destroy storage media before disposal\n- Remove server access credentials and certificates\n- Update network configurations and firewall rules\n- Document decommissioning activities and data destruction\n- Transfer any required data or services to replacement systems",
+          "nistTags": "PR.DS-03,PR.DS-09"
+        },
+        {
+          "sectionTitle": "Performance and Capacity Monitoring — System Monitoring",
+          "rawHeading": "11.18 System Monitoring",
+          "content": "- Monitor server performance, capacity, and availability\n- Implement alerting for system resource thresholds\n- Track system performance trends and capacity planning\n- Monitor for performance anomalies that may indicate security issues\n- Maintain service level agreements (SLAs) for critical servers",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Unauthorized changes to server configurations, disabling required security controls, or failure to apply required patches within defined timelines are policy violations. Violations must be escalated to [Security Officer] and may result in system isolation, service suspension, and disciplinary action up to and including termination.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: PR.AA (Access Control), PR.DS (Data Security), PR.PS (Platform Security), PR.IR (Infrastructure Resilience), DE.CM (Security Continuous Monitoring), DE.AE (Anomalies and Events)",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-vulnerability-patch-management-policy",
+      "docTitle": "Vulnerability and Patch Management Policy",
+      "sourcePath": "policies/05-infrastructure/vulnerability_patch_management_policy.md",
+      "domain": "05-infrastructure",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish requirements for identifying, prioritizing, and remediating security vulnerabilities across the Organization systems, applications, and infrastructure in a timely and consistent manner.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all the Organization-owned or managed systems including servers, workstations, network devices, cloud infrastructure, mobile devices, and applications, whether on-premises or hosted.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Vulnerability Management Program — Asset Inventory",
+          "rawHeading": "6.1 Asset Inventory *(NIST CSF: ID.AM-01, ID.AM-02)*",
+          "content": "- [IT Contact] must maintain an up-to-date inventory of all hardware and software assets\n- Asset inventory must include: asset name, type, owner, OS/software version, network location, data classification of hosted data\n- Inventory must be reviewed and reconciled monthly\n- New assets must be added to the inventory within 5 business days of deployment\n- Decommissioned assets must be removed from inventory within 5 business days",
+          "nistTags": "ID.AM-01,ID.AM-02"
+        },
+        {
+          "sectionTitle": "Vulnerability Management Program — Vulnerability Scanning",
+          "rawHeading": "6.2 Vulnerability Scanning *(NIST CSF: ID.RA-01, ID.RA-01)*",
+          "content": "- Authenticated vulnerability scans must be performed on all systems at minimum:\n  - **External-facing systems:** Weekly\n  - **Internal servers and infrastructure:** Monthly\n  - **Workstations:** Monthly\n  - **New systems:** Before production deployment\n- Scans must be performed using an approved vulnerability scanner\n- Scan credentials must be managed securely and rotated quarterly\n- Scan results must be reviewed by [IT Contact] within 3 business days of completion",
+          "nistTags": "ID.RA-01,ID.RA-01"
+        },
+        {
+          "sectionTitle": "Vulnerability Management Program — Penetration Testing",
+          "rawHeading": "6.3 Penetration Testing *(NIST CSF: ID.RA-01, ID.RA-01)*",
+          "content": "- External penetration test must be conducted at least annually by a qualified third party\n- Internal penetration test (or red team exercise) must be conducted at least every 2 years\n- Critical findings from penetration tests must be remediated within the critical vulnerability SLA (see 6.5)\n- All penetration test reports must be retained and provided to [Security Officer]",
+          "nistTags": "ID.RA-01,ID.RA-01"
+        },
+        {
+          "sectionTitle": "Vulnerability Prioritization — Severity Classification",
+          "rawHeading": "6.4 Severity Classification *(NIST CSF: ID.RA-03, ID.RA-04)*",
+          "content": "Vulnerabilities are classified using the CVSS (Common Vulnerability Scoring System):\n\n| Severity | CVSS Score | Definition |\n|----------|-----------|------------|\n| **Critical** | 9.0–10.0 | Remote code execution, authentication bypass, direct data exposure |\n| **High** | 7.0–8.9 | Significant risk with likely exploitation path |\n| **Medium** | 4.0–6.9 | Limited impact or requires user interaction/local access |\n| **Low** | 0.1–3.9 | Minimal risk; defense-in-depth improvement |\n| **Informational** | N/A | Configuration findings without direct risk |\n\nAdditional factors that elevate priority:\n- Active exploitation in the wild (CISA KEV catalog)\n- Presence on externally-facing systems\n- Systems hosting Restricted or Confidential data\n- Systems with no compensating controls",
+          "nistTags": "ID.RA-03,ID.RA-04"
+        },
+        {
+          "sectionTitle": "Vulnerability Prioritization — Remediation SLAs",
+          "rawHeading": "6.5 Remediation SLAs *(NIST CSF: RS.MA-03, ID.RA-01)*",
+          "content": "| Severity | Remediation Deadline | Exceptions Allowed |\n|----------|---------------------|--------------------|\n| Critical | 72 hours from discovery | Only with [Security Officer] written approval and compensating control |\n| High | 14 days from discovery | [Security Officer] approval required; compensating control required |\n| Medium | 30 days from discovery | [IT Contact] approval; documented risk acceptance |\n| Low | 90 days from discovery | [IT Contact] approval; included in next scheduled maintenance |\n| Informational | Best effort; next quarterly cycle | No formal exception required |\n\nSLA clock starts at the time the vulnerability is confirmed, not when the scan runs.",
+          "nistTags": "RS.MA-03,ID.RA-01"
+        },
+        {
+          "sectionTitle": "Patch Management — Patch Sources and Inventory",
+          "rawHeading": "6.6 Patch Sources and Inventory *(NIST CSF: ID.RA-01, ID.AM-02)*",
+          "content": "- [IT Contact] maintains a software inventory sufficient to identify all patchable components\n- Official vendor update channels must be used for all patches\n- Security-relevant updates must be tracked from vendor advisories, CISA alerts, and CVE databases\n- Software Bill of Materials (SBOM) must be maintained for internally developed applications",
+          "nistTags": "ID.RA-01,ID.AM-02"
+        },
+        {
+          "sectionTitle": "Patch Management — Patch Testing and Deployment",
+          "rawHeading": "6.7 Patch Testing and Deployment *(NIST CSF: ID.RA-01, PR.PS-01)*",
+          "content": "- Patches rated Critical or High must be deployed using an emergency change process (see Change Management Policy)\n- Non-critical patches are batched and deployed during scheduled maintenance windows\n- Patches must be tested in a non-production environment before production deployment when time permits\n- Test and production environments must use equivalent OS/software versions\n- Rollback procedures must be documented before applying patches to production systems\n- Deployment status must be verified for each system after patching",
+          "nistTags": "ID.RA-01,PR.PS-01"
+        },
+        {
+          "sectionTitle": "Patch Management — Patch Maintenance Windows",
+          "rawHeading": "6.8 Patch Maintenance Windows *(NIST CSF: ID.RA-01)*",
+          "content": "- Standard maintenance window: [Day of week], [Time range] (configure per organization)\n- Emergency patching may occur outside maintenance windows with [IT Contact] approval\n- System owners must be notified at least 48 hours before standard patching; 2 hours for emergency patching\n- Post-patch system validation must be completed within 4 hours of deployment",
+          "nistTags": "ID.RA-01"
+        },
+        {
+          "sectionTitle": "Patch Management — End-of-Life and Unsupported Software",
+          "rawHeading": "6.9 End-of-Life and Unsupported Software *(NIST CSF: PR.PS-01, ID.AM-02)*",
+          "content": "- Software and systems approaching end-of-life (EOL) must be flagged 12 months before EOL date\n- No unsupported software may be used to process Confidential or Restricted data\n- EOL systems must be isolated from the network or decommissioned within 90 days of EOL\n- Exceptions require [Security Officer] written approval, documented compensating controls, and a migration plan\n- EOL status must be tracked in the asset inventory",
+          "nistTags": "PR.PS-01,ID.AM-02"
+        },
+        {
+          "sectionTitle": "Exception Management — Vulnerability Exceptions",
+          "rawHeading": "6.10 Vulnerability Exceptions *(NIST CSF: ID.RA-06, GV.PO-01)*",
+          "content": "When remediation within SLA is not feasible:\n- Submit exception request to [Security Officer] before SLA expiry\n- Exception request must include: vulnerability details, business justification, compensating control description, proposed remediation date\n- Exceptions for Critical vulnerabilities require executive sign-off\n- Approved exceptions must be reviewed monthly until resolved\n- Maximum exception duration: Critical (30 days), High (90 days), Medium (180 days)",
+          "nistTags": "ID.RA-06,GV.PO-01"
+        },
+        {
+          "sectionTitle": "Metrics and Reporting — Vulnerability Metrics",
+          "rawHeading": "6.11 Vulnerability Metrics *(NIST CSF: ID.RA-06, ID.RA-01)*",
+          "content": "[IT Contact] must track and report monthly to [Security Officer]:\n- Total open vulnerabilities by severity\n- Mean Time to Remediate (MTTR) by severity\n- % of vulnerabilities remediated within SLA\n- Vulnerabilities in exception status\n- New critical/high vulnerabilities identified this period\n- Systems with overdue patches\n\nResults must be included in the monthly security KPI dashboard.",
+          "nistTags": "ID.RA-06,ID.RA-01"
+        },
+        {
+          "sectionTitle": "Compliance and Monitoring",
+          "rawHeading": "Compliance and Monitoring *(NIST CSF: ID.RA-01, ID.RA-01)*",
+          "content": "- Monthly vulnerability scan results reviewed by [IT Contact]\n- Quarterly executive summary of vulnerability posture to leadership\n- Annual program review by [Security Officer] to assess effectiveness\n- Unpatched critical systems flagged in daily automated reports",
+          "nistTags": "ID.RA-01,ID.RA-01"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Failure to remediate vulnerabilities within defined SLAs, failure to report scanning results, or bypassing the patch testing process are policy violations. Violations must be escalated to [Security Officer] and may result in system isolation, service interruption, or disciplinary action.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: ID.RA (Risk Assessment), PR.PS (Information Protection Processes), DE.CM (Security Continuous Monitoring)\n- NIST SP 800-40: Guide to Enterprise Patch Management Planning\n- CISA Known Exploited Vulnerabilities (KEV) Catalog\n- Common Vulnerability Scoring System (CVSS) v3.1",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-wireless-communication-policy",
+      "docTitle": "Wireless Communication Policy",
+      "sourcePath": "policies/05-infrastructure/wireless_communication_policy.md",
+      "domain": "05-infrastructure",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To establish security requirements for wireless networks and devices to protect against unauthorized access and ensure secure wireless communications.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Applies to all wireless networks, access points, and wireless-enabled devices used for business purposes.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Wireless Network Security — Network Authentication and Encryption",
+          "rawHeading": "10.1 Network Authentication and Encryption",
+          "content": "- Implement WPA3 encryption (WPA2 minimum acceptable)\n- Use enterprise authentication (802.1X) for business networks\n- Configure strong pre-shared keys (minimum 20 characters) for small networks\n- Disable WPS (Wi-Fi Protected Setup) functionality\n- Implement certificate-based authentication where possible",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Wireless Network Security — Network Segmentation",
+          "rawHeading": "10.2 Network Segmentation *(NIST CSF: PR.IR-01, PR.DS-07)*",
+          "content": "- Separate guest networks from business networks\n- Isolate IoT and personal devices on dedicated networks\n- Implement network access control (NAC) for device authentication\n- Configure firewall rules between wireless network segments\n- Monitor inter-network communications",
+          "nistTags": "PR.IR-01,PR.DS-07"
+        },
+        {
+          "sectionTitle": "Access Point Configuration — Secure Configuration",
+          "rawHeading": "10.3 Secure Configuration",
+          "content": "- Change default administrative credentials immediately\n- Disable SSID broadcasting for internal business networks\n- Configure automatic firmware updates where supported\n- Enable MAC address filtering for high-security networks\n- Position access points to minimize signal outside business premises",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Access Point Configuration — Access Point Management",
+          "rawHeading": "10.4 Access Point Management *(NIST CSF: PR.AA-01, PR.PS-02)*",
+          "content": "- Use centralized wireless management systems\n- Implement role-based administration\n- Enable encrypted management protocols (HTTPS, SSH)\n- Configure automatic session timeouts for administrative access\n- Maintain inventory of all wireless access points",
+          "nistTags": "PR.AA-01,PR.PS-02"
+        },
+        {
+          "sectionTitle": "Device Security — Personal Device Usage (BYOD)",
+          "rawHeading": "10.5 Personal Device Usage (BYOD)",
+          "content": "- Require device registration and approval\n- Implement mobile device management (MDM) solutions\n- Enforce device encryption for business data access\n- Configure automatic screen locks and remote wipe capabilities\n- Separate business data from personal data",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Device Security — Corporate Device Management",
+          "rawHeading": "10.6 Corporate Device Management",
+          "content": "- Install and maintain endpoint security software\n- Configure automatic security updates\n- Implement certificate-based network authentication\n- Monitor device compliance with security policies\n- Maintain device inventory and ownership records",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Monitoring and Detection — Wireless Security Monitoring",
+          "rawHeading": "10.7 Wireless Security Monitoring",
+          "content": "- Implement wireless intrusion detection systems (WIDS)\n- Monitor for rogue access points and unauthorized devices\n- Scan for weak encryption and security misconfigurations\n- Detect wireless network attacks and anomalies\n- Log and analyze wireless network traffic patterns",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Monitoring and Detection — Incident Response",
+          "rawHeading": "10.8 Incident Response *(NIST CSF: DE.AE-02, RS.MA-01)*",
+          "content": "- Establish procedures for wireless security incidents\n- Quarantine suspicious devices immediately\n- Investigate unauthorized network access attempts\n- Document security events and response actions\n- Update security configurations based on incident findings",
+          "nistTags": "DE.AE-02,RS.MA-01"
+        },
+        {
+          "sectionTitle": "Guest Network Management — Guest Access Controls",
+          "rawHeading": "10.9 Guest Access Controls",
+          "content": "- Implement time-limited guest access credentials\n- Require guest registration and acknowledgment of terms\n- Isolate guest traffic from business networks\n- Monitor guest network usage and bandwidth\n- Provide guest access documentation and support",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Compliance and Auditing — Wireless Security Assessment",
+          "rawHeading": "10.10 Wireless Security Assessment",
+          "content": "- Conduct quarterly wireless security assessments\n- Perform annual penetration testing of wireless networks\n- Audit device compliance with security policies\n- Review and update wireless security configurations\n- Document assessment findings and remediation actions",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Using unapproved wireless networks to transmit company data, connecting unauthorized devices to company wireless infrastructure, or disabling required wireless security controls are policy violations. Violations must be reported to [Security Officer] and may result in network access suspension and disciplinary action up to and including termination.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: PR.AA (Access Control), PR.DS (Data Security), PR.PS (Protective Technology), DE.CM (Security Continuous Monitoring)",
+          "nistTags": ""
+        }
+      ]
+    },
+    {
+      "docId": "hb-policy-disaster-recovery-plan-policy",
+      "docTitle": "Disaster Recovery Plan Policy",
+      "sourcePath": "policies/06-continuity/disaster_recovery_plan_policy.md",
+      "domain": "06-continuity",
+      "sections": [
+        {
+          "sectionTitle": "Purpose",
+          "rawHeading": "Purpose",
+          "content": "To ensure business continuity and rapid recovery of critical systems and data following a disaster or significant disruption.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Scope",
+          "rawHeading": "Scope",
+          "content": "Covers all critical business systems, applications, and data necessary for company operations.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Business Impact Analysis — Critical Systems (RTO: 4 hours, RPO: 1 hour):",
+          "rawHeading": "Critical Systems (RTO: 4 hours, RPO: 1 hour):",
+          "content": "- [Primary business application]\n- Email systems\n- Financial systems\n- Customer databases",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "Recovery Procedures — Activation Criteria",
+          "rawHeading": "4.1 Activation Criteria *(NIST CSF: RS.MA-01)*",
+          "content": "The disaster recovery plan is activated when:\n- Critical systems are unavailable for more than 2 hours\n- Data center or primary facility is inaccessible\n- Cyber incident significantly impacts business operations\n- Natural disaster affects primary operations",
+          "nistTags": "RS.MA-01"
+        },
+        {
+          "sectionTitle": "Recovery Procedures — Recovery Team Structure",
+          "rawHeading": "4.2 Recovery Team Structure *(NIST CSF: PR.AT-01)*",
+          "content": "- **DR Coordinator**: Overall recovery management\n- **IT Recovery Team**: System and data restoration\n- **Business Recovery Team**: Business process continuity\n- **Communications Team**: Internal and external communications",
+          "nistTags": "PR.AT-01"
+        },
+        {
+          "sectionTitle": "Recovery Procedures — Data Recovery Procedures",
+          "rawHeading": "4.3 Data Recovery Procedures *(NIST CSF: PR.DS-11, RC.RP-01)*",
+          "content": "- Verify backup integrity before restoration\n- Restore critical systems first based on priority order\n- Test system functionality before declaring systems operational\n- Document all recovery actions and timeline",
+          "nistTags": "PR.DS-11,RC.RP-01"
+        },
+        {
+          "sectionTitle": "Recovery Procedures — Alternative Operations",
+          "rawHeading": "4.4 Alternative Operations *(NIST CSF: RC.CO-03)*",
+          "content": "- Activate backup facility or cloud resources\n- Implement manual procedures for critical processes\n- Establish alternative communication methods\n- Coordinate with vendors and service providers",
+          "nistTags": "RC.CO-03"
+        },
+        {
+          "sectionTitle": "Testing and Maintenance",
+          "rawHeading": "Testing and Maintenance *(NIST CSF: RS.MA-01, ID.IM-01)*",
+          "content": "- Conduct quarterly backup restoration tests\n- Annual disaster recovery exercise\n- Semi-annual plan review and updates\n- Document test results and improvement actions",
+          "nistTags": "RS.MA-01,ID.IM-01"
+        },
+        {
+          "sectionTitle": "Enforcement",
+          "rawHeading": "Enforcement",
+          "content": "Failure to maintain required backups, failure to participate in mandatory disaster recovery testing, or failure to follow established recovery procedures during a declared disaster are policy violations. Violations must be reported to [Security Officer] and may result in disciplinary action up to and including termination.",
+          "nistTags": ""
+        },
+        {
+          "sectionTitle": "References",
+          "rawHeading": "References",
+          "content": "- NIST CSF 2.0: GV.OC (Business Environment), PR.PS (Information Protection), RC (Recover)",
+          "nistTags": ""
+        }
+      ]
+    }
+  ],
+  "questionnaire": {
+    "standard": "Customer Security Questionnaire",
+    "version": "1.0",
+    "type": "questionnaire",
+    "webLink": "#",
+    "sections": [
+      {
+        "title": "Data Privacy",
+        "requirements": [
+          {
+            "ref": "0.0",
+            "title": "Does the organization have a Privacy Policy which is applicable to the relevant service? Please include a link.",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "0.1",
+            "title": "Does the organization collect, process, or store any personal data to perform the relevant services? (i.e. data that individually identifies a person, such as name, email, phone number, ssn, bank account information, card information, online identifier, etc.)",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "0.2",
+            "title": "If so, who are the data subjects and what are the data fields?",
+            "applicable": true
+          },
+          {
+            "ref": "0.3",
+            "title": "If the organization processes personal data, do they support consumer requests to have this data accessed, deleted, and corrected, as well as to opt out of the processing of their data?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "0.4",
+            "title": "Does the organization sell, or make available for material consideration, any personal data? If so, do they support consumer rights to opt out of the sale of their data?",
+            "applicable": true,
+            "response": "no"
+          },
+          {
+            "ref": "0.5",
+            "title": "Does the organization offer an opt-out mechanism for direct marketing, if relevant?",
+            "applicable": true,
+            "response": "yes"
+          }
+        ]
+      },
+      {
+        "title": "Data Security",
+        "requirements": [
+          {
+            "ref": "1.0",
+            "title": "Does the organization have a documented security program and is the security program periodically reviewed and updated to meet organizational requirements?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.1",
+            "title": "Is the organization's security program based on a known framework (e.g. ISO 27000 series, NIST 800-53, etc.)? If yes, can the organization provide certification or attestation of compliance with ISO 27001/27002, SOC 2 Type 2/SSAE18?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.2",
+            "title": "Please provide a copy of the working security program controls (e.g. Information Security Policy ToC)",
+            "applicable": true
+          },
+          {
+            "ref": "1.3",
+            "title": "Does the organization have a dedicated security function or team?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.4",
+            "title": "Does the organization maintain 24x7 coverage for responding to security alerts and events?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.5",
+            "title": "What is the title of highest seniority employee responsible for the protection of information and information systems within the organization?",
+            "applicable": true
+          },
+          {
+            "ref": "1.6",
+            "title": "Does the organization's security program have approval from executive management?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.7",
+            "title": "Does the organization have procedures for reviewing accounts and account access for all in-scope systems, and does the organization periodically follow defined procedures for reviewing accounts and account access within in-scope systems?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.8",
+            "title": "Does the organization use shared accounts for user or system access? If so, what steps does the organization take to ensure auditability of individual user actions?",
+            "applicable": true,
+            "response": "no"
+          },
+          {
+            "ref": "1.9",
+            "title": "What types of flow controls exist to prevent the flow of sensitive data from inside of organization controlled networks to public, external networks? Do any mechanisms exist to prevent or detect exfiltration of Affirm-related data?",
+            "applicable": true
+          },
+          {
+            "ref": "1.10",
+            "title": "What processes does the organization use to achieve separation of duties and the principle of least privilege?",
+            "applicable": true
+          },
+          {
+            "ref": "1.11",
+            "title": "What restrictions exist within the organizations network and systems that assist with the prevention of unauthorized remote access to the organizations intranet? Access to application servers? Access to database servers?",
+            "applicable": true
+          },
+          {
+            "ref": "1.12",
+            "title": "Besides major cloud platforms (i.e. AWS, GCP, Azure), does the organization rely on external information systems for handling of in-scope data or data processing? Has the organization established vendor security agreements and/or terms of conditions with the external entities?",
+            "applicable": true
+          },
+          {
+            "ref": "1.13",
+            "title": "Does the organization provide basic security awareness training to information system users (including managers, senior executives, and contractors)? Does this policy apply to new users? Do users undergo periodic security awareness training thereafter? Are security training records available upon request?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.14",
+            "title": "Does the organization provide role-based security training to personnel? Are security training records available upon request?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.15",
+            "title": "Does the organization log and audit logs for the following events: unsuccessful login attempts, successful login attempts, privilege escalation, account creation, password changes, unrecognized processes?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.16",
+            "title": "Does the organization alert in the event of failure or loss of logging mechanisms within in-scope systems?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.17",
+            "title": "Does the organization have mechanisms and/or apply processes that enable the organization to review and analyze information system logs for in-scope systems?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.18",
+            "title": "Do in-scope information systems protect audit information and audit tools from unauthorized access, modification, and deletion? What protection mechanisms exist that prevent the modification or deletion of audit information?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.19",
+            "title": "Does the organization have the capability to audit commands executed during user sessions within in-scope information systems?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.20",
+            "title": "Does the organization have a security assessment plan under active use within the organization? Is the security assessment plan available upon request?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.21",
+            "title": "What process does the organization apply in the design, documentation, development, and approval of interconnections to external information systems?",
+            "applicable": true
+          },
+          {
+            "ref": "1.22",
+            "title": "Does the organization conduct in-house or third-party penetration testing on a periodic basis? At what frequency? Is a copy of the last third-party penetration test available upon request?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.23",
+            "title": "Does the organization employ a configuration change control system capable of documenting and recording changes within applicable information systems, including personnel responsible for changes within the system?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.24",
+            "title": "Does the organization analyze changes to applicable information systems to determine potential security impacts prior to change implementation? Please describe related processes.",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.25",
+            "title": "Does the organization develop and document an inventory of information system components that is regularly updated for accuracy and includes all system operating systems, installed packages and software, and the versions of both?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.26",
+            "title": "Does the organization maintain and enforce policies determining allowed software within all in-scope information systems, and monitor installed software to ensure compliance with defined policies?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.27",
+            "title": "Does the organization have a defined disaster recovery plan? Is the disaster recovery plan available upon request?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.28",
+            "title": "Does the organization test the disaster recovery plan, whether a table-top test exercise or comprehensive exercise? If so, at what frequency?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.29",
+            "title": "Does the organization conduct backups of user-level and system-level information contained within in-scope information systems? Does the organization protect the confidentiality, integrity, and availability of backups? Please describe processes to provide insight.",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.30",
+            "title": "Does the organization ensure that in-scope information systems uniquely identify and authenticate organizational users, or processes acting on behalf of organizational users?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.31",
+            "title": "Do in-scope information systems require multifactor authentication for access, either directly or indirectly? Indirect multifactor authentication is defined as requiring multifactor authentication as a required step to obtain access to a network containing in-scope information systems but perhaps not required for access to the information system itself.",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.32",
+            "title": "Does the organization use automated mechanisms to ensure that only organizational devices are used during access, either local ore remote, to in-scope information systems?",
+            "applicable": true,
+            "response": "no"
+          },
+          {
+            "ref": "1.33",
+            "title": "Does the organization ensure that authenticators (such as passwords) comply with organizational content policies, such as ensuring that authenticators have sufficient strength of mechanisms for their intended use?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.34",
+            "title": "Does the organization ensure that default authenticators are modified prior to information system installation?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.35",
+            "title": "For in-scope information systems, does the organization restrict mechanisms for authentication to those approved within FIPS Publication 140-2? Please list any applicable algorithms not approved within FIPS 140-2.",
+            "applicable": true,
+            "response": "no"
+          },
+          {
+            "ref": "1.36",
+            "title": "Does the organization employ techniques/mechanisms to assess suspicious authentication behavior?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.37",
+            "title": "Does the organization provide incident response training to in-scope information system users? At what frequency?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.38",
+            "title": "Does the organization test the incident response capability for the information system? If so, when was the last test conducted?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.39",
+            "title": "Does the organization have a documented incident response plan? Is this documentation available upon request?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.40",
+            "title": "Does the organization utilize external or third-party resources for maintenance of in-scope information systems? Have any third-party resources undergone screening processes similar to those required of internal personnel?",
+            "applicable": true,
+            "response": "no"
+          },
+          {
+            "ref": "1.41",
+            "title": "Does the organization sanitize in-scope media prior to disposal? Explain.",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.42",
+            "title": "Does the organization redact sensitive information during log collection within in-scope information systems and applications?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.43",
+            "title": "Please describe physical access control requirements to locations that provide access to internal networks. What steps does the organization take to ensure that physical access to organizational locations is not breached?",
+            "applicable": true
+          },
+          {
+            "ref": "1.44",
+            "title": "Does the organization employ technology and or processes to track and monitor the location and movement of network connected assets within the organization's physical security scope?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.45",
+            "title": "Does the organization screen individuals prior to authorizing access to in-scope information systems?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.46",
+            "title": "Upon termination or transfer of personnel, does the organization disable physical/logical system access and terminate/revoke credentials associated with the individual?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.47",
+            "title": "Does the organization require access agreements/contracts with personnel before provisioning access to sensitive in-scope data?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.48",
+            "title": "Does the organization have any offsite or offshore locations for in-scope processing or IT support? If yes, please provide locations and description.",
+            "applicable": true,
+            "response": "no"
+          },
+          {
+            "ref": "1.49",
+            "title": "Has the organization developed impact-level categorization for in-scope information and information systems, and has the organization applied categorization to relevant systems/data?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.50",
+            "title": "Does the organization have a risk assessment process that has been applied to in-scope systems and data?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.51",
+            "title": "Does the organization perform vulnerability scanning? Please describe the types of vulnerability scanning employed.",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.52",
+            "title": "Does the organization employ a system development life cycle when implementing new systems or substantial modifications to existing systems? Please describe how security is applied throughout the process.",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.53",
+            "title": "Does the organization require that providers of external information system services comply with organizational information security requirements?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.54",
+            "title": "Does the organization require developers and/or software managers to track security flaws and flaw resolution within in-scope information systems?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.55",
+            "title": "What steps or processes exist within the organization to protect in-scope information systems against supply chain attacks?",
+            "applicable": true
+          },
+          {
+            "ref": "1.56",
+            "title": "Does the organization replace system components when support for the components is no longer available from the developer, vendor, or manufacturer? Does the organization provide exceptions for this policy, and if so, do exceptions exist within in-scope components?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.57",
+            "title": "For in-scope systems, does the organization employ any services or mechanisms to protect against or limit the effects of denial of service attacks?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.58",
+            "title": "Does the organization monitor and control communications at the external boundary of in-scope information systems, and at key internal boundaries within the system?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.59",
+            "title": "Do in-scope information systems protect the confidentiality and integrity of transmitted information using a security function approved within FIPS Publication 140-2? Please list any applicable algorithms not approved within FIPS 140-2.",
+            "applicable": true
+          },
+          {
+            "ref": "1.60",
+            "title": "Does the organization have cryptographic key establishment and management procedures, including key generation, distribution, storage, access and destruction?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.61",
+            "title": "Do in-scope information systems protect the confidentiality of information at rest using a security function approved within FIPS Publication 140-2 (e.g. AES)? Please list any applicable algorithms not approved within FIPS 140-2.",
+            "applicable": true
+          },
+          {
+            "ref": "1.62",
+            "title": "Will all scoped data reside within the U.S.? If not, please provide data center locations.",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.63",
+            "title": "Does the organization employ malicious code protection mechanisms? Please list in-scope mechanisms.",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.64",
+            "title": "Does the organization monitor in-scope systems to detect attacks and indicators of potential attacks / unauthorized access? Examples of techniques include intrusion detection systems, backdoor detection, and other advanced persistent threat detection.",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.65",
+            "title": "Does the organization receive information system security alerts, advisories, and directives pertaining to in-scope system software and hardware, and have a process to track corresponding action items?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.66",
+            "title": "Do in-scope information systems restrict and validate externally supplied input to protect against malicious intent from attackers? Does the organization employ an methodical approach to ensure adequate protection across all in-scope systems?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.67",
+            "title": "Does the organization ensure that all public-facing systems only provide the minimum required information to prevent against sensitive information or authenticator leakage?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.68",
+            "title": "Does the organization have a formal process for conducting risk assessments for its service providers for in-scope work? Describe.",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.69",
+            "title": "Does the organization logically separate the data of different customers?",
+            "applicable": true,
+            "response": "yes"
+          },
+          {
+            "ref": "1.70",
+            "title": "Does the organization support the deletion and return of its clients' data? Please indicate what type of data can be returned/deleted.",
+            "applicable": true,
+            "response": "yes"
+          }
+        ]
+      }
+    ],
+    "domains": []
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "runDate": "2026-12-19T05:11:11Z",
+  "source": "Exact completed stdout from task-559.log (final json.dumps hit np.int64 in sanityCheck; fixed int() cast in bench_jina_reranker_v35.py afterward)",
+  "gpu": "NVIDIA GeForce GTX 1660 SUPER",
+  "torchVersion": "2.16.0+cu132",
+  "modelId": "jinaai/jina-reranker-v3.5",
+  "license": "CC-BY-NC-4.0 (NON-COMMERCIAL)",
+  "dtype": "fp32",
+  "maxDocLength": 8192,
+  "maxQueryLength": 1024,
+  "sanityCheck": [[0, 0.4425], [1, -0.1952]],
+  "loadMs": 4200.0,
+  "results": [
+    {
+      "name": "jina-reranker-v3.5 (fp32 listwise) on Qwen3-Embedding-0.6B (Q8_0 GGUF) top-20",
+      "baseRetriever": "qwen3_0.6b",
+      "baseRecallAt20": 0.913,
+      "avgRerankLatencyMs": 6450.4,
+      "p95RerankLatencyMs": 13282.2,
+      "peakVramGB": 5.03,
+      "oomFallbacks": 2,
+      "pureRerank": { "queries": 50, "recallAt1": 0.282, "recallAt3": 0.588, "recallAt5": 0.732, "hitRateAt1": 0.76, "hitRateAt5": 0.96, "mrrAt5": 0.847, "ndcgAt5": 0.711 },
+      "fusionComparisons": {
+        "RRF 1:1": { "queries": 50, "recallAt1": 0.288, "recallAt3": 0.623, "recallAt5": 0.732, "hitRateAt1": 0.78, "hitRateAt5": 0.94, "mrrAt5": 0.852, "ndcgAt5": 0.722 },
+        "RRF 2:1 dense": { "queries": 50, "recallAt1": 0.31, "recallAt3": 0.635, "recallAt5": 0.727, "hitRateAt1": 0.84, "hitRateAt5": 0.96, "mrrAt5": 0.889, "ndcgAt5": 0.734 }
+      }
+    },
+    {
+      "name": "jina-reranker-v3.5 (fp32 listwise) on Octen-Embedding-4B (Q4_K_M GGUF) top-20",
+      "baseRetriever": "octen_4b",
+      "baseRecallAt20": 0.943,
+      "avgRerankLatencyMs": 5950.9,
+      "p95RerankLatencyMs": 10756.1,
+      "peakVramGB": 5.12,
+      "oomFallbacks": 1,
+      "pureRerank": { "queries": 50, "recallAt1": 0.292, "recallAt3": 0.58, "recallAt5": 0.707, "hitRateAt1": 0.78, "hitRateAt5": 0.96, "mrrAt5": 0.856, "ndcgAt5": 0.697 },
+      "fusionComparisons": {
+        "RRF 1:1": { "queries": 50, "recallAt1": 0.317, "recallAt3": 0.662, "recallAt5": 0.768, "hitRateAt1": 0.86, "hitRateAt5": 0.98, "mrrAt5": 0.911, "ndcgAt5": 0.765 },
+        "RRF 2:1 dense": { "queries": 50, "recallAt1": 0.297, "recallAt3": 0.658, "recallAt5": 0.805, "hitRateAt1": 0.82, "hitRateAt5": 1.0, "mrrAt5": 0.898, "ndcgAt5": 0.781 }
+      }
+    }
+  ]
+}

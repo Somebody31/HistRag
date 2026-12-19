@@ -1,0 +1,919 @@
+[
+  {
+    "id": "eval-hb-01",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-multi-factor-authentication-policy",
+    "queryDocTitle": "Multi-Factor Authentication (MFA) Policy (HailBytes)",
+    "sectionTitle": "MFA Requirements — Mandatory MFA Coverage",
+    "queryText": "Draft the \"MFA Requirements — Mandatory MFA Coverage\" section for a Multi-Factor Authentication (MFA) Policy. Requirements context: MFA is required for all of the following: - All accounts with administrative or privileged access - Remote access, including VPN and jump servers - Email and collaboration platforms (e.g., Microsoft 365, Google Workspace...",
+    "expectedDocIds": [
+      "j1-policy-access",
+      "j1-proc-access"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-access::s05",
+      "j1-policy-access::s02",
+      "j1-proc-access::s15"
+    ],
+    "referenceAnswer": "MFA is required for all of the following:\n- All accounts with administrative or privileged access\n- Remote access, including VPN and jump servers\n- Email and collaboration platforms (e.g., Microsoft 365, Google Workspace)\n- Cloud management consoles (AWS, Azure, GCP, and equivalents)\n- Code repositories and CI/CD pipelines\n- Financial, payroll, and HR systems\n- Identity and access management (IAM) systems\n- Any system storing Confidential or Restricted data (as defined in the Data Classification Policy)"
+  },
+  {
+    "id": "eval-hb-02",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-multi-factor-authentication-policy",
+    "queryDocTitle": "Multi-Factor Authentication (MFA) Policy (HailBytes)",
+    "sectionTitle": "MFA Requirements — Approved MFA Methods",
+    "queryText": "Draft the \"MFA Requirements — Approved MFA Methods\" section for a Multi-Factor Authentication (MFA) Policy. Requirements context: Methods are listed in order of preference:  | Tier | Method | Use Case | |------|--------|----------| | 1 (Preferred) | Hardware security keys (FIDO2/WebAuthn) | All accounts; required for privileged access | | 2 | Time-...",
+    "expectedDocIds": [
+      "j1-proc-access"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-access::s05",
+      "j1-proc-access::s15"
+    ],
+    "referenceAnswer": "Methods are listed in order of preference:\n\n| Tier | Method | Use Case |\n|------|--------|----------|\n| 1 (Preferred) | Hardware security keys (FIDO2/WebAuthn) | All accounts; required for privileged access |\n| 2 | Time-based one-time password (TOTP) authenticator app | Standard user accounts |\n| 3 | Push notification via approved authenticator | Standard user accounts where TOTP is impractical |\n| 4 (Least Preferred) | SMS one-time code | Only where no higher-tier method is supported by the system |\n\nSMS one-time codes must not be used for administrative, privileged, or remote-access accounts."
+  },
+  {
+    "id": "eval-hb-03",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-multi-factor-authentication-policy",
+    "queryDocTitle": "Multi-Factor Authentication (MFA) Policy (HailBytes)",
+    "sectionTitle": "Enrollment and Management — MFA for Service Accounts and APIs",
+    "queryText": "Draft the \"Enrollment and Management — MFA for Service Accounts and APIs\" section for a Multi-Factor Authentication (MFA) Policy. Requirements context: - Service accounts must use certificate-based authentication, API keys with IP restrictions, or OAuth 2.0 client credentials—not MFA bypass tokens - API keys and certificates must be rotated at least every 90 days - [IT...",
+    "expectedDocIds": [
+      "j1-policy-access",
+      "j1-proc-access"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-access::s14",
+      "j1-policy-access::s04",
+      "j1-proc-access::s05"
+    ],
+    "referenceAnswer": "- Service accounts must use certificate-based authentication, API keys with IP restrictions, or OAuth 2.0 client credentials—not MFA bypass tokens\n- API keys and certificates must be rotated at least every 90 days\n- [IT Contact] must maintain an inventory of all service account credentials and review it quarterly"
+  },
+  {
+    "id": "eval-hb-04",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-password-protection-policy",
+    "queryDocTitle": "Password Protection Policy (HailBytes)",
+    "sectionTitle": "Password Requirements — Password Complexity",
+    "queryText": "Draft the \"Password Requirements — Password Complexity\" section for a Password Protection Policy. Requirements context: **Minimum Requirements:** - Minimum 12 characters for regular accounts - Minimum 15 characters for administrative accounts - All printable ASCII characters and Unicode supported — longer passphrases are encouraged - No r...",
+    "expectedDocIds": [
+      "j1-proc-access",
+      "sdm-policy-password"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-access::s06",
+      "sdm-policy-password::s02"
+    ],
+    "referenceAnswer": "**Minimum Requirements:**\n- Minimum 12 characters for regular accounts\n- Minimum 15 characters for administrative accounts\n- All printable ASCII characters and Unicode supported — longer passphrases are encouraged\n- No reuse of last 12 passwords\n- **Must be checked against known-compromised password lists** (e.g., NIST-maintained lists, HaveIBeenPwned corpus) at set-time and reset-time\n\n> **Note:** Per NIST SP 800-63B §5.1.1.2, composition rules that mandate specific character types (e.g., \"must include a number and special character\") are **not recommended** — they produce predictable substitutions (e.g., `Password1!`) without improving security. Prioritize length and compromised-password screening instead."
+  },
+  {
+    "id": "eval-hb-05",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-password-protection-policy",
+    "queryDocTitle": "Password Protection Policy (HailBytes)",
+    "sectionTitle": "Password Security Practices — Password Changes",
+    "queryText": "Draft the \"Password Security Practices — Password Changes\" section for a Password Protection Policy. Requirements context: - Change passwords immediately if compromise is suspected or confirmed - Update service account passwords during regular maintenance windows - Change passwords when employees with access leave the company - **Do not requ...",
+    "expectedDocIds": [
+      "j1-proc-access",
+      "sdm-policy-password"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-access::s06",
+      "sdm-policy-password::s02",
+      "j1-proc-access::s12"
+    ],
+    "referenceAnswer": "- Change passwords immediately if compromise is suspected or confirmed\n- Update service account passwords during regular maintenance windows\n- Change passwords when employees with access leave the company\n- **Do not require periodic arbitrary rotation** (e.g., forced 90-day resets) — per NIST SP 800-63B, routine forced rotation leads to predictable incremental changes (e.g., `Summer2024!` → `Fall2024!`) and reduces security; rotate only on evidence of compromise\n- Exception: shared/service accounts with no MFA should be rotated at least annually as a compensating control"
+  },
+  {
+    "id": "eval-hb-06",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-remote-work-byod-policy",
+    "queryDocTitle": "Remote Work and BYOD Policy (HailBytes)",
+    "sectionTitle": "Remote Work Security Requirements — VPN and Authentication",
+    "queryText": "Draft the \"Remote Work Security Requirements — VPN and Authentication\" section for a Remote Work and BYOD Policy. Requirements context: - Multi-factor authentication (MFA) is required for all remote access - VPN credentials must not be shared between users - Sessions must be terminated after 30 minutes of inactivity - Failed VPN login attempts must be lo...",
+    "expectedDocIds": [
+      "j1-proc-access",
+      "sdm-narrative-security",
+      "sdm-policy-remote"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-access::s17",
+      "sdm-policy-remote::s03",
+      "sdm-narrative-security::s04"
+    ],
+    "referenceAnswer": "- Multi-factor authentication (MFA) is required for all remote access\n- VPN credentials must not be shared between users\n- Sessions must be terminated after 30 minutes of inactivity\n- Failed VPN login attempts must be logged and reviewed weekly by [IT Contact]"
+  },
+  {
+    "id": "eval-hb-07",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-remote-work-byod-policy",
+    "queryDocTitle": "Remote Work and BYOD Policy (HailBytes)",
+    "sectionTitle": "BYOD Requirements — Device Eligibility",
+    "queryText": "Draft the \"BYOD Requirements — Device Eligibility\" section for a Remote Work and BYOD Policy. Requirements context: - Personal devices must be approved by [IT Contact] before accessing company resources - Supported operating systems: Windows 10/11, macOS 12+, iOS 15+, Android 11+ - Devices must be running current OS security patches (...",
+    "expectedDocIds": [
+      "j1-policy-mdm",
+      "j1-proc-mdm",
+      "sdm-policy-workstation"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-mdm::s01",
+      "j1-policy-mdm::s02",
+      "sdm-policy-workstation::s02"
+    ],
+    "referenceAnswer": "- Personal devices must be approved by [IT Contact] before accessing company resources\n- Supported operating systems: Windows 10/11, macOS 12+, iOS 15+, Android 11+\n- Devices must be running current OS security patches (within 30 days of release)\n- Jailbroken or rooted devices are prohibited from accessing company resources\n- Device inventory must be maintained by [IT Contact] and reviewed quarterly"
+  },
+  {
+    "id": "eval-hb-08",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-change-management-policy",
+    "queryDocTitle": "Change Management Policy (HailBytes)",
+    "sectionTitle": "Change Types — Change Classification",
+    "queryText": "Draft the \"Change Types — Change Classification\" section for a Change Management Policy. Requirements context: | Type | Definition | Approval Required | Lead Time | |------|-----------|-------------------|-----------| | **Standard** | Pre-approved, low-risk, routine change with established procedure | Pre-approved; log only | Per...",
+    "expectedDocIds": [
+      "j1-policy-ccm",
+      "j1-proc-ccm",
+      "sdm-policy-change"
+    ],
+    "expectedSectionIds": [
+      "j1-policy-ccm::s02",
+      "j1-proc-ccm::s03",
+      "j1-proc-ccm::s04",
+      "sdm-policy-change::s03"
+    ],
+    "referenceAnswer": "| Type | Definition | Approval Required | Lead Time |\n|------|-----------|-------------------|-----------|\n| **Standard** | Pre-approved, low-risk, routine change with established procedure | Pre-approved; log only | Per procedure |\n| **Normal** | Planned change requiring review and approval | Change Approver | Minimum 5 business days |\n| **Emergency** | Unplanned change needed to restore service or address critical security issue | [IT Contact] + [Security Officer] | 2 hours minimum |\n| **Major** | Significant change affecting multiple systems, architecture, or business processes | Executive + [Security Officer] | Minimum 10 business days |\n\nAll changes not fitting Standard or Emergency categories default to Normal."
+  },
+  {
+    "id": "eval-hb-09",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-change-management-policy",
+    "queryDocTitle": "Change Management Policy (HailBytes)",
+    "sectionTitle": "Change Request Process — Change Approval",
+    "queryText": "Draft the \"Change Request Process — Change Approval\" section for a Change Management Policy. Requirements context: - **Low-risk Normal changes:** [IT Contact] approval sufficient - **Medium-risk Normal changes:** [IT Contact] + system owner approval - **High-risk Normal or Major changes:** [Security Officer] + executive approval - **...",
+    "expectedDocIds": [
+      "j1-policy-ccm",
+      "j1-proc-ccm",
+      "sdm-policy-change"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-ccm::s08",
+      "j1-policy-ccm::s02",
+      "sdm-policy-change::s03"
+    ],
+    "referenceAnswer": "- **Low-risk Normal changes:** [IT Contact] approval sufficient\n- **Medium-risk Normal changes:** [IT Contact] + system owner approval\n- **High-risk Normal or Major changes:** [Security Officer] + executive approval\n- **Emergency changes:** [IT Contact] approval required; [Security Officer] notification within 1 hour; formal post-change review within 3 business days\n\nApproval must be recorded in the change management system before implementation begins."
+  },
+  {
+    "id": "eval-hb-10",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-data-classification-policy",
+    "queryDocTitle": "Data Classification Policy (HailBytes)",
+    "sectionTitle": "Data Classification Levels — Classification Tiers",
+    "queryText": "Draft the \"Data Classification Levels — Classification Tiers\" section for a Data Classification Policy. Requirements context: the Organization uses four classification levels:  | Level | Label | Description | Examples | |-------|-------|-------------|---------| | Level 1 | **Public** | Information approved for public release | Marketing materia...",
+    "expectedDocIds": [
+      "j1-proc-data",
+      "sdm-policy-classification"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-data::s02",
+      "j1-proc-data::s04",
+      "sdm-policy-classification::s04"
+    ],
+    "referenceAnswer": "the Organization uses four classification levels:\n\n| Level | Label | Description | Examples |\n|-------|-------|-------------|---------|\n| Level 1 | **Public** | Information approved for public release | Marketing materials, published job postings, public website content |\n| Level 2 | **Internal** | General business information for internal use | Internal announcements, non-sensitive procedures, general policies |\n| Level 3 | **Confidential** | Sensitive business information requiring protection | Financial data, employee records, client information, contracts |\n| Level 4 | **Restricted** | Highly sensitive; unauthorized disclosure causes severe harm | Passwords/credentials, regulated personal data (PII/PHI), trade secrets, legal holds |"
+  },
+  {
+    "id": "eval-hb-11",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-vendor-third-party-risk-policy",
+    "queryDocTitle": "Vendor and Third-Party Risk Management Policy (HailBytes)",
+    "sectionTitle": "Vendor Onboarding — Pre-Engagement Assessment",
+    "queryText": "Draft the \"Vendor Onboarding — Pre-Engagement Assessment\" section for a Vendor and Third-Party Risk Management Policy. Requirements context: Before engaging any Critical or High tier vendor: - Complete the the Organization Vendor Security Questionnaire - Review the vendor's most recent security certifications (SOC 2, ISO 27001, or equivalent) - Confirm the ve...",
+    "expectedDocIds": [
+      "j1-policy-vendor",
+      "j1-proc-vendor",
+      "sdm-policy-vendor"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-vendor::s04",
+      "j1-policy-vendor::s02",
+      "sdm-policy-vendor::s03"
+    ],
+    "referenceAnswer": "Before engaging any Critical or High tier vendor:\n- Complete the the Organization Vendor Security Questionnaire\n- Review the vendor's most recent security certifications (SOC 2, ISO 27001, or equivalent)\n- Confirm the vendor carries adequate cyber liability insurance\n- Verify the vendor's data breach notification procedures align with the Organization requirements\n- Document the assessment results and store in the vendor register\n\nFor Medium tier vendors:\n- Abbreviated security questionnaire required\n- Review publicly available security documentation"
+  },
+  {
+    "id": "eval-hb-12",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-vendor-third-party-risk-policy",
+    "queryDocTitle": "Vendor and Third-Party Risk Management Policy (HailBytes)",
+    "sectionTitle": "Vendor Onboarding — Contractual Requirements",
+    "queryText": "Draft the \"Vendor Onboarding — Contractual Requirements\" section for a Vendor and Third-Party Risk Management Policy. Requirements context: All vendor contracts involving data access must include: - **Data Processing Agreement (DPA)** or equivalent data protection terms - Confidentiality and non-disclosure obligations - Security incident notification within...",
+    "expectedDocIds": [
+      "j1-policy-vendor",
+      "j1-proc-vendor",
+      "sdm-policy-vendor"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-vendor::s01",
+      "sdm-policy-vendor::s03",
+      "j1-policy-vendor::s02"
+    ],
+    "referenceAnswer": "All vendor contracts involving data access must include:\n- **Data Processing Agreement (DPA)** or equivalent data protection terms\n- Confidentiality and non-disclosure obligations\n- Security incident notification within **72 hours** of discovery\n- Right to audit security controls (or accept third-party audit reports)\n- Data return and deletion requirements upon contract termination\n- Sub-processor disclosure and approval requirements\n- Compliance with applicable regulations (GDPR, HIPAA, PCI DSS, etc.)\n- Liability provisions for data breaches caused by vendor negligence\n\nContracts must be reviewed by legal counsel before execution for Critical and High tier vendors."
+  },
+  {
+    "id": "eval-hb-13",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-vendor-third-party-risk-policy",
+    "queryDocTitle": "Vendor and Third-Party Risk Management Policy (HailBytes)",
+    "sectionTitle": "Ongoing Vendor Management — Continuous Monitoring",
+    "queryText": "Draft the \"Ongoing Vendor Management — Continuous Monitoring\" section for a Vendor and Third-Party Risk Management Policy. Requirements context: - Monitor Critical vendors for security incidents using threat intelligence sources - Review vendor security advisories and patch bulletins monthly - Track vendor's security posture changes (certifications lapsed, data b...",
+    "expectedDocIds": [
+      "j1-proc-vendor",
+      "sdm-policy-vendor"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-vendor::s02",
+      "j1-proc-vendor::s04",
+      "sdm-policy-vendor::s03"
+    ],
+    "referenceAnswer": "- Monitor Critical vendors for security incidents using threat intelligence sources\n- Review vendor security advisories and patch bulletins monthly\n- Track vendor's security posture changes (certifications lapsed, data breaches reported)\n- Review vendor access logs quarterly to verify access is appropriate and active"
+  },
+  {
+    "id": "eval-hb-14",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-data-breach-response-policy",
+    "queryDocTitle": "Data Breach Response Policy (HailBytes)",
+    "sectionTitle": "Response Procedures — Notification Requirements",
+    "queryText": "Draft the \"Response Procedures — Notification Requirements\" section for a Data Breach Response Policy. Requirements context: **Regulatory Notifications:** - Report to relevant authorities within required timeframes (typically 72 hours) - Document notification timing and content  **Customer/Individual Notifications:** - Notify affected individu...",
+    "expectedDocIds": [
+      "j1-policy-breach",
+      "j1-proc-breach"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-breach::s03",
+      "j1-proc-breach::s04",
+      "j1-policy-breach::s02"
+    ],
+    "referenceAnswer": "**Regulatory Notifications:**\n- Report to relevant authorities within required timeframes (typically 72 hours)\n- Document notification timing and content\n\n**Customer/Individual Notifications:**\n- Notify affected individuals within required timeframes (typically 30 days)\n- Provide clear explanation of what happened, what information was involved, and steps being taken"
+  },
+  {
+    "id": "eval-hb-15",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-ransomware-response-policy",
+    "queryDocTitle": "Ransomware Response Policy (HailBytes)",
+    "sectionTitle": "Ransomware Prevention Controls — Backup Architecture",
+    "queryText": "Draft the \"Ransomware Prevention Controls — Backup Architecture\" section for a Ransomware Response Policy. Requirements context: - Maintain at least three backup copies following the 3-2-1 rule: three copies, two different media types, one offsite or air-gapped - Test backup restoration monthly; document results and store test logs for auditors -...",
+    "expectedDocIds": [
+      "j1-proc-bcdr",
+      "j1-proc-data",
+      "sdm-policy-disaster"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-data::s01",
+      "j1-proc-bcdr::s02",
+      "sdm-policy-disaster::s03"
+    ],
+    "referenceAnswer": "- Maintain at least three backup copies following the 3-2-1 rule: three copies, two different media types, one offsite or air-gapped\n- Test backup restoration monthly; document results and store test logs for auditors\n- Isolate backup systems from production networks so ransomware cannot encrypt backup targets\n- Store immutable backups for a minimum of 30 days"
+  },
+  {
+    "id": "eval-hb-16",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-ransomware-response-policy",
+    "queryDocTitle": "Ransomware Response Policy (HailBytes)",
+    "sectionTitle": "Incident Response Procedures — Containment",
+    "queryText": "Draft the \"Incident Response Procedures — Containment\" section for a Ransomware Response Policy. Requirements context: **Network Isolation (0–1 hour):**  - Immediately disconnect affected systems from the network at the switch port or firewall level — do NOT simply power off (preserves volatile memory for forensics) - Identify the patien...",
+    "expectedDocIds": [
+      "j1-proc-ir",
+      "sdm-policy-incident"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-ir::s03",
+      "j1-proc-ir::s02",
+      "sdm-policy-incident::s05"
+    ],
+    "referenceAnswer": "**Network Isolation (0–1 hour):**\n\n- Immediately disconnect affected systems from the network at the switch port or firewall level — do NOT simply power off (preserves volatile memory for forensics)\n- Identify the patient-zero system by reviewing EDR telemetry and Windows event logs for earliest encryption timestamps\n- Block all outbound traffic from affected VLANs at the perimeter firewall\n- Revoke or rotate all service account credentials and shared passwords that existed on affected systems\n- Notify cloud service providers if any cloud-synced drives (SharePoint, OneDrive, Google Drive) may have propagated encrypted files; pause sync immediately\n\n**Scope Assessment (1–4 hours):**\n\n- Enumerate all affected endpoints, servers, and shared drives\n- Determine the ransomware variant using file extension lookup or services such as ID Ransomware\n- Identify the initial attack vector: phishing email, exposed RDP, compromised VPN credential, or vulnerable software\n- Assess whether data exfiltration occurred prior to encryption (double-extortion model); check firewall egress logs for large outbound transfers"
+  },
+  {
+    "id": "eval-hb-17",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-security-response-plan-policy",
+    "queryDocTitle": "Security Response Plan Policy (HailBytes)",
+    "sectionTitle": "Incident Classification — Severity Levels:",
+    "queryText": "Draft the \"Incident Classification — Severity Levels:\" section for a Security Response Plan Policy. Requirements context: **Critical (Respond within 1 hour):** - Active data breach or ransomware - Complete system outages affecting business operations - Confirmed advanced persistent threat  **High (Respond within 4 hours):** - Suspected data...",
+    "expectedDocIds": [
+      "j1-proc-ir",
+      "sdm-policy-incident"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-ir::s02",
+      "j1-proc-ir::s03",
+      "sdm-policy-incident::s05"
+    ],
+    "referenceAnswer": "**Critical (Respond within 1 hour):**\n- Active data breach or ransomware\n- Complete system outages affecting business operations\n- Confirmed advanced persistent threat\n\n**High (Respond within 4 hours):**\n- Suspected data breach\n- Malware infections on multiple systems\n- Unauthorized access to sensitive systems\n\n**Medium (Respond within 24 hours):**\n- Suspicious network activity\n- Single system malware infections\n- Failed security control alerts\n\n**Low (Respond within 72 hours):**\n- Policy violations\n- Unsuccessful attack attempts\n- Minor security configuration issues"
+  },
+  {
+    "id": "eval-hb-18",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-cloud-security-policy",
+    "queryDocTitle": "Cloud Security Policy (HailBytes)",
+    "sectionTitle": "Identity and Access Management — Cloud Access Controls",
+    "queryText": "Draft the \"Identity and Access Management — Cloud Access Controls\" section for a Cloud Security Policy. Requirements context: - Unique, individual accounts required for all cloud service users — no shared credentials - Multi-factor authentication (MFA) required for all cloud services that support it - Privileged (admin) cloud accounts must use...",
+    "expectedDocIds": [
+      "j1-policy-access",
+      "j1-proc-access"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-access::s01",
+      "j1-policy-access::s02",
+      "j1-proc-access::s11"
+    ],
+    "referenceAnswer": "- Unique, individual accounts required for all cloud service users — no shared credentials\n- Multi-factor authentication (MFA) required for all cloud services that support it\n- Privileged (admin) cloud accounts must use hardware security keys or equivalent strong MFA\n- Administrative access must be role-based and limited to the minimum required (least privilege)\n- Unused accounts must be disabled within 30 days of last login\n- Federated identity (SSO) via the Organization's identity provider is preferred over direct cloud accounts"
+  },
+  {
+    "id": "eval-hb-19",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-cloud-security-policy",
+    "queryDocTitle": "Cloud Security Policy (HailBytes)",
+    "sectionTitle": "Identity and Access Management — Privileged Access in Cloud",
+    "queryText": "Draft the \"Identity and Access Management — Privileged Access in Cloud\" section for a Cloud Security Policy. Requirements context: - Cloud console root/owner accounts must have MFA enforced and stored credentials secured in a vault - Root/owner accounts must not be used for daily operations - Privileged access sessions in cloud management consoles m...",
+    "expectedDocIds": [
+      "j1-policy-access",
+      "j1-proc-access"
+    ],
+    "expectedSectionIds": [
+      "j1-policy-access::s05",
+      "j1-proc-access::s08",
+      "j1-proc-access::s01"
+    ],
+    "referenceAnswer": "- Cloud console root/owner accounts must have MFA enforced and stored credentials secured in a vault\n- Root/owner accounts must not be used for daily operations\n- Privileged access sessions in cloud management consoles must be logged\n- Privileged role assignments must be reviewed monthly by [IT Contact]\n- Just-in-time (JIT) privileged access is recommended for production environments"
+  },
+  {
+    "id": "eval-hb-20",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-cloud-security-policy",
+    "queryDocTitle": "Cloud Security Policy (HailBytes)",
+    "sectionTitle": "Data Protection in Cloud — Data Encryption",
+    "queryText": "Draft the \"Data Protection in Cloud — Data Encryption\" section for a Cloud Security Policy. Requirements context: - Confidential and Restricted data must be encrypted at rest using AES-256 or equivalent - All data in transit to and from cloud services must use TLS 1.2 or higher - the Organization-managed encryption keys are required...",
+    "expectedDocIds": [
+      "j1-proc-data",
+      "sdm-policy-encryption"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-data::s06",
+      "j1-proc-data::s08",
+      "j1-proc-data::s11",
+      "sdm-policy-encryption::s03"
+    ],
+    "referenceAnswer": "- Confidential and Restricted data must be encrypted at rest using AES-256 or equivalent\n- All data in transit to and from cloud services must use TLS 1.2 or higher\n- the Organization-managed encryption keys are required for Restricted data; cloud provider-managed keys acceptable for Confidential data\n- Encryption key management procedures must be documented and reviewed annually\n- Key rotation must occur at least annually for customer-managed keys"
+  },
+  {
+    "id": "eval-hb-21",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-server-security-policy",
+    "queryDocTitle": "Server Security Policy (HailBytes)",
+    "sectionTitle": "Access Control and Authentication — Administrative Access",
+    "queryText": "Draft the \"Access Control and Authentication — Administrative Access\" section for a Server Security Policy. Requirements context: - Implement principle of least privilege for all server access - Use role-based access control (RBAC) for administrative functions - Require multi-factor authentication for all administrative accounts - Disable or rename...",
+    "expectedDocIds": [
+      "j1-policy-access",
+      "j1-proc-access",
+      "j1-proc-ccm"
+    ],
+    "expectedSectionIds": [
+      "j1-policy-access::s05",
+      "j1-proc-access::s08",
+      "j1-proc-ccm::s12"
+    ],
+    "referenceAnswer": "- Implement principle of least privilege for all server access\n- Use role-based access control (RBAC) for administrative functions\n- Require multi-factor authentication for all administrative accounts\n- Disable or rename default administrator accounts\n- Implement privileged access management (PAM) solutions"
+  },
+  {
+    "id": "eval-hb-22",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-server-security-policy",
+    "queryDocTitle": "Server Security Policy (HailBytes)",
+    "sectionTitle": "Data Protection — Data Encryption",
+    "queryText": "Draft the \"Data Protection — Data Encryption\" section for a Server Security Policy. Requirements context: - Encrypt data at rest using approved encryption standards (AES-256) - Implement full disk encryption on server storage - Encrypt sensitive data in databases and applications - Use encrypted protocols for data transmissi...",
+    "expectedDocIds": [
+      "j1-proc-data",
+      "sdm-policy-encryption"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-data::s06",
+      "j1-proc-data::s11",
+      "sdm-policy-encryption::s03"
+    ],
+    "referenceAnswer": "- Encrypt data at rest using approved encryption standards (AES-256)\n- Implement full disk encryption on server storage\n- Encrypt sensitive data in databases and applications\n- Use encrypted protocols for data transmission (TLS 1.2 minimum)\n- Manage encryption keys securely with key management systems"
+  },
+  {
+    "id": "eval-hb-23",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-vulnerability-patch-management-policy",
+    "queryDocTitle": "Vulnerability and Patch Management Policy (HailBytes)",
+    "sectionTitle": "Vulnerability Management Program — Vulnerability Scanning",
+    "queryText": "Draft the \"Vulnerability Management Program — Vulnerability Scanning\" section for a Vulnerability and Patch Management Policy. Requirements context: - Authenticated vulnerability scans must be performed on all systems at minimum:   - **External-facing systems:** Weekly   - **Internal servers and infrastructure:** Monthly   - **Workstations:** Monthly   - **New system...",
+    "expectedDocIds": [
+      "j1-policy-vuln-mgmt",
+      "j1-proc-vuln"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-vuln::s02",
+      "j1-policy-vuln-mgmt::s01"
+    ],
+    "referenceAnswer": "- Authenticated vulnerability scans must be performed on all systems at minimum:\n  - **External-facing systems:** Weekly\n  - **Internal servers and infrastructure:** Monthly\n  - **Workstations:** Monthly\n  - **New systems:** Before production deployment\n- Scans must be performed using an approved vulnerability scanner\n- Scan credentials must be managed securely and rotated quarterly\n- Scan results must be reviewed by [IT Contact] within 3 business days of completion"
+  },
+  {
+    "id": "eval-hb-24",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-vulnerability-patch-management-policy",
+    "queryDocTitle": "Vulnerability and Patch Management Policy (HailBytes)",
+    "sectionTitle": "Vulnerability Management Program — Penetration Testing",
+    "queryText": "Draft the \"Vulnerability Management Program — Penetration Testing\" section for a Vulnerability and Patch Management Policy. Requirements context: - External penetration test must be conducted at least annually by a qualified third party - Internal penetration test (or red team exercise) must be conducted at least every 2 years - Critical findings from penetration...",
+    "expectedDocIds": [
+      "j1-proc-sdlc",
+      "j1-proc-vuln",
+      "sdm-narrative-security"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-sdlc::s11",
+      "sdm-narrative-security::s06",
+      "j1-proc-vuln::s02"
+    ],
+    "referenceAnswer": "- External penetration test must be conducted at least annually by a qualified third party\n- Internal penetration test (or red team exercise) must be conducted at least every 2 years\n- Critical findings from penetration tests must be remediated within the critical vulnerability SLA (see 6.5)\n- All penetration test reports must be retained and provided to [Security Officer]"
+  },
+  {
+    "id": "eval-hb-25",
+    "queryType": "policy_section_draft",
+    "queryDocId": "hb-policy-vulnerability-patch-management-policy",
+    "queryDocTitle": "Vulnerability and Patch Management Policy (HailBytes)",
+    "sectionTitle": "Vulnerability Prioritization — Remediation SLAs",
+    "queryText": "Draft the \"Vulnerability Prioritization — Remediation SLAs\" section for a Vulnerability and Patch Management Policy. Requirements context: | Severity | Remediation Deadline | Exceptions Allowed | |----------|---------------------|--------------------| | Critical | 72 hours from discovery | Only with [Security Officer] written approval and compensating contr...",
+    "expectedDocIds": [
+      "j1-proc-ccm",
+      "j1-proc-vuln",
+      "sdm-procedure-patch"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-vuln::s01",
+      "j1-proc-ccm::s07",
+      "sdm-procedure-patch::s01"
+    ],
+    "referenceAnswer": "| Severity | Remediation Deadline | Exceptions Allowed |\n|----------|---------------------|--------------------|\n| Critical | 72 hours from discovery | Only with [Security Officer] written approval and compensating control |\n| High | 14 days from discovery | [Security Officer] approval required; compensating control required |\n| Medium | 30 days from discovery | [IT Contact] approval; documented risk acceptance |\n| Low | 90 days from discovery | [IT Contact] approval; included in next scheduled maintenance |\n| Informational | Best effort; next quarterly cycle | No formal exception required |\n\nSLA clock starts at the time the vulnerability is confirmed, not when the scan runs."
+  },
+  {
+    "id": "eval-rfp-01",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Data Privacy — Privacy Policy Availability",
+    "queryText": "Does the organization have a Privacy Policy which is applicable to the relevant service? Please include a link.",
+    "expectedDocIds": [
+      "j1-policy-privacy",
+      "j1-proc-privacy"
+    ],
+    "expectedSectionIds": [
+      "j1-policy-privacy::s01",
+      "j1-proc-privacy::s01"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Privacy and Consent Policy — Policy Statements (j1-policy-privacy::s01); Privacy Management Procedures — Platform Use Terms and Consent (j1-proc-privacy::s01)."
+  },
+  {
+    "id": "eval-rfp-02",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Data Privacy — Data Subject Access and Deletion Requests",
+    "queryText": "If the organization processes personal data, do they support consumer requests to have this data accessed, deleted, and corrected, as well as to opt out of the processing of their data?",
+    "expectedDocIds": [
+      "j1-policy-privacy",
+      "j1-proc-data"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-data::s03",
+      "j1-policy-privacy::s01",
+      "j1-proc-data::s05"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Data Protection and Lifecycle Procedures — Data Deletion Procedures (j1-proc-data::s03); Privacy and Consent Policy — Policy Statements (j1-policy-privacy::s01); Data Protection and Lifecycle Procedures — Data Inventory and Lifecycle Management (j1-proc-data::s05)."
+  },
+  {
+    "id": "eval-rfp-03",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Security Governance — Documented Security Program",
+    "queryText": "Does the organization have a documented security program and is the security program periodically reviewed and updated to meet organizational requirements?",
+    "expectedDocIds": [
+      "j1-policy-program",
+      "j1-proc-ism",
+      "sdm-policy-information"
+    ],
+    "expectedSectionIds": [
+      "j1-policy-program::s01",
+      "j1-proc-ism::s03",
+      "sdm-policy-information::s04"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Security Program Overview — Overview (j1-policy-program::s01); Information Security Management Procedures — Information Security Program and Scope (j1-proc-ism::s03); Information Security Policy — Policy (sdm-policy-information::s04)."
+  },
+  {
+    "id": "eval-rfp-04",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Access Control — Periodic Account Access Reviews",
+    "queryText": "Does the organization have procedures for reviewing accounts and account access for all in-scope systems, and does the organization periodically follow defined procedures for reviewing accounts and account access within in-scope systems?",
+    "expectedDocIds": [
+      "j1-policy-access",
+      "j1-proc-access",
+      "sdm-narrative-security"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-access::s13",
+      "sdm-narrative-security::s05",
+      "j1-policy-access::s03"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Access Control Procedures — Access Reviews (j1-proc-access::s13); Security Architecture Narrative — Access Review (sdm-narrative-security::s05); Access Policy — Policy Statements — Access Authorization and Termination (j1-policy-access::s03)."
+  },
+  {
+    "id": "eval-rfp-05",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Access Control — Shared Accounts and Individual Auditability",
+    "queryText": "Does the organization use shared accounts for user or system access? If so, what steps does the organization take to ensure auditability of individual user actions?",
+    "expectedDocIds": [
+      "j1-policy-access",
+      "j1-proc-access",
+      "j1-proc-audit"
+    ],
+    "expectedSectionIds": [
+      "j1-policy-access::s04",
+      "j1-proc-access::s14",
+      "j1-proc-audit::s08"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"no\". Supporting historical policy/procedure sections: Access Policy — Policy Statements — Shared Secrets Management (j1-policy-access::s04); Access Control Procedures — Service Accounts (j1-proc-access::s14); Security Auditing Procedures — Audit Trails and Application Security Events Logging Standard (j1-proc-audit::s08)."
+  },
+  {
+    "id": "eval-rfp-06",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Access Control — Least Privilege and Separation of Duties",
+    "queryText": "What processes does the organization use to achieve separation of duties and the principle of least privilege?",
+    "expectedDocIds": [
+      "j1-policy-access",
+      "j1-proc-access"
+    ],
+    "expectedSectionIds": [
+      "j1-policy-access::s02",
+      "j1-policy-access::s03",
+      "j1-proc-access::s11"
+    ],
+    "referenceAnswer": "Supporting historical policy/procedure sections: Access Policy — Policy Statements — Access Control Policy (j1-policy-access::s02); Access Policy — Policy Statements — Access Authorization and Termination (j1-policy-access::s03); Access Control Procedures — Role Based Access Control (RBAC) (j1-proc-access::s11)."
+  },
+  {
+    "id": "eval-rfp-07",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Network Security — Remote Access Restrictions",
+    "queryText": "What restrictions exist within the organizations network and systems that assist with the prevention of unauthorized remote access to the organizations intranet? Access to application servers? Access to database servers?",
+    "expectedDocIds": [
+      "j1-proc-access",
+      "j1-proc-threat",
+      "sdm-policy-remote"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-access::s17",
+      "j1-proc-threat::s01",
+      "sdm-policy-remote::s03"
+    ],
+    "referenceAnswer": "Supporting historical policy/procedure sections: Access Control Procedures — Remote Access / VPN (j1-proc-access::s17); Threat Detection and Prevention Procedures — Firewall Protection (j1-proc-threat::s01); Remote Access Policy — Policy (sdm-policy-remote::s03)."
+  },
+  {
+    "id": "eval-rfp-08",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Vendor Security — External System Agreements",
+    "queryText": "Besides major cloud platforms (i.e. AWS, GCP, Azure), does the organization rely on external information systems for handling of in-scope data or data processing? Has the organization established vendor security agreements and/or terms of conditions with the external entities?",
+    "expectedDocIds": [
+      "j1-policy-vendor",
+      "j1-proc-vendor",
+      "sdm-policy-vendor"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-vendor::s01",
+      "j1-policy-vendor::s02",
+      "sdm-policy-vendor::s03"
+    ],
+    "referenceAnswer": "Supporting historical policy/procedure sections: Vendor Risk Management Procedures — Vendor Contractual Agreements (j1-proc-vendor::s01); Third Party Security, Vendor Risk Management and Systems/Services Acquisition Policy — Policy Statements (j1-policy-vendor::s02); Vendor Management Policy — Policy (sdm-policy-vendor::s03)."
+  },
+  {
+    "id": "eval-rfp-09",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Security Awareness — Basic User Training Program",
+    "queryText": "Does the organization provide basic security awareness training to information system users (including managers, senior executives, and contractors)? Does this policy apply to new users? Do users undergo periodic security awareness training thereafter? Are security training records available upon request?",
+    "expectedDocIds": [
+      "j1-policy-rar",
+      "j1-proc-training"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-training::s01",
+      "j1-proc-training::s03",
+      "j1-policy-rar::s02"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Security Training and Awareness Procedures — Ongoing Awareness Training (j1-proc-training::s01); Security Training and Awareness Procedures — Policy and Compliance Training (j1-proc-training::s03); Roles, Responsibilities and Training Policy — Policy Statements (j1-policy-rar::s02)."
+  },
+  {
+    "id": "eval-rfp-10",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Logging & Monitoring — Security Event Logging",
+    "queryText": "Does the organization log and audit logs for the following events: unsuccessful login attempts, successful login attempts, privilege escalation, account creation, password changes, unrecognized processes?",
+    "expectedDocIds": [
+      "j1-policy-system-audit",
+      "j1-proc-audit",
+      "sdm-policy-log"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-audit::s08",
+      "sdm-policy-log::s03",
+      "j1-policy-system-audit::s01"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Security Auditing Procedures — Audit Trails and Application Security Events Logging Standard (j1-proc-audit::s08); Log Management Policy — Policy (sdm-policy-log::s03); System Audits, Monitoring and Assessments Policy — Overview (j1-policy-system-audit::s01)."
+  },
+  {
+    "id": "eval-rfp-11",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Logging & Monitoring — Audit Log Integrity and Protection",
+    "queryText": "Do in-scope information systems protect audit information and audit tools from unauthorized access, modification, and deletion? What protection mechanisms exist that prevent the modification or deletion of audit information?",
+    "expectedDocIds": [
+      "j1-proc-audit",
+      "sdm-policy-log"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-audit::s07",
+      "sdm-policy-log::s03"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Security Auditing Procedures — Audit Trail Integrity - Security Controls and Log Retention (j1-proc-audit::s07); Log Management Policy — Policy (sdm-policy-log::s03)."
+  },
+  {
+    "id": "eval-rfp-12",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Vulnerability Management — Penetration Testing",
+    "queryText": "Does the organization conduct in-house or third-party penetration testing on a periodic basis? At what frequency? Is a copy of the last third-party penetration test available upon request?",
+    "expectedDocIds": [
+      "j1-proc-sdlc",
+      "j1-proc-vuln",
+      "sdm-narrative-security"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-sdlc::s11",
+      "sdm-narrative-security::s06",
+      "j1-proc-vuln::s02"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Secure SDLC Procedures — Penetration Testing (j1-proc-sdlc::s11); Security Architecture Narrative — Penetration Testing (sdm-narrative-security::s06); Vulnerability Management Procedures — Vulnerability Scanning and Infrastructure Security Testing (j1-proc-vuln::s02)."
+  },
+  {
+    "id": "eval-rfp-13",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Physical Security — Facility Access Controls",
+    "queryText": "Please describe physical access control requirements to locations that provide access to internal networks. What steps does the organization take to ensure that physical access to organizational locations is not breached?",
+    "expectedDocIds": [
+      "j1-policy-facility",
+      "j1-proc-physical",
+      "sdm-policy-datacenter",
+      "sdm-policy-office"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-physical::s03",
+      "j1-policy-facility::s02",
+      "sdm-policy-office::s02",
+      "sdm-policy-datacenter::s03"
+    ],
+    "referenceAnswer": "Supporting historical policy/procedure sections: Physical Security Procedures — Physical Security (j1-proc-physical::s03); Facility Access and Physical Security Policy — Policy Statements (j1-policy-facility::s02); Office Security Policy — Policy (sdm-policy-office::s02); Datacenter Policy — Policy (sdm-policy-datacenter::s03)."
+  },
+  {
+    "id": "eval-rfp-14",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Asset Management — Physical Asset Tracking",
+    "queryText": "Does the organization employ technology and or processes to track and monitor the location and movement of network connected assets within the organization's physical security scope?",
+    "expectedDocIds": [
+      "j1-policy-asset-mgmt",
+      "j1-proc-asset"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-asset::s03",
+      "j1-policy-asset-mgmt::s02"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Asset Management Procedures — Physical Asset Inventory (j1-proc-asset::s03); Asset Inventory Management Policy — Policy Statements (j1-policy-asset-mgmt::s02)."
+  },
+  {
+    "id": "eval-rfp-15",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Personnel Security — Pre-Employment Screening",
+    "queryText": "Does the organization screen individuals prior to authorizing access to in-scope information systems?",
+    "expectedDocIds": [
+      "j1-policy-hr",
+      "j1-proc-employee"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-employee::s08",
+      "j1-policy-hr::s02"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Employee Security Lifecycle Procedures — Employee Screening Procedures (j1-proc-employee::s08); HR and Personnel Security Policy — Policy Statements (j1-policy-hr::s02)."
+  },
+  {
+    "id": "eval-rfp-16",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Access Control — Termination and Offboarding Revocation",
+    "queryText": "Upon termination or transfer of personnel, does the organization disable physical/logical system access and terminate/revoke credentials associated with the individual?",
+    "expectedDocIds": [
+      "j1-policy-access",
+      "j1-proc-employee",
+      "sdm-policy-access",
+      "sdm-procedure-offboarding"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-employee::s04",
+      "sdm-procedure-offboarding::s01",
+      "sdm-policy-access::s03",
+      "j1-policy-access::s03"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Employee Security Lifecycle Procedures — Employee Exiting/Termination Procedures (j1-proc-employee::s04); Offboard User — Overview (sdm-procedure-offboarding::s01); Access Onboarding and Termination Policy — Policy (sdm-policy-access::s03); Access Policy — Policy Statements — Access Authorization and Termination (j1-policy-access::s03)."
+  },
+  {
+    "id": "eval-rfp-17",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Risk Management — Formal Risk Assessment Process",
+    "queryText": "Does the organization have a risk assessment process that has been applied to in-scope systems and data?",
+    "expectedDocIds": [
+      "j1-proc-risk",
+      "sdm-policy-cyber",
+      "sdm-policy-risk"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-risk::s01",
+      "j1-proc-risk::s05",
+      "sdm-policy-risk::s03",
+      "sdm-policy-cyber::s03"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Risk Management Procedures — Risk Assessment and Analysis (j1-proc-risk::s01); Risk Management Procedures — Risk Management Process (j1-proc-risk::s05); Risk Assessment Policy — Policy (sdm-policy-risk::s03); Cyber Risk Assessment Policy — Procedure To Execute Risk Assessment Report (sdm-policy-cyber::s03)."
+  },
+  {
+    "id": "eval-rfp-18",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Vulnerability Management — Vulnerability Scanning",
+    "queryText": "Does the organization perform vulnerability scanning? Please describe the types of vulnerability scanning employed.",
+    "expectedDocIds": [
+      "j1-policy-vuln-mgmt",
+      "j1-proc-vuln"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-vuln::s02",
+      "j1-policy-vuln-mgmt::s01"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Vulnerability Management Procedures — Vulnerability Scanning and Infrastructure Security Testing (j1-proc-vuln::s02); Vulnerability Management Policy — Policy Statements (j1-policy-vuln-mgmt::s01)."
+  },
+  {
+    "id": "eval-rfp-19",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Application Security — Secure Software Development Life Cycle",
+    "queryText": "Does the organization employ a system development life cycle when implementing new systems or substantial modifications to existing systems? Please describe how security is applied throughout the process.",
+    "expectedDocIds": [
+      "j1-policy-sdlc",
+      "j1-proc-sdlc",
+      "sdm-policy-development"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-sdlc::s05",
+      "j1-policy-sdlc::s02",
+      "sdm-policy-development::s03"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Secure SDLC Procedures — Software Development Process (j1-proc-sdlc::s05); Secure Software Development and Product Security Policy — Policy Statements (j1-policy-sdlc::s02); Software Development Lifecycle Policy — Policy (sdm-policy-development::s03)."
+  },
+  {
+    "id": "eval-rfp-20",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Cryptography — Encryption of Data in Transit",
+    "queryText": "Do in-scope information systems protect the confidentiality and integrity of transmitted information using a security function approved within FIPS Publication 140-2? Please list any applicable algorithms not approved within FIPS 140-2.",
+    "expectedDocIds": [
+      "j1-proc-data",
+      "sdm-policy-encryption"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-data::s08",
+      "sdm-policy-encryption::s03"
+    ],
+    "referenceAnswer": "Supporting historical policy/procedure sections: Data Protection and Lifecycle Procedures — Protecting Data In Transit (j1-proc-data::s08); Encryption Policy — Policy (sdm-policy-encryption::s03)."
+  },
+  {
+    "id": "eval-rfp-21",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Cryptography — Key Management Procedures",
+    "queryText": "Does the organization have cryptographic key establishment and management procedures, including key generation, distribution, storage, access and destruction?",
+    "expectedDocIds": [
+      "j1-proc-data",
+      "sdm-policy-encryption"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-data::s11",
+      "sdm-policy-encryption::s03"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Data Protection and Lifecycle Procedures — Encryption Key Management (j1-proc-data::s11); Encryption Policy — Policy (sdm-policy-encryption::s03)."
+  },
+  {
+    "id": "eval-rfp-22",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Cryptography — Encryption of Data at Rest",
+    "queryText": "Do in-scope information systems protect the confidentiality of information at rest using a security function approved within FIPS Publication 140-2 (e.g. AES)? Please list any applicable algorithms not approved within FIPS 140-2.",
+    "expectedDocIds": [
+      "j1-proc-data",
+      "sdm-policy-encryption"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-data::s06",
+      "sdm-policy-encryption::s03"
+    ],
+    "referenceAnswer": "Supporting historical policy/procedure sections: Data Protection and Lifecycle Procedures — Protecting Data At Rest (j1-proc-data::s06); Encryption Policy — Policy (sdm-policy-encryption::s03)."
+  },
+  {
+    "id": "eval-rfp-23",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Endpoint & Threat Protection — Malware Protection",
+    "queryText": "Does the organization employ malicious code protection mechanisms? Please list in-scope mechanisms.",
+    "expectedDocIds": [
+      "j1-proc-threat",
+      "sdm-policy-workstation"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-threat::s04",
+      "sdm-policy-workstation::s02"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Threat Detection and Prevention Procedures — System Malware Protection (j1-proc-threat::s04); Workstation Policy — Policy (sdm-policy-workstation::s02)."
+  },
+  {
+    "id": "eval-rfp-24",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Threat Detection — Intrusion Detection and Attack Monitoring",
+    "queryText": "Does the organization monitor in-scope systems to detect attacks and indicators of potential attacks / unauthorized access? Examples of techniques include intrusion detection systems, backdoor detection, and other advanced persistent threat detection.",
+    "expectedDocIds": [
+      "j1-policy-threat",
+      "j1-proc-threat"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-threat::s02",
+      "j1-proc-threat::s05",
+      "j1-proc-threat::s06",
+      "j1-policy-threat::s01"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Threat Detection and Prevention Procedures — Host Intrusion Detection (j1-proc-threat::s02); Threat Detection and Prevention Procedures — Network Intrusion Detection (j1-proc-threat::s05); Threat Detection and Prevention Procedures — Centralized Security Information and Event Management (j1-proc-threat::s06); Threat Detection and Prevention Policy — Overview (j1-policy-threat::s01)."
+  },
+  {
+    "id": "eval-rfp-25",
+    "queryType": "rfp_security_questionnaire",
+    "queryDocId": "j1-heldout-customer-security-questionnaire",
+    "queryDocTitle": "Customer Security Questionnaire v1.0",
+    "sectionTitle": "Data Lifecycle — Client Data Deletion and Return",
+    "queryText": "Does the organization support the deletion and return of its clients' data? Please indicate what type of data can be returned/deleted.",
+    "expectedDocIds": [
+      "j1-proc-data",
+      "j1-proc-mdm",
+      "sdm-policy-retention"
+    ],
+    "expectedSectionIds": [
+      "j1-proc-data::s03",
+      "sdm-policy-retention::s03",
+      "j1-proc-mdm::s02"
+    ],
+    "referenceAnswer": "Questionnaire baseline response: \"yes\". Supporting historical policy/procedure sections: Data Protection and Lifecycle Procedures — Data Deletion Procedures (j1-proc-data::s03); Data Retention Policy — Policy (sdm-policy-retention::s03); Mobile Device Management Procedures — Media Disposal Process (j1-proc-mdm::s02)."
+  }
+]

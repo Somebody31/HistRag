@@ -1,0 +1,6018 @@
+{
+  "runDate": "2026-12-19T04:55:27Z",
+  "gpu": "NVIDIA GeForce GTX 1660 SUPER",
+  "torchVersion": "2.16.0+cu132",
+  "results": [
+    {
+      "name": "harrier-oss-v1-0.6b (official CUDA fp32) (dense)",
+      "modelId": "microsoft/harrier-oss-v1-0.6b",
+      "license": "MIT",
+      "runtime": "Python PyTorch CUDA (float32)",
+      "dtype": "fp32",
+      "dims": 1024,
+      "pooling": "last_token",
+      "queryPrefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ",
+      "docPrefix": "",
+      "maxSeqLen": 1024,
+      "weightDense": 1.0,
+      "metrics": {
+        "queries": 50,
+        "recallAt1": 0.2933,
+        "recallAt3": 0.5683,
+        "recallAt5": 0.6917,
+        "hitRateAt1": 0.8,
+        "hitRateAt3": 0.94,
+        "hitRateAt5": 0.96,
+        "mrrAt5": 0.8717,
+        "ndcgAt5": 0.6934
+      },
+      "byQueryType": {
+        "policy_section_draft": {
+          "queries": 25,
+          "recallAt1": 0.2733,
+          "recallAt3": 0.5467,
+          "recallAt5": 0.67,
+          "hitRateAt1": 0.8,
+          "hitRateAt3": 0.96,
+          "hitRateAt5": 0.96,
+          "mrrAt5": 0.88,
+          "ndcgAt5": 0.6799
+        },
+        "rfp_security_questionnaire": {
+          "queries": 25,
+          "recallAt1": 0.3133,
+          "recallAt3": 0.59,
+          "recallAt5": 0.7133,
+          "hitRateAt1": 0.8,
+          "hitRateAt3": 0.92,
+          "hitRateAt5": 0.96,
+          "mrrAt5": 0.8633,
+          "ndcgAt5": 0.7069
+        }
+      },
+      "loadMs": 63475.9,
+      "indexBuildMs": 34404.9,
+      "avgQueryLatencyMs": 44.65,
+      "p95QueryLatencyMs": 53.25,
+      "peakVramGB": 2.51,
+      "sanityCheck": {
+        "simGood": 0.5903,
+        "simBad": 0.3253
+      },
+      "notes": "Official Microsoft weights (replaces broken third-party mradermacher GGUF at 0.058 NDCG@5)"
+    },
+    {
+      "name": "harrier-oss-v1-0.6b (official CUDA fp32) + BM25 (0.7/0.3)",
+      "modelId": "microsoft/harrier-oss-v1-0.6b",
+      "license": "MIT",
+      "runtime": "Python PyTorch CUDA (float32)",
+      "dtype": "fp32",
+      "dims": 1024,
+      "pooling": "last_token",
+      "queryPrefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ",
+      "docPrefix": "",
+      "maxSeqLen": 1024,
+      "weightDense": 0.7,
+      "metrics": {
+        "queries": 50,
+        "recallAt1": 0.28,
+        "recallAt3": 0.5883,
+        "recallAt5": 0.6967,
+        "hitRateAt1": 0.76,
+        "hitRateAt3": 0.94,
+        "hitRateAt5": 0.96,
+        "mrrAt5": 0.8483,
+        "ndcgAt5": 0.6893
+      },
+      "byQueryType": {
+        "policy_section_draft": {
+          "queries": 25,
+          "recallAt1": 0.28,
+          "recallAt3": 0.59,
+          "recallAt5": 0.7033,
+          "hitRateAt1": 0.8,
+          "hitRateAt3": 0.92,
+          "hitRateAt5": 0.92,
+          "mrrAt5": 0.86,
+          "ndcgAt5": 0.7069
+        },
+        "rfp_security_questionnaire": {
+          "queries": 25,
+          "recallAt1": 0.28,
+          "recallAt3": 0.5867,
+          "recallAt5": 0.69,
+          "hitRateAt1": 0.72,
+          "hitRateAt3": 0.96,
+          "hitRateAt5": 1.0,
+          "mrrAt5": 0.8367,
+          "ndcgAt5": 0.6718
+        }
+      },
+      "loadMs": 63475.9,
+      "indexBuildMs": 34404.9,
+      "avgQueryLatencyMs": 44.65,
+      "p95QueryLatencyMs": 53.25,
+      "peakVramGB": 2.51,
+      "notes": "Official Microsoft weights (replaces broken third-party mradermacher GGUF at 0.058 NDCG@5)"
+    },
+    {
+      "name": "harrier-oss-v1-0.6b (official CUDA fp32) + BM25 (0.8/0.2)",
+      "modelId": "microsoft/harrier-oss-v1-0.6b",
+      "license": "MIT",
+      "runtime": "Python PyTorch CUDA (float32)",
+      "dtype": "fp32",
+      "dims": 1024,
+      "pooling": "last_token",
+      "queryPrefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ",
+      "docPrefix": "",
+      "maxSeqLen": 1024,
+      "weightDense": 0.8,
+      "metrics": {
+        "queries": 50,
+        "recallAt1": 0.31,
+        "recallAt3": 0.6117,
+        "recallAt5": 0.7067,
+        "hitRateAt1": 0.84,
+        "hitRateAt3": 0.94,
+        "hitRateAt5": 0.96,
+        "mrrAt5": 0.8907,
+        "ndcgAt5": 0.7107
+      },
+      "byQueryType": {
+        "policy_section_draft": {
+          "queries": 25,
+          "recallAt1": 0.2933,
+          "recallAt3": 0.6033,
+          "recallAt5": 0.6933,
+          "hitRateAt1": 0.84,
+          "hitRateAt3": 0.92,
+          "hitRateAt5": 0.96,
+          "mrrAt5": 0.888,
+          "ndcgAt5": 0.7084
+        },
+        "rfp_security_questionnaire": {
+          "queries": 25,
+          "recallAt1": 0.3267,
+          "recallAt3": 0.62,
+          "recallAt5": 0.72,
+          "hitRateAt1": 0.84,
+          "hitRateAt3": 0.96,
+          "hitRateAt5": 0.96,
+          "mrrAt5": 0.8933,
+          "ndcgAt5": 0.7129
+        }
+      },
+      "loadMs": 63475.9,
+      "indexBuildMs": 34404.9,
+      "avgQueryLatencyMs": 44.65,
+      "p95QueryLatencyMs": 53.25,
+      "peakVramGB": 2.51,
+      "notes": "Official Microsoft weights (replaces broken third-party mradermacher GGUF at 0.058 NDCG@5)"
+    },
+    {
+      "name": "jina-embeddings-v5-text-small-retrieval (official CUDA fp32) (dense)",
+      "modelId": "jinaai/jina-embeddings-v5-text-small-retrieval",
+      "license": "CC-BY-NC-4.0 (NON-COMMERCIAL)",
+      "runtime": "Python PyTorch CUDA (float32)",
+      "dtype": "fp32",
+      "dims": 1024,
+      "pooling": "last_token",
+      "queryPrefix": "Query: ",
+      "docPrefix": "Document: ",
+      "maxSeqLen": 1024,
+      "weightDense": 1.0,
+      "metrics": {
+        "queries": 50,
+        "recallAt1": 0.3167,
+        "recallAt3": 0.6233,
+        "recallAt5": 0.7083,
+        "hitRateAt1": 0.86,
+        "hitRateAt3": 0.94,
+        "hitRateAt5": 0.98,
+        "mrrAt5": 0.9023,
+        "ndcgAt5": 0.7245
+      },
+      "byQueryType": {
+        "policy_section_draft": {
+          "queries": 25,
+          "recallAt1": 0.32,
+          "recallAt3": 0.6433,
+          "recallAt5": 0.71,
+          "hitRateAt1": 0.92,
+          "hitRateAt3": 1.0,
+          "hitRateAt5": 1.0,
+          "mrrAt5": 0.9533,
+          "ndcgAt5": 0.742
+        },
+        "rfp_security_questionnaire": {
+          "queries": 25,
+          "recallAt1": 0.3133,
+          "recallAt3": 0.6033,
+          "recallAt5": 0.7067,
+          "hitRateAt1": 0.8,
+          "hitRateAt3": 0.88,
+          "hitRateAt5": 0.96,
+          "mrrAt5": 0.8513,
+          "ndcgAt5": 0.707
+        }
+      },
+      "loadMs": 75014.4,
+      "indexBuildMs": 34357.2,
+      "avgQueryLatencyMs": 42.04,
+      "p95QueryLatencyMs": 49.58,
+      "peakVramGB": 2.51,
+      "sanityCheck": {
+        "simGood": 0.7229,
+        "simBad": 0.0676
+      },
+      "notes": "Official pre-merged retrieval weights of jinaai/jina-embeddings-v5-text-small (no trust_remote_code needed; non-commercial license!)"
+    },
+    {
+      "name": "jina-embeddings-v5-text-small-retrieval (official CUDA fp32) + BM25 (0.7/0.3)",
+      "modelId": "jinaai/jina-embeddings-v5-text-small-retrieval",
+      "license": "CC-BY-NC-4.0 (NON-COMMERCIAL)",
+      "runtime": "Python PyTorch CUDA (float32)",
+      "dtype": "fp32",
+      "dims": 1024,
+      "pooling": "last_token",
+      "queryPrefix": "Query: ",
+      "docPrefix": "Document: ",
+      "maxSeqLen": 1024,
+      "weightDense": 0.7,
+      "metrics": {
+        "queries": 50,
+        "recallAt1": 0.2933,
+        "recallAt3": 0.595,
+        "recallAt5": 0.7167,
+        "hitRateAt1": 0.8,
+        "hitRateAt3": 0.92,
+        "hitRateAt5": 0.94,
+        "mrrAt5": 0.8583,
+        "ndcgAt5": 0.7062
+      },
+      "byQueryType": {
+        "policy_section_draft": {
+          "queries": 25,
+          "recallAt1": 0.3067,
+          "recallAt3": 0.6133,
+          "recallAt5": 0.7167,
+          "hitRateAt1": 0.88,
+          "hitRateAt3": 0.96,
+          "hitRateAt5": 0.96,
+          "mrrAt5": 0.9133,
+          "ndcgAt5": 0.7336
+        },
+        "rfp_security_questionnaire": {
+          "queries": 25,
+          "recallAt1": 0.28,
+          "recallAt3": 0.5767,
+          "recallAt5": 0.7167,
+          "hitRateAt1": 0.72,
+          "hitRateAt3": 0.88,
+          "hitRateAt5": 0.92,
+          "mrrAt5": 0.8033,
+          "ndcgAt5": 0.6789
+        }
+      },
+      "loadMs": 75014.4,
+      "indexBuildMs": 34357.2,
+      "avgQueryLatencyMs": 42.04,
+      "p95QueryLatencyMs": 49.58,
+      "peakVramGB": 2.51,
+      "notes": "Official pre-merged retrieval weights of jinaai/jina-embeddings-v5-text-small (no trust_remote_code needed; non-commercial license!)"
+    },
+    {
+      "name": "jina-embeddings-v5-text-small-retrieval (official CUDA fp32) + BM25 (0.8/0.2)",
+      "modelId": "jinaai/jina-embeddings-v5-text-small-retrieval",
+      "license": "CC-BY-NC-4.0 (NON-COMMERCIAL)",
+      "runtime": "Python PyTorch CUDA (float32)",
+      "dtype": "fp32",
+      "dims": 1024,
+      "pooling": "last_token",
+      "queryPrefix": "Query: ",
+      "docPrefix": "Document: ",
+      "maxSeqLen": 1024,
+      "weightDense": 0.8,
+      "metrics": {
+        "queries": 50,
+        "recallAt1": 0.3,
+        "recallAt3": 0.6017,
+        "recallAt5": 0.72,
+        "hitRateAt1": 0.82,
+        "hitRateAt3": 0.92,
+        "hitRateAt5": 0.94,
+        "mrrAt5": 0.8717,
+        "ndcgAt5": 0.7207
+      },
+      "byQueryType": {
+        "policy_section_draft": {
+          "queries": 25,
+          "recallAt1": 0.3067,
+          "recallAt3": 0.6267,
+          "recallAt5": 0.72,
+          "hitRateAt1": 0.88,
+          "hitRateAt3": 0.96,
+          "hitRateAt5": 0.96,
+          "mrrAt5": 0.9133,
+          "ndcgAt5": 0.7427
+        },
+        "rfp_security_questionnaire": {
+          "queries": 25,
+          "recallAt1": 0.2933,
+          "recallAt3": 0.5767,
+          "recallAt5": 0.72,
+          "hitRateAt1": 0.76,
+          "hitRateAt3": 0.88,
+          "hitRateAt5": 0.92,
+          "mrrAt5": 0.83,
+          "ndcgAt5": 0.6987
+        }
+      },
+      "loadMs": 75014.4,
+      "indexBuildMs": 34357.2,
+      "avgQueryLatencyMs": 42.04,
+      "p95QueryLatencyMs": 49.58,
+      "peakVramGB": 2.51,
+      "notes": "Official pre-merged retrieval weights of jinaai/jina-embeddings-v5-text-small (no trust_remote_code needed; non-commercial license!)"
+    }
+  ],
+  "errors": [],
+  "perQueryOutputs": {
+    "harrier-oss-v1-0.6b (official CUDA fp32) (dense)": [
+      {
+        "id": "eval-hb-01",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "j1-policy-access::s05",
+          "sdm-policy-remote::s01",
+          "sdm-narrative-security::s11"
+        ],
+        "expected": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s15"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-02",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-policy-access::s05",
+          "sdm-narrative-products::s01",
+          "j1-policy-access::s04"
+        ],
+        "expected": [
+          "j1-proc-access::s05",
+          "j1-proc-access::s15"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-03",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "sdm-policy-encryption::s03",
+          "j1-proc-access::s14",
+          "j1-proc-data::s11"
+        ],
+        "expected": [
+          "j1-proc-access::s14",
+          "j1-policy-access::s04",
+          "j1-proc-access::s05"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-04",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-password::s01",
+          "sdm-policy-password::s02",
+          "j1-policy-access::s02",
+          "j1-proc-access::s06",
+          "sdm-narrative-products::s03"
+        ],
+        "expected": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02"
+        ],
+        "mrr5": 0.5,
+        "recall5": 1.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-05",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-password::s02",
+          "j1-proc-access::s06",
+          "sdm-policy-password::s01",
+          "j1-proc-training::s03",
+          "j1-policy-access::s02"
+        ],
+        "expected": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02",
+          "j1-proc-access::s12"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-06",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-remote::s03",
+          "j1-policy-access::s02",
+          "sdm-policy-remote::s01",
+          "sdm-narrative-security::s11",
+          "sdm-narrative-security::s04"
+        ],
+        "expected": [
+          "j1-proc-access::s17",
+          "sdm-policy-remote::s03",
+          "sdm-narrative-security::s04"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-07",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-workstation::s02",
+          "sdm-policy-remote::s03",
+          "j1-proc-employee::s01",
+          "j1-proc-mdm::s01",
+          "sdm-policy-media::s01"
+        ],
+        "expected": [
+          "j1-proc-mdm::s01",
+          "j1-policy-mdm::s02",
+          "sdm-policy-workstation::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-08",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-ccm::s02",
+          "sdm-policy-change::s03",
+          "sdm-policy-change::s02",
+          "j1-proc-ccm::s08",
+          "sdm-policy-change::s01"
+        ],
+        "expected": [
+          "j1-policy-ccm::s02",
+          "j1-proc-ccm::s03",
+          "j1-proc-ccm::s04",
+          "sdm-policy-change::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-09",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-change::s03",
+          "j1-policy-ccm::s02",
+          "j1-proc-ccm::s08",
+          "sdm-policy-change::s02",
+          "j1-proc-ccm::s01"
+        ],
+        "expected": [
+          "j1-proc-ccm::s08",
+          "j1-policy-ccm::s02",
+          "sdm-policy-change::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-10",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-classification::s03",
+          "sdm-policy-classification::s04",
+          "j1-proc-data::s02",
+          "sdm-policy-classification::s02",
+          "sdm-policy-classification::s01"
+        ],
+        "expected": [
+          "j1-proc-data::s02",
+          "j1-proc-data::s04",
+          "sdm-policy-classification::s04"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-11",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03",
+          "sdm-policy-vendor::s02",
+          "j1-policy-vendor::s01"
+        ],
+        "expected": [
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-12",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03",
+          "sdm-policy-vendor::s02",
+          "j1-policy-vendor::s01",
+          "j1-proc-compliance::s01"
+        ],
+        "expected": [
+          "j1-proc-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-13",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vendor::s02",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s02",
+          "sdm-policy-vendor::s03",
+          "j1-proc-vendor::s04"
+        ],
+        "expected": [
+          "j1-proc-vendor::s02",
+          "j1-proc-vendor::s04",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-14",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-breach::s02",
+          "j1-proc-breach::s03",
+          "j1-proc-breach::s02",
+          "j1-policy-breach::s01",
+          "j1-proc-breach::s04"
+        ],
+        "expected": [
+          "j1-proc-breach::s03",
+          "j1-proc-breach::s04",
+          "j1-policy-breach::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-15",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-bcdr::s02",
+          "sdm-policy-continuity::s03",
+          "j1-policy-data-mgmt::s01",
+          "sdm-policy-media::s03",
+          "sdm-policy-availability::s03"
+        ],
+        "expected": [
+          "j1-proc-data::s01",
+          "j1-proc-bcdr::s02",
+          "sdm-policy-disaster::s03"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-16",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-incident::s05",
+          "j1-policy-ir::s01",
+          "j1-policy-ir::s02",
+          "sdm-policy-incident::s02",
+          "sdm-policy-incident::s01"
+        ],
+        "expected": [
+          "j1-proc-ir::s03",
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-17",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-incident::s05",
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s02",
+          "sdm-policy-availability::s03",
+          "sdm-policy-incident::s03"
+        ],
+        "expected": [
+          "j1-proc-ir::s02",
+          "j1-proc-ir::s03",
+          "sdm-policy-incident::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-18",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-policy-access::s05",
+          "j1-proc-access::s05",
+          "j1-policy-access::s04",
+          "j1-proc-access::s14"
+        ],
+        "expected": [
+          "j1-proc-access::s01",
+          "j1-policy-access::s02",
+          "j1-proc-access::s11"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-19",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s05",
+          "j1-policy-access::s04",
+          "j1-proc-access::s01",
+          "j1-policy-access::s02",
+          "sdm-narrative-security::s01"
+        ],
+        "expected": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s08",
+          "j1-proc-access::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-20",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s06",
+          "j1-proc-data::s12"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s08",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-21",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-policy-access::s05",
+          "j1-policy-access::s03",
+          "sdm-policy-access::s02",
+          "j1-proc-access::s11"
+        ],
+        "expected": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s08",
+          "j1-proc-ccm::s12"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-22",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-data::s06",
+          "j1-policy-data-protection::s02",
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s12"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-23",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-vuln-mgmt::s01",
+          "j1-proc-vuln::s02",
+          "j1-proc-audit::s06",
+          "sdm-policy-application::s02",
+          "sdm-policy-application::s01"
+        ],
+        "expected": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-24",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-sdlc::s11",
+          "j1-proc-vuln::s02",
+          "sdm-narrative-security::s06",
+          "j1-policy-vuln-mgmt::s01",
+          "j1-policy-risk-mgmt::s02"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-vuln::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-25",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s01",
+          "j1-policy-vuln-mgmt::s01",
+          "sdm-narrative-security::s12",
+          "sdm-policy-incident::s02",
+          "sdm-policy-disaster::s03"
+        ],
+        "expected": [
+          "j1-proc-vuln::s01",
+          "j1-proc-ccm::s07",
+          "sdm-procedure-patch::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-01",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-privacy::s01",
+          "j1-policy-policy-mgmt::s01",
+          "sdm-policy-availability::s01",
+          "j1-policy-data-protection::s01",
+          "j1-policy-data-protection::s02"
+        ],
+        "expected": [
+          "j1-policy-privacy::s01",
+          "j1-proc-privacy::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-02",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-privacy::s01",
+          "j1-proc-audit::s04",
+          "j1-proc-data::s03",
+          "j1-proc-compliance::s03",
+          "j1-proc-data::s04"
+        ],
+        "expected": [
+          "j1-proc-data::s03",
+          "j1-policy-privacy::s01",
+          "j1-proc-data::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-03",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-ism::s02",
+          "j1-proc-ism::s03",
+          "j1-proc-risk::s05",
+          "j1-policy-policy-mgmt::s02",
+          "j1-proc-risk::s07"
+        ],
+        "expected": [
+          "j1-policy-program::s01",
+          "j1-proc-ism::s03",
+          "sdm-policy-information::s04"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-04",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-access::s13",
+          "sdm-narrative-security::s05",
+          "j1-proc-audit::s03",
+          "j1-proc-audit::s10",
+          "j1-policy-access::s03"
+        ],
+        "expected": [
+          "j1-proc-access::s13",
+          "sdm-narrative-security::s05",
+          "j1-policy-access::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-05",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-sdlc::s08",
+          "sdm-narrative-security::s05",
+          "j1-proc-audit::s10",
+          "j1-proc-access::s14",
+          "j1-proc-audit::s03"
+        ],
+        "expected": [
+          "j1-policy-access::s04",
+          "j1-proc-access::s14",
+          "j1-proc-audit::s08"
+        ],
+        "mrr5": 0.25,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-06",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-proc-access::s13",
+          "j1-proc-sdlc::s08",
+          "sdm-narrative-security::s05"
+        ],
+        "expected": [
+          "j1-policy-access::s02",
+          "j1-policy-access::s03",
+          "j1-proc-access::s11"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-07",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-remote::s01",
+          "sdm-narrative-security::s04",
+          "j1-proc-access::s17",
+          "j1-proc-access::s18",
+          "j1-policy-access::s01"
+        ],
+        "expected": [
+          "j1-proc-access::s17",
+          "j1-proc-threat::s01",
+          "sdm-policy-remote::s03"
+        ],
+        "mrr5": 0.3333,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-08",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s02",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s01"
+        ],
+        "expected": [
+          "j1-proc-vendor::s01",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-09",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-training::s03",
+          "j1-proc-training::s01",
+          "sdm-policy-information::s01",
+          "j1-proc-training::s02",
+          "j1-proc-ism::s03"
+        ],
+        "expected": [
+          "j1-proc-training::s01",
+          "j1-proc-training::s03",
+          "j1-policy-rar::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-10",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s08",
+          "sdm-policy-log::s03",
+          "j1-proc-events::s01",
+          "j1-proc-audit::s10",
+          "j1-proc-audit::s07"
+        ],
+        "expected": [
+          "j1-proc-audit::s08",
+          "sdm-policy-log::s03",
+          "j1-policy-system-audit::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-11",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s07",
+          "sdm-policy-log::s02",
+          "j1-policy-system-audit::s01",
+          "j1-policy-system-audit::s02",
+          "sdm-policy-log::s03"
+        ],
+        "expected": [
+          "j1-proc-audit::s07",
+          "sdm-policy-log::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-12",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "sdm-narrative-security::s06",
+          "j1-proc-sdlc::s11",
+          "j1-proc-sdlc::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-vuln::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-13",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-facility::s02",
+          "sdm-narrative-security::s07",
+          "j1-policy-facility::s01",
+          "j1-proc-physical::s03",
+          "sdm-policy-office::s01"
+        ],
+        "expected": [
+          "j1-proc-physical::s03",
+          "j1-policy-facility::s02",
+          "sdm-policy-office::s02",
+          "sdm-policy-datacenter::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-14",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-asset::s03",
+          "j1-policy-asset-mgmt::s02",
+          "sdm-narrative-security::s07",
+          "j1-proc-asset::s01",
+          "j1-policy-asset-mgmt::s01"
+        ],
+        "expected": [
+          "j1-proc-asset::s03",
+          "j1-policy-asset-mgmt::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-15",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-employee::s08",
+          "sdm-narrative-security::s05",
+          "j1-policy-hr::s02",
+          "j1-proc-access::s16",
+          "j1-proc-ism::s03"
+        ],
+        "expected": [
+          "j1-proc-employee::s08",
+          "j1-policy-hr::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-16",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-access::s03",
+          "j1-proc-employee::s04",
+          "sdm-policy-access::s02",
+          "j1-proc-access::s02",
+          "sdm-policy-access::s03"
+        ],
+        "expected": [
+          "j1-proc-employee::s04",
+          "sdm-procedure-offboarding::s01",
+          "sdm-policy-access::s03",
+          "j1-policy-access::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-17",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-risk::s05",
+          "j1-proc-risk::s04",
+          "sdm-policy-cyber::s02",
+          "j1-proc-risk::s01",
+          "sdm-policy-risk::s02"
+        ],
+        "expected": [
+          "j1-proc-risk::s01",
+          "j1-proc-risk::s05",
+          "sdm-policy-risk::s03",
+          "sdm-policy-cyber::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-18",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01",
+          "j1-proc-audit::s06",
+          "j1-proc-sdlc::s02",
+          "j1-proc-risk::s01"
+        ],
+        "expected": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-19",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-sdlc::s01",
+          "sdm-policy-development::s03",
+          "j1-policy-sdlc::s02",
+          "sdm-policy-application::s04",
+          "j1-proc-sdlc::s01"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s05",
+          "j1-policy-sdlc::s02",
+          "sdm-policy-development::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-20",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s02",
+          "sdm-policy-encryption::s01",
+          "sdm-policy-encryption::s03",
+          "sdm-policy-classification::s05"
+        ],
+        "expected": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-21",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s02",
+          "sdm-policy-encryption::s01",
+          "j1-proc-data::s12"
+        ],
+        "expected": [
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-22",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s02",
+          "sdm-policy-encryption::s01"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-23",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-threat::s04",
+          "j1-proc-threat::s02",
+          "j1-policy-threat::s01",
+          "j1-proc-threat::s07",
+          "j1-policy-threat::s02"
+        ],
+        "expected": [
+          "j1-proc-threat::s04",
+          "sdm-policy-workstation::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-24",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-threat::s01",
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s05",
+          "j1-policy-threat::s02",
+          "j1-proc-audit::s06"
+        ],
+        "expected": [
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s05",
+          "j1-proc-threat::s06",
+          "j1-policy-threat::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-25",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s03",
+          "j1-policy-data-mgmt::s01",
+          "j1-proc-data::s04",
+          "sdm-policy-retention::s03",
+          "j1-proc-mdm::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s03",
+          "sdm-policy-retention::s03",
+          "j1-proc-mdm::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      }
+    ],
+    "harrier-oss-v1-0.6b (official CUDA fp32) + BM25 (0.7/0.3)": [
+      {
+        "id": "eval-hb-01",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "j1-policy-access::s05",
+          "sdm-policy-remote::s03",
+          "j1-proc-access::s17"
+        ],
+        "expected": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s15"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-02",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-policy-access::s05",
+          "sdm-policy-encryption::s02",
+          "sdm-policy-encryption::s01"
+        ],
+        "expected": [
+          "j1-proc-access::s05",
+          "j1-proc-access::s15"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-03",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "sdm-policy-encryption::s03",
+          "j1-proc-access::s14",
+          "sdm-policy-password::s02"
+        ],
+        "expected": [
+          "j1-proc-access::s14",
+          "j1-policy-access::s04",
+          "j1-proc-access::s05"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-04",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s06",
+          "j1-policy-access::s02",
+          "sdm-policy-password::s02",
+          "sdm-policy-password::s01",
+          "sdm-policy-application::s04"
+        ],
+        "expected": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-05",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-password::s02",
+          "j1-proc-access::s06",
+          "sdm-policy-password::s01",
+          "j1-policy-access::s02",
+          "sdm-policy-application::s04"
+        ],
+        "expected": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02",
+          "j1-proc-access::s12"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-06",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-remote::s03",
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "sdm-policy-remote::s01",
+          "j1-proc-access::s16"
+        ],
+        "expected": [
+          "j1-proc-access::s17",
+          "sdm-policy-remote::s03",
+          "sdm-narrative-security::s04"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-07",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-workstation::s02",
+          "j1-proc-access::s04",
+          "j1-proc-employee::s01",
+          "sdm-policy-remote::s03",
+          "j1-proc-mdm::s01"
+        ],
+        "expected": [
+          "j1-proc-mdm::s01",
+          "j1-policy-mdm::s02",
+          "sdm-policy-workstation::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-08",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-ccm::s02",
+          "sdm-policy-change::s03",
+          "j1-proc-ccm::s08",
+          "j1-proc-ccm::s04",
+          "j1-proc-ccm::s03"
+        ],
+        "expected": [
+          "j1-policy-ccm::s02",
+          "j1-proc-ccm::s03",
+          "j1-proc-ccm::s04",
+          "sdm-policy-change::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-09",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-change::s03",
+          "j1-policy-ccm::s02",
+          "j1-proc-ccm::s01",
+          "j1-proc-ccm::s08",
+          "j1-proc-policy::s02"
+        ],
+        "expected": [
+          "j1-proc-ccm::s08",
+          "j1-policy-ccm::s02",
+          "sdm-policy-change::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-10",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-classification::s04",
+          "sdm-policy-classification::s03",
+          "j1-proc-data::s02",
+          "sdm-policy-classification::s02",
+          "sdm-policy-classification::s01"
+        ],
+        "expected": [
+          "j1-proc-data::s02",
+          "j1-proc-data::s04",
+          "sdm-policy-classification::s04"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-11",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s02",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "sdm-policy-vendor::s02"
+        ],
+        "expected": [
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-12",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s02",
+          "j1-policy-vendor::s01",
+          "j1-proc-vendor::s02"
+        ],
+        "expected": [
+          "j1-proc-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-13",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-vendor::s02",
+          "j1-proc-vendor::s02",
+          "sdm-policy-vendor::s03",
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s01"
+        ],
+        "expected": [
+          "j1-proc-vendor::s02",
+          "j1-proc-vendor::s04",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 1.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-14",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-breach::s02",
+          "j1-proc-breach::s03",
+          "j1-policy-breach::s02",
+          "j1-policy-breach::s01",
+          "sdm-policy-incident::s05"
+        ],
+        "expected": [
+          "j1-proc-breach::s03",
+          "j1-proc-breach::s04",
+          "j1-policy-breach::s02"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-15",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-continuity::s03",
+          "j1-policy-data-mgmt::s01",
+          "j1-policy-bcdr::s02",
+          "sdm-policy-availability::s03",
+          "sdm-policy-media::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s01",
+          "j1-proc-bcdr::s02",
+          "sdm-policy-disaster::s03"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-16",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-incident::s05",
+          "j1-proc-ir::s03",
+          "j1-proc-ir::s02",
+          "j1-policy-ir::s02",
+          "j1-proc-ir::s01"
+        ],
+        "expected": [
+          "j1-proc-ir::s03",
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-17",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-incident::s05",
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s02",
+          "sdm-policy-availability::s03",
+          "j1-proc-ir::s03"
+        ],
+        "expected": [
+          "j1-proc-ir::s02",
+          "j1-proc-ir::s03",
+          "sdm-policy-incident::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-18",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "j1-policy-access::s05",
+          "j1-policy-access::s04",
+          "j1-proc-access::s16"
+        ],
+        "expected": [
+          "j1-proc-access::s01",
+          "j1-policy-access::s02",
+          "j1-proc-access::s11"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-19",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s01",
+          "j1-policy-access::s02",
+          "j1-policy-access::s04",
+          "j1-proc-access::s08"
+        ],
+        "expected": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s08",
+          "j1-proc-access::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-20",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s12"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s08",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-21",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-policy-access::s03",
+          "j1-proc-access::s11",
+          "sdm-policy-access::s02",
+          "j1-proc-access::s05"
+        ],
+        "expected": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s08",
+          "j1-proc-ccm::s12"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-22",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03",
+          "j1-policy-data-protection::s02",
+          "j1-proc-data::s12"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-23",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01",
+          "j1-proc-ccm::s07",
+          "j1-proc-audit::s06",
+          "sdm-policy-application::s01"
+        ],
+        "expected": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-24",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-ir::s06",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-vuln::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-25",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s01",
+          "sdm-policy-availability::s03",
+          "j1-policy-vuln-mgmt::s01",
+          "sdm-policy-incident::s05",
+          "sdm-policy-disaster::s03"
+        ],
+        "expected": [
+          "j1-proc-vuln::s01",
+          "j1-proc-ccm::s07",
+          "sdm-procedure-patch::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-01",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-privacy::s01",
+          "j1-policy-policy-mgmt::s01",
+          "j1-policy-rar::s01",
+          "j1-policy-data-protection::s02",
+          "sdm-policy-availability::s01"
+        ],
+        "expected": [
+          "j1-policy-privacy::s01",
+          "j1-proc-privacy::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-02",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-privacy::s01",
+          "j1-proc-audit::s04",
+          "j1-proc-data::s03",
+          "j1-proc-compliance::s03",
+          "j1-proc-data::s04"
+        ],
+        "expected": [
+          "j1-proc-data::s03",
+          "j1-policy-privacy::s01",
+          "j1-proc-data::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-03",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-policy::s01",
+          "j1-proc-ism::s03",
+          "j1-policy-policy-mgmt::s02",
+          "j1-proc-ism::s02",
+          "j1-proc-compliance::s01"
+        ],
+        "expected": [
+          "j1-policy-program::s01",
+          "j1-proc-ism::s03",
+          "sdm-policy-information::s04"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-04",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-access::s14",
+          "j1-proc-audit::s03",
+          "j1-proc-access::s13",
+          "j1-proc-access::s02",
+          "j1-policy-access::s02"
+        ],
+        "expected": [
+          "j1-proc-access::s13",
+          "sdm-narrative-security::s05",
+          "j1-policy-access::s03"
+        ],
+        "mrr5": 0.3333,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-05",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-access::s16",
+          "j1-policy-access::s04",
+          "j1-proc-audit::s10",
+          "j1-policy-access::s02",
+          "j1-proc-access::s13"
+        ],
+        "expected": [
+          "j1-policy-access::s04",
+          "j1-proc-access::s14",
+          "j1-proc-audit::s08"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-06",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-proc-role::s01",
+          "j1-policy-access::s03",
+          "j1-proc-sdlc::s08"
+        ],
+        "expected": [
+          "j1-policy-access::s02",
+          "j1-policy-access::s03",
+          "j1-proc-access::s11"
+        ],
+        "mrr5": 0.25,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-07",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-threat::s01",
+          "sdm-policy-remote::s01",
+          "sdm-narrative-security::s04",
+          "j1-proc-access::s18",
+          "j1-proc-access::s17"
+        ],
+        "expected": [
+          "j1-proc-access::s17",
+          "j1-proc-threat::s01",
+          "sdm-policy-remote::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-08",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s02",
+          "sdm-policy-vendor::s01",
+          "j1-policy-vendor::s01"
+        ],
+        "expected": [
+          "j1-proc-vendor::s01",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-09",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-ism::s03",
+          "j1-proc-training::s02",
+          "j1-proc-training::s03",
+          "sdm-policy-information::s01",
+          "j1-policy-rar::s02"
+        ],
+        "expected": [
+          "j1-proc-training::s01",
+          "j1-proc-training::s03",
+          "j1-policy-rar::s02"
+        ],
+        "mrr5": 0.3333,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-10",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s08",
+          "j1-proc-audit::s10",
+          "sdm-policy-log::s03",
+          "j1-proc-events::s01",
+          "j1-proc-audit::s07"
+        ],
+        "expected": [
+          "j1-proc-audit::s08",
+          "sdm-policy-log::s03",
+          "j1-policy-system-audit::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-11",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s07",
+          "sdm-policy-log::s02",
+          "j1-proc-data::s10",
+          "j1-policy-system-audit::s02",
+          "j1-policy-system-audit::s01"
+        ],
+        "expected": [
+          "j1-proc-audit::s07",
+          "sdm-policy-log::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-12",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "sdm-narrative-security::s06",
+          "j1-proc-sdlc::s02",
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-control::s05"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-vuln::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-13",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-facility::s02",
+          "j1-policy-facility::s01",
+          "j1-proc-physical::s03",
+          "sdm-policy-office::s02",
+          "sdm-narrative-security::s07"
+        ],
+        "expected": [
+          "j1-proc-physical::s03",
+          "j1-policy-facility::s02",
+          "sdm-policy-office::s02",
+          "sdm-policy-datacenter::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-14",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-asset::s03",
+          "j1-policy-asset-mgmt::s02",
+          "sdm-narrative-security::s07",
+          "j1-proc-asset::s01",
+          "j1-policy-asset-mgmt::s01"
+        ],
+        "expected": [
+          "j1-proc-asset::s03",
+          "j1-policy-asset-mgmt::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-15",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-employee::s08",
+          "j1-proc-access::s16",
+          "j1-policy-hr::s02",
+          "j1-policy-access::s03",
+          "j1-proc-ism::s03"
+        ],
+        "expected": [
+          "j1-proc-employee::s08",
+          "j1-policy-hr::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-16",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-employee::s04",
+          "sdm-policy-access::s03",
+          "j1-policy-access::s03",
+          "sdm-policy-office::s02",
+          "j1-proc-physical::s03"
+        ],
+        "expected": [
+          "j1-proc-employee::s04",
+          "sdm-procedure-offboarding::s01",
+          "sdm-policy-access::s03",
+          "j1-policy-access::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-17",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-risk::s05",
+          "sdm-policy-cyber::s03",
+          "j1-proc-risk::s04",
+          "sdm-policy-cyber::s01",
+          "sdm-policy-cyber::s02"
+        ],
+        "expected": [
+          "j1-proc-risk::s01",
+          "j1-proc-risk::s05",
+          "sdm-policy-risk::s03",
+          "sdm-policy-cyber::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-18",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01",
+          "j1-proc-audit::s06",
+          "j1-proc-sdlc::s02",
+          "sdm-policy-application::s01"
+        ],
+        "expected": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-19",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-sdlc::s01",
+          "j1-policy-sdlc::s02",
+          "sdm-policy-development::s03",
+          "sdm-policy-application::s04",
+          "j1-proc-risk::s05"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s05",
+          "j1-policy-sdlc::s02",
+          "sdm-policy-development::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-20",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-encryption::s01",
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s02",
+          "sdm-policy-encryption::s03",
+          "j1-policy-data-protection::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 1.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-21",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-encryption::s03",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s01",
+          "j1-proc-data::s12"
+        ],
+        "expected": [
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-22",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s01",
+          "sdm-policy-encryption::s02",
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s08"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-23",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-threat::s04",
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s07",
+          "j1-policy-threat::s01",
+          "j1-proc-threat::s01"
+        ],
+        "expected": [
+          "j1-proc-threat::s04",
+          "sdm-policy-workstation::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-24",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-threat::s01",
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s05",
+          "j1-proc-audit::s06",
+          "j1-proc-threat::s07"
+        ],
+        "expected": [
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s05",
+          "j1-proc-threat::s06",
+          "j1-policy-threat::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-25",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s03",
+          "j1-proc-mdm::s02",
+          "j1-proc-data::s10",
+          "j1-policy-data-mgmt::s01",
+          "j1-proc-data::s04"
+        ],
+        "expected": [
+          "j1-proc-data::s03",
+          "sdm-policy-retention::s03",
+          "j1-proc-mdm::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      }
+    ],
+    "harrier-oss-v1-0.6b (official CUDA fp32) + BM25 (0.8/0.2)": [
+      {
+        "id": "eval-hb-01",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "j1-policy-access::s05",
+          "sdm-policy-remote::s03",
+          "sdm-policy-remote::s01"
+        ],
+        "expected": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s15"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-02",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-policy-access::s05",
+          "sdm-policy-encryption::s02",
+          "sdm-policy-encryption::s01"
+        ],
+        "expected": [
+          "j1-proc-access::s05",
+          "j1-proc-access::s15"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-03",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "sdm-policy-encryption::s03",
+          "j1-proc-access::s14",
+          "sdm-policy-password::s02"
+        ],
+        "expected": [
+          "j1-proc-access::s14",
+          "j1-policy-access::s04",
+          "j1-proc-access::s05"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-04",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s06",
+          "j1-policy-access::s02",
+          "sdm-policy-password::s02",
+          "sdm-policy-password::s01",
+          "sdm-narrative-products::s03"
+        ],
+        "expected": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-05",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-password::s02",
+          "j1-proc-access::s06",
+          "sdm-policy-password::s01",
+          "j1-policy-access::s02",
+          "j1-proc-training::s03"
+        ],
+        "expected": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02",
+          "j1-proc-access::s12"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-06",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-remote::s03",
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "sdm-policy-remote::s01",
+          "sdm-narrative-security::s11"
+        ],
+        "expected": [
+          "j1-proc-access::s17",
+          "sdm-policy-remote::s03",
+          "sdm-narrative-security::s04"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-07",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-workstation::s02",
+          "j1-proc-access::s04",
+          "sdm-policy-remote::s03",
+          "j1-proc-employee::s01",
+          "j1-proc-mdm::s01"
+        ],
+        "expected": [
+          "j1-proc-mdm::s01",
+          "j1-policy-mdm::s02",
+          "sdm-policy-workstation::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-08",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-ccm::s02",
+          "sdm-policy-change::s03",
+          "j1-proc-ccm::s08",
+          "sdm-policy-change::s02",
+          "j1-proc-ccm::s04"
+        ],
+        "expected": [
+          "j1-policy-ccm::s02",
+          "j1-proc-ccm::s03",
+          "j1-proc-ccm::s04",
+          "sdm-policy-change::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-09",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-change::s03",
+          "j1-policy-ccm::s02",
+          "j1-proc-ccm::s08",
+          "j1-proc-ccm::s01",
+          "sdm-policy-change::s02"
+        ],
+        "expected": [
+          "j1-proc-ccm::s08",
+          "j1-policy-ccm::s02",
+          "sdm-policy-change::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-10",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-classification::s04",
+          "sdm-policy-classification::s03",
+          "j1-proc-data::s02",
+          "sdm-policy-classification::s02",
+          "sdm-policy-classification::s01"
+        ],
+        "expected": [
+          "j1-proc-data::s02",
+          "j1-proc-data::s04",
+          "sdm-policy-classification::s04"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-11",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s02",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "sdm-policy-vendor::s02"
+        ],
+        "expected": [
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-12",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03",
+          "sdm-policy-vendor::s02",
+          "j1-policy-vendor::s01",
+          "j1-proc-vendor::s02"
+        ],
+        "expected": [
+          "j1-proc-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-13",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-vendor::s02",
+          "j1-proc-vendor::s02",
+          "sdm-policy-vendor::s03",
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s01"
+        ],
+        "expected": [
+          "j1-proc-vendor::s02",
+          "j1-proc-vendor::s04",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 1.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-14",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-breach::s03",
+          "j1-proc-breach::s02",
+          "j1-policy-breach::s02",
+          "j1-policy-breach::s01",
+          "sdm-policy-incident::s05"
+        ],
+        "expected": [
+          "j1-proc-breach::s03",
+          "j1-proc-breach::s04",
+          "j1-policy-breach::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-15",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-continuity::s03",
+          "j1-policy-bcdr::s02",
+          "j1-policy-data-mgmt::s01",
+          "sdm-policy-availability::s03",
+          "sdm-narrative-control::s05"
+        ],
+        "expected": [
+          "j1-proc-data::s01",
+          "j1-proc-bcdr::s02",
+          "sdm-policy-disaster::s03"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-16",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-incident::s05",
+          "j1-proc-ir::s03",
+          "j1-proc-ir::s02",
+          "j1-policy-ir::s02",
+          "j1-policy-ir::s01"
+        ],
+        "expected": [
+          "j1-proc-ir::s03",
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-17",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-incident::s05",
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s02",
+          "sdm-policy-availability::s03",
+          "sdm-policy-incident::s03"
+        ],
+        "expected": [
+          "j1-proc-ir::s02",
+          "j1-proc-ir::s03",
+          "sdm-policy-incident::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-18",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "j1-policy-access::s05",
+          "j1-policy-access::s04",
+          "j1-proc-access::s14"
+        ],
+        "expected": [
+          "j1-proc-access::s01",
+          "j1-policy-access::s02",
+          "j1-proc-access::s11"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-19",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s01",
+          "j1-policy-access::s04",
+          "j1-policy-access::s02",
+          "j1-proc-access::s08"
+        ],
+        "expected": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s08",
+          "j1-proc-access::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-20",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s12"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s08",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-21",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-policy-access::s03",
+          "j1-proc-access::s11",
+          "sdm-policy-access::s02",
+          "j1-policy-access::s05"
+        ],
+        "expected": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s08",
+          "j1-proc-ccm::s12"
+        ],
+        "mrr5": 0.2,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-22",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03",
+          "j1-policy-data-protection::s02",
+          "j1-proc-data::s12"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-23",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01",
+          "j1-proc-audit::s06",
+          "j1-proc-ccm::s07",
+          "sdm-policy-application::s01"
+        ],
+        "expected": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-24",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-policy-vuln-mgmt::s01",
+          "j1-proc-sdlc::s02"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-vuln::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-25",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s01",
+          "j1-policy-vuln-mgmt::s01",
+          "sdm-policy-availability::s03",
+          "sdm-policy-incident::s05",
+          "sdm-policy-disaster::s03"
+        ],
+        "expected": [
+          "j1-proc-vuln::s01",
+          "j1-proc-ccm::s07",
+          "sdm-procedure-patch::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-01",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-privacy::s01",
+          "j1-policy-policy-mgmt::s01",
+          "sdm-policy-availability::s01",
+          "j1-policy-data-protection::s02",
+          "j1-policy-rar::s01"
+        ],
+        "expected": [
+          "j1-policy-privacy::s01",
+          "j1-proc-privacy::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-02",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-privacy::s01",
+          "j1-proc-audit::s04",
+          "j1-proc-data::s03",
+          "j1-proc-compliance::s03",
+          "j1-proc-data::s04"
+        ],
+        "expected": [
+          "j1-proc-data::s03",
+          "j1-policy-privacy::s01",
+          "j1-proc-data::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-03",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-ism::s03",
+          "j1-proc-policy::s01",
+          "j1-proc-ism::s02",
+          "j1-policy-policy-mgmt::s02",
+          "j1-proc-ism::s01"
+        ],
+        "expected": [
+          "j1-policy-program::s01",
+          "j1-proc-ism::s03",
+          "sdm-policy-information::s04"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-04",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-access::s13",
+          "j1-proc-audit::s03",
+          "j1-proc-access::s14",
+          "sdm-narrative-security::s05",
+          "j1-proc-audit::s10"
+        ],
+        "expected": [
+          "j1-proc-access::s13",
+          "sdm-narrative-security::s05",
+          "j1-policy-access::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-05",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s10",
+          "j1-policy-access::s04",
+          "j1-proc-access::s16",
+          "j1-policy-access::s02",
+          "j1-proc-sdlc::s08"
+        ],
+        "expected": [
+          "j1-policy-access::s04",
+          "j1-proc-access::s14",
+          "j1-proc-audit::s08"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-06",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-proc-role::s01",
+          "j1-proc-sdlc::s08",
+          "j1-proc-access::s13"
+        ],
+        "expected": [
+          "j1-policy-access::s02",
+          "j1-policy-access::s03",
+          "j1-proc-access::s11"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-07",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-remote::s01",
+          "sdm-narrative-security::s04",
+          "j1-proc-threat::s01",
+          "j1-proc-access::s18",
+          "j1-proc-access::s17"
+        ],
+        "expected": [
+          "j1-proc-access::s17",
+          "j1-proc-threat::s01",
+          "sdm-policy-remote::s03"
+        ],
+        "mrr5": 0.3333,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-08",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s02",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s01"
+        ],
+        "expected": [
+          "j1-proc-vendor::s01",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-09",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-training::s03",
+          "j1-proc-ism::s03",
+          "sdm-policy-information::s01",
+          "j1-proc-training::s02",
+          "j1-proc-training::s01"
+        ],
+        "expected": [
+          "j1-proc-training::s01",
+          "j1-proc-training::s03",
+          "j1-policy-rar::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-10",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s08",
+          "j1-proc-audit::s10",
+          "sdm-policy-log::s03",
+          "j1-proc-events::s01",
+          "j1-proc-audit::s07"
+        ],
+        "expected": [
+          "j1-proc-audit::s08",
+          "sdm-policy-log::s03",
+          "j1-policy-system-audit::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-11",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s07",
+          "sdm-policy-log::s02",
+          "j1-policy-system-audit::s01",
+          "j1-policy-system-audit::s02",
+          "sdm-policy-log::s03"
+        ],
+        "expected": [
+          "j1-proc-audit::s07",
+          "sdm-policy-log::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-12",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "sdm-narrative-security::s06",
+          "j1-proc-sdlc::s11",
+          "j1-proc-sdlc::s02",
+          "sdm-policy-cyber::s02"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-vuln::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-13",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-facility::s02",
+          "j1-policy-facility::s01",
+          "j1-proc-physical::s03",
+          "sdm-narrative-security::s07",
+          "sdm-policy-office::s02"
+        ],
+        "expected": [
+          "j1-proc-physical::s03",
+          "j1-policy-facility::s02",
+          "sdm-policy-office::s02",
+          "sdm-policy-datacenter::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-14",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-asset::s03",
+          "j1-policy-asset-mgmt::s02",
+          "sdm-narrative-security::s07",
+          "j1-proc-asset::s01",
+          "j1-policy-asset-mgmt::s01"
+        ],
+        "expected": [
+          "j1-proc-asset::s03",
+          "j1-policy-asset-mgmt::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-15",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-employee::s08",
+          "j1-proc-access::s16",
+          "j1-policy-hr::s02",
+          "j1-proc-ism::s03",
+          "j1-policy-access::s03"
+        ],
+        "expected": [
+          "j1-proc-employee::s08",
+          "j1-policy-hr::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-16",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-employee::s04",
+          "sdm-policy-access::s03",
+          "j1-policy-access::s03",
+          "sdm-policy-office::s02",
+          "j1-proc-physical::s03"
+        ],
+        "expected": [
+          "j1-proc-employee::s04",
+          "sdm-procedure-offboarding::s01",
+          "sdm-policy-access::s03",
+          "j1-policy-access::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-17",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-risk::s05",
+          "j1-proc-risk::s04",
+          "sdm-policy-cyber::s03",
+          "sdm-policy-cyber::s02",
+          "j1-proc-risk::s01"
+        ],
+        "expected": [
+          "j1-proc-risk::s01",
+          "j1-proc-risk::s05",
+          "sdm-policy-risk::s03",
+          "sdm-policy-cyber::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-18",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01",
+          "j1-proc-audit::s06",
+          "j1-proc-sdlc::s02",
+          "sdm-policy-application::s01"
+        ],
+        "expected": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-19",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-sdlc::s01",
+          "sdm-policy-development::s03",
+          "j1-policy-sdlc::s02",
+          "sdm-policy-application::s04",
+          "j1-proc-risk::s05"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s05",
+          "j1-policy-sdlc::s02",
+          "sdm-policy-development::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-20",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s01",
+          "sdm-policy-encryption::s02",
+          "sdm-policy-encryption::s03",
+          "j1-policy-data-protection::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-21",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-encryption::s03",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s01",
+          "j1-proc-data::s12"
+        ],
+        "expected": [
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-22",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s01",
+          "sdm-policy-encryption::s03",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s08"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-23",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-threat::s04",
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s07",
+          "j1-policy-threat::s01",
+          "j1-policy-threat::s02"
+        ],
+        "expected": [
+          "j1-proc-threat::s04",
+          "sdm-policy-workstation::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-24",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-threat::s01",
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s05",
+          "j1-proc-audit::s06",
+          "j1-policy-threat::s02"
+        ],
+        "expected": [
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s05",
+          "j1-proc-threat::s06",
+          "j1-policy-threat::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-25",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s03",
+          "j1-proc-mdm::s02",
+          "j1-policy-data-mgmt::s01",
+          "j1-proc-data::s10",
+          "j1-proc-data::s04"
+        ],
+        "expected": [
+          "j1-proc-data::s03",
+          "sdm-policy-retention::s03",
+          "j1-proc-mdm::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      }
+    ],
+    "jina-embeddings-v5-text-small-retrieval (official CUDA fp32) (dense)": [
+      {
+        "id": "eval-hb-01",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-policy-access::s05",
+          "j1-proc-access::s16",
+          "sdm-policy-remote::s03"
+        ],
+        "expected": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s15"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-02",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-policy-access::s05",
+          "j1-proc-access::s06"
+        ],
+        "expected": [
+          "j1-proc-access::s05",
+          "j1-proc-access::s15"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-03",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s14",
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02"
+        ],
+        "expected": [
+          "j1-proc-access::s14",
+          "j1-policy-access::s04",
+          "j1-proc-access::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-04",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02",
+          "j1-policy-access::s02",
+          "sdm-policy-password::s01",
+          "j1-proc-access::s16"
+        ],
+        "expected": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-05",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-password::s02",
+          "j1-proc-access::s06",
+          "j1-proc-training::s03",
+          "j1-proc-ccm::s09",
+          "j1-policy-access::s02"
+        ],
+        "expected": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02",
+          "j1-proc-access::s12"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-06",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-remote::s03",
+          "j1-policy-access::s02",
+          "j1-proc-access::s17",
+          "j1-proc-access::s16",
+          "j1-proc-access::s05"
+        ],
+        "expected": [
+          "j1-proc-access::s17",
+          "sdm-policy-remote::s03",
+          "sdm-narrative-security::s04"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-07",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-workstation::s02",
+          "sdm-policy-remote::s03",
+          "j1-proc-mdm::s01",
+          "j1-proc-employee::s01",
+          "j1-proc-access::s04"
+        ],
+        "expected": [
+          "j1-proc-mdm::s01",
+          "j1-policy-mdm::s02",
+          "sdm-policy-workstation::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-08",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-ccm::s02",
+          "sdm-policy-change::s03",
+          "sdm-policy-change::s02",
+          "j1-proc-policy::s02",
+          "j1-proc-ccm::s08"
+        ],
+        "expected": [
+          "j1-policy-ccm::s02",
+          "j1-proc-ccm::s03",
+          "j1-proc-ccm::s04",
+          "sdm-policy-change::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-09",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-change::s03",
+          "j1-policy-ccm::s02",
+          "j1-proc-policy::s02",
+          "j1-proc-ccm::s08",
+          "j1-proc-ccm::s04"
+        ],
+        "expected": [
+          "j1-proc-ccm::s08",
+          "j1-policy-ccm::s02",
+          "sdm-policy-change::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-10",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-classification::s04",
+          "sdm-policy-classification::s03",
+          "j1-proc-data::s02",
+          "sdm-policy-classification::s02",
+          "sdm-policy-classification::s01"
+        ],
+        "expected": [
+          "j1-proc-data::s02",
+          "j1-proc-data::s04",
+          "sdm-policy-classification::s04"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-11",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-vendor::s02",
+          "j1-proc-vendor::s04",
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s02"
+        ],
+        "expected": [
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-12",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s02",
+          "j1-proc-vendor::s01"
+        ],
+        "expected": [
+          "j1-proc-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-13",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vendor::s02",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s02",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s03"
+        ],
+        "expected": [
+          "j1-proc-vendor::s02",
+          "j1-proc-vendor::s04",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-14",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-breach::s03",
+          "j1-proc-breach::s02",
+          "j1-policy-breach::s02",
+          "sdm-policy-incident::s05",
+          "j1-policy-breach::s01"
+        ],
+        "expected": [
+          "j1-proc-breach::s03",
+          "j1-proc-breach::s04",
+          "j1-policy-breach::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-15",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-availability::s03",
+          "sdm-policy-continuity::s03",
+          "j1-proc-data::s01",
+          "sdm-narrative-security::s11",
+          "j1-policy-bcdr::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s01",
+          "j1-proc-bcdr::s02",
+          "sdm-policy-disaster::s03"
+        ],
+        "mrr5": 0.3333,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-16",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-incident::s05",
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s03",
+          "j1-proc-ir::s03",
+          "j1-proc-bcdr::s03"
+        ],
+        "expected": [
+          "j1-proc-ir::s03",
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-17",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s05",
+          "j1-proc-ir::s03",
+          "sdm-policy-incident::s02",
+          "sdm-policy-incident::s03"
+        ],
+        "expected": [
+          "j1-proc-ir::s02",
+          "j1-proc-ir::s03",
+          "sdm-policy-incident::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-18",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-policy-access::s05",
+          "j1-proc-access::s05",
+          "j1-proc-access::s14"
+        ],
+        "expected": [
+          "j1-proc-access::s01",
+          "j1-policy-access::s02",
+          "j1-proc-access::s11"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-19",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s05",
+          "sdm-narrative-security::s01",
+          "j1-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-proc-access::s01"
+        ],
+        "expected": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s08",
+          "j1-proc-access::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-20",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s08",
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s12"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s08",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-21",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-policy-access::s05",
+          "j1-proc-access::s11",
+          "j1-proc-access::s16",
+          "j1-proc-access::s14"
+        ],
+        "expected": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s08",
+          "j1-proc-ccm::s12"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-22",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s08",
+          "j1-policy-data-protection::s02",
+          "j1-proc-data::s12"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-23",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01",
+          "sdm-policy-application::s02",
+          "j1-proc-ccm::s07",
+          "sdm-narrative-security::s12"
+        ],
+        "expected": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-24",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-sdlc::s11",
+          "j1-proc-vuln::s02",
+          "sdm-narrative-security::s06",
+          "j1-proc-sdlc::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-vuln::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-25",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s01",
+          "j1-proc-ccm::s04",
+          "j1-policy-vuln-mgmt::s01",
+          "sdm-narrative-security::s12",
+          "sdm-policy-availability::s03"
+        ],
+        "expected": [
+          "j1-proc-vuln::s01",
+          "j1-proc-ccm::s07",
+          "sdm-procedure-patch::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-01",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-privacy::s01",
+          "sdm-policy-availability::s01",
+          "j1-policy-data-protection::s01",
+          "j1-policy-data-protection::s02",
+          "sdm-policy-classification::s02"
+        ],
+        "expected": [
+          "j1-policy-privacy::s01",
+          "j1-proc-privacy::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-02",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-privacy::s01",
+          "j1-proc-data::s03",
+          "j1-proc-audit::s04",
+          "j1-proc-breach::s02",
+          "j1-proc-access::s09"
+        ],
+        "expected": [
+          "j1-proc-data::s03",
+          "j1-policy-privacy::s01",
+          "j1-proc-data::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-03",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-policy-mgmt::s02",
+          "j1-proc-policy::s01",
+          "j1-proc-ism::s01",
+          "j1-proc-ism::s02",
+          "j1-proc-ism::s03"
+        ],
+        "expected": [
+          "j1-policy-program::s01",
+          "j1-proc-ism::s03",
+          "sdm-policy-information::s04"
+        ],
+        "mrr5": 0.2,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-04",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-access::s13",
+          "sdm-narrative-security::s05",
+          "j1-proc-access::s02",
+          "j1-policy-access::s03",
+          "j1-proc-access::s14"
+        ],
+        "expected": [
+          "j1-proc-access::s13",
+          "sdm-narrative-security::s05",
+          "j1-policy-access::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-05",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s10",
+          "j1-proc-access::s13",
+          "j1-proc-sdlc::s08",
+          "j1-proc-access::s02",
+          "j1-proc-audit::s03"
+        ],
+        "expected": [
+          "j1-policy-access::s04",
+          "j1-proc-access::s14",
+          "j1-proc-audit::s08"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-06",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-access::s02",
+          "j1-proc-role::s01",
+          "j1-proc-access::s16",
+          "j1-proc-access::s11",
+          "j1-policy-access::s05"
+        ],
+        "expected": [
+          "j1-policy-access::s02",
+          "j1-policy-access::s03",
+          "j1-proc-access::s11"
+        ],
+        "mrr5": 0.25,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-07",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-narrative-security::s04",
+          "sdm-policy-remote::s01",
+          "j1-proc-access::s17",
+          "j1-policy-access::s01",
+          "j1-proc-access::s03"
+        ],
+        "expected": [
+          "j1-proc-access::s17",
+          "j1-proc-threat::s01",
+          "sdm-policy-remote::s03"
+        ],
+        "mrr5": 0.3333,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-08",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-vendor::s02",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "j1-proc-vendor::s03",
+          "sdm-policy-vendor::s02"
+        ],
+        "expected": [
+          "j1-proc-vendor::s01",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-09",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-training::s03",
+          "j1-proc-training::s01",
+          "j1-proc-training::s02",
+          "j1-proc-audit::s09",
+          "j1-proc-employee::s05"
+        ],
+        "expected": [
+          "j1-proc-training::s01",
+          "j1-proc-training::s03",
+          "j1-policy-rar::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-10",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s08",
+          "sdm-policy-log::s03",
+          "j1-proc-audit::s10",
+          "j1-proc-events::s01",
+          "j1-proc-audit::s07"
+        ],
+        "expected": [
+          "j1-proc-audit::s08",
+          "sdm-policy-log::s03",
+          "j1-policy-system-audit::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-11",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s07",
+          "j1-proc-audit::s10",
+          "sdm-policy-log::s02",
+          "sdm-policy-log::s03",
+          "j1-policy-system-audit::s01"
+        ],
+        "expected": [
+          "j1-proc-audit::s07",
+          "sdm-policy-log::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-12",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-sdlc::s11",
+          "j1-proc-vuln::s02",
+          "sdm-narrative-security::s06",
+          "j1-proc-sdlc::s02",
+          "j1-policy-vendor::s02"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-vuln::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-13",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-physical::s03",
+          "j1-policy-facility::s02",
+          "j1-policy-facility::s01",
+          "sdm-policy-office::s02",
+          "sdm-narrative-security::s07"
+        ],
+        "expected": [
+          "j1-proc-physical::s03",
+          "j1-policy-facility::s02",
+          "sdm-policy-office::s02",
+          "sdm-policy-datacenter::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-14",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-asset::s03",
+          "sdm-narrative-security::s07",
+          "j1-policy-asset-mgmt::s02",
+          "j1-proc-asset::s01",
+          "j1-policy-asset-mgmt::s01"
+        ],
+        "expected": [
+          "j1-proc-asset::s03",
+          "j1-policy-asset-mgmt::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-15",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-employee::s08",
+          "j1-policy-hr::s02",
+          "j1-proc-access::s16",
+          "j1-policy-access::s03",
+          "j1-proc-employee::s05"
+        ],
+        "expected": [
+          "j1-proc-employee::s08",
+          "j1-policy-hr::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-16",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-employee::s04",
+          "j1-proc-access::s02",
+          "j1-policy-access::s03",
+          "sdm-policy-access::s03",
+          "sdm-policy-access::s02"
+        ],
+        "expected": [
+          "j1-proc-employee::s04",
+          "sdm-procedure-offboarding::s01",
+          "sdm-policy-access::s03",
+          "j1-policy-access::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-17",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-risk::s05",
+          "j1-proc-risk::s01",
+          "j1-proc-risk::s04",
+          "sdm-policy-risk::s02",
+          "sdm-policy-cyber::s03"
+        ],
+        "expected": [
+          "j1-proc-risk::s01",
+          "j1-proc-risk::s05",
+          "sdm-policy-risk::s03",
+          "sdm-policy-cyber::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-18",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01",
+          "j1-proc-audit::s06",
+          "j1-proc-sdlc::s06",
+          "j1-proc-sdlc::s02"
+        ],
+        "expected": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-19",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-sdlc::s01",
+          "sdm-policy-development::s03",
+          "j1-proc-sdlc::s04",
+          "sdm-policy-application::s04",
+          "j1-proc-sdlc::s01"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s05",
+          "j1-policy-sdlc::s02",
+          "sdm-policy-development::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-20",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s01",
+          "sdm-policy-encryption::s03",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s06"
+        ],
+        "expected": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-21",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s11",
+          "j1-proc-data::s08",
+          "j1-proc-access::s06",
+          "sdm-policy-encryption::s01"
+        ],
+        "expected": [
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-22",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s03",
+          "sdm-policy-encryption::s01",
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-23",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-threat::s04",
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s01",
+          "j1-proc-threat::s07",
+          "j1-policy-threat::s01"
+        ],
+        "expected": [
+          "j1-proc-threat::s04",
+          "sdm-policy-workstation::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-24",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-threat::s01",
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s05",
+          "j1-proc-audit::s06",
+          "j1-proc-audit::s10"
+        ],
+        "expected": [
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s05",
+          "j1-proc-threat::s06",
+          "j1-policy-threat::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-25",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s03",
+          "j1-policy-data-mgmt::s01",
+          "j1-proc-data::s04",
+          "sdm-policy-retention::s03",
+          "j1-proc-data::s05"
+        ],
+        "expected": [
+          "j1-proc-data::s03",
+          "sdm-policy-retention::s03",
+          "j1-proc-mdm::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      }
+    ],
+    "jina-embeddings-v5-text-small-retrieval (official CUDA fp32) + BM25 (0.7/0.3)": [
+      {
+        "id": "eval-hb-01",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-policy-access::s05",
+          "sdm-policy-remote::s03",
+          "j1-proc-access::s17"
+        ],
+        "expected": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s15"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-02",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-policy-access::s05",
+          "j1-proc-access::s06"
+        ],
+        "expected": [
+          "j1-proc-access::s05",
+          "j1-proc-access::s15"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-03",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s14",
+          "sdm-policy-encryption::s03",
+          "j1-proc-access::s06"
+        ],
+        "expected": [
+          "j1-proc-access::s14",
+          "j1-policy-access::s04",
+          "j1-proc-access::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-04",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s06",
+          "j1-policy-access::s02",
+          "sdm-policy-password::s02",
+          "sdm-policy-password::s01",
+          "j1-proc-access::s16"
+        ],
+        "expected": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-05",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-password::s02",
+          "j1-proc-access::s06",
+          "sdm-policy-password::s01",
+          "j1-policy-access::s02",
+          "sdm-policy-application::s04"
+        ],
+        "expected": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02",
+          "j1-proc-access::s12"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-06",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-remote::s03",
+          "j1-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-proc-access::s05",
+          "j1-proc-access::s17"
+        ],
+        "expected": [
+          "j1-proc-access::s17",
+          "sdm-policy-remote::s03",
+          "sdm-narrative-security::s04"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-07",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-workstation::s02",
+          "j1-proc-access::s04",
+          "j1-proc-employee::s01",
+          "j1-proc-mdm::s01",
+          "sdm-policy-remote::s03"
+        ],
+        "expected": [
+          "j1-proc-mdm::s01",
+          "j1-policy-mdm::s02",
+          "sdm-policy-workstation::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-08",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-ccm::s02",
+          "sdm-policy-change::s03",
+          "j1-proc-ccm::s04",
+          "j1-proc-ccm::s03",
+          "j1-proc-ccm::s08"
+        ],
+        "expected": [
+          "j1-policy-ccm::s02",
+          "j1-proc-ccm::s03",
+          "j1-proc-ccm::s04",
+          "sdm-policy-change::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-09",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-change::s03",
+          "j1-policy-ccm::s02",
+          "j1-proc-policy::s02",
+          "j1-proc-ccm::s01",
+          "j1-policy-policy-mgmt::s02"
+        ],
+        "expected": [
+          "j1-proc-ccm::s08",
+          "j1-policy-ccm::s02",
+          "sdm-policy-change::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-10",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-classification::s04",
+          "j1-proc-data::s02",
+          "sdm-policy-classification::s03",
+          "sdm-policy-classification::s02",
+          "j1-policy-data-mgmt::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s02",
+          "j1-proc-data::s04",
+          "sdm-policy-classification::s04"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-11",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-vendor::s02",
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "sdm-policy-cyber::s02"
+        ],
+        "expected": [
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-12",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02",
+          "j1-policy-vendor::s01",
+          "j1-proc-vendor::s02",
+          "sdm-policy-vendor::s02"
+        ],
+        "expected": [
+          "j1-proc-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-13",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-vendor::s02",
+          "j1-proc-vendor::s02",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "j1-proc-vendor::s04"
+        ],
+        "expected": [
+          "j1-proc-vendor::s02",
+          "j1-proc-vendor::s04",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 1.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-14",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-breach::s03",
+          "j1-proc-breach::s02",
+          "j1-policy-breach::s02",
+          "sdm-policy-incident::s05",
+          "j1-policy-breach::s01"
+        ],
+        "expected": [
+          "j1-proc-breach::s03",
+          "j1-proc-breach::s04",
+          "j1-policy-breach::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-15",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-availability::s03",
+          "sdm-policy-continuity::s03",
+          "sdm-policy-media::s02",
+          "j1-policy-data-mgmt::s01",
+          "j1-policy-bcdr::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s01",
+          "j1-proc-bcdr::s02",
+          "sdm-policy-disaster::s03"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-16",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-incident::s05",
+          "j1-proc-ir::s03",
+          "j1-proc-ir::s02",
+          "sdm-policy-availability::s03",
+          "j1-policy-ir::s02"
+        ],
+        "expected": [
+          "j1-proc-ir::s03",
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-17",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s05",
+          "sdm-policy-incident::s02",
+          "sdm-policy-availability::s03",
+          "j1-proc-ir::s03"
+        ],
+        "expected": [
+          "j1-proc-ir::s02",
+          "j1-proc-ir::s03",
+          "sdm-policy-incident::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-18",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "j1-proc-access::s16",
+          "j1-policy-access::s05",
+          "j1-proc-access::s01"
+        ],
+        "expected": [
+          "j1-proc-access::s01",
+          "j1-policy-access::s02",
+          "j1-proc-access::s11"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-19",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s01",
+          "j1-policy-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "j1-proc-access::s06"
+        ],
+        "expected": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s08",
+          "j1-proc-access::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-20",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s06",
+          "j1-proc-data::s12",
+          "sdm-policy-encryption::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s08",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-21",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s11",
+          "j1-policy-access::s02",
+          "j1-policy-access::s05",
+          "j1-proc-access::s05",
+          "j1-proc-access::s16"
+        ],
+        "expected": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s08",
+          "j1-proc-ccm::s12"
+        ],
+        "mrr5": 0.3333,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-22",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s12",
+          "j1-policy-data-protection::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-23",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01",
+          "j1-proc-ccm::s07",
+          "j1-proc-ccm::s12",
+          "j1-proc-ccm::s11"
+        ],
+        "expected": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-24",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-sdlc::s02",
+          "j1-proc-ir::s06"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-vuln::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-25",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s01",
+          "sdm-policy-incident::s05",
+          "sdm-policy-availability::s03",
+          "j1-policy-policy-mgmt::s02",
+          "j1-policy-sdlc::s02"
+        ],
+        "expected": [
+          "j1-proc-vuln::s01",
+          "j1-proc-ccm::s07",
+          "sdm-procedure-patch::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-01",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-privacy::s01",
+          "sdm-policy-availability::s01",
+          "j1-policy-policy-mgmt::s01",
+          "j1-policy-data-protection::s02",
+          "j1-policy-rar::s01"
+        ],
+        "expected": [
+          "j1-policy-privacy::s01",
+          "j1-proc-privacy::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-02",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-privacy::s01",
+          "j1-proc-audit::s04",
+          "j1-proc-data::s03",
+          "j1-proc-access::s09",
+          "j1-proc-compliance::s03"
+        ],
+        "expected": [
+          "j1-proc-data::s03",
+          "j1-policy-privacy::s01",
+          "j1-proc-data::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-03",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-policy::s01",
+          "j1-policy-policy-mgmt::s02",
+          "j1-proc-compliance::s01",
+          "j1-proc-ism::s03",
+          "j1-proc-ism::s01"
+        ],
+        "expected": [
+          "j1-policy-program::s01",
+          "j1-proc-ism::s03",
+          "sdm-policy-information::s04"
+        ],
+        "mrr5": 0.25,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-04",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-access::s14",
+          "j1-proc-access::s13",
+          "j1-proc-access::s02",
+          "j1-proc-audit::s03",
+          "sdm-narrative-security::s05"
+        ],
+        "expected": [
+          "j1-proc-access::s13",
+          "sdm-narrative-security::s05",
+          "j1-policy-access::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-05",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-access::s16",
+          "j1-proc-audit::s10",
+          "j1-proc-access::s13",
+          "j1-proc-access::s02",
+          "j1-policy-access::s02"
+        ],
+        "expected": [
+          "j1-policy-access::s04",
+          "j1-proc-access::s14",
+          "j1-proc-audit::s08"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-06",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-proc-role::s01",
+          "j1-proc-access::s08",
+          "j1-policy-access::s05"
+        ],
+        "expected": [
+          "j1-policy-access::s02",
+          "j1-policy-access::s03",
+          "j1-proc-access::s11"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-07",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-threat::s01",
+          "sdm-narrative-security::s04",
+          "sdm-policy-remote::s02",
+          "sdm-policy-remote::s01",
+          "j1-proc-access::s17"
+        ],
+        "expected": [
+          "j1-proc-access::s17",
+          "j1-proc-threat::s01",
+          "sdm-policy-remote::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-08",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s02",
+          "j1-proc-sdlc::s07"
+        ],
+        "expected": [
+          "j1-proc-vendor::s01",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-09",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-training::s02",
+          "j1-proc-training::s03",
+          "j1-policy-rar::s02",
+          "j1-proc-ism::s03",
+          "sdm-policy-information::s01"
+        ],
+        "expected": [
+          "j1-proc-training::s01",
+          "j1-proc-training::s03",
+          "j1-policy-rar::s02"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-10",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s08",
+          "j1-proc-audit::s10",
+          "sdm-policy-log::s03",
+          "j1-proc-events::s01",
+          "j1-proc-audit::s07"
+        ],
+        "expected": [
+          "j1-proc-audit::s08",
+          "sdm-policy-log::s03",
+          "j1-policy-system-audit::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-11",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s07",
+          "sdm-policy-log::s02",
+          "j1-proc-audit::s08",
+          "j1-proc-audit::s10",
+          "sdm-policy-log::s03"
+        ],
+        "expected": [
+          "j1-proc-audit::s07",
+          "sdm-policy-log::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-12",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "sdm-narrative-security::s06",
+          "j1-proc-sdlc::s11",
+          "j1-proc-sdlc::s02",
+          "j1-policy-vendor::s02"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-vuln::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-13",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-physical::s03",
+          "j1-policy-facility::s01",
+          "j1-policy-facility::s02",
+          "sdm-policy-office::s02",
+          "sdm-policy-datacenter::s03"
+        ],
+        "expected": [
+          "j1-proc-physical::s03",
+          "j1-policy-facility::s02",
+          "sdm-policy-office::s02",
+          "sdm-policy-datacenter::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-14",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-asset::s03",
+          "j1-policy-asset-mgmt::s02",
+          "sdm-narrative-security::s07",
+          "j1-policy-asset-mgmt::s01",
+          "j1-proc-asset::s01"
+        ],
+        "expected": [
+          "j1-proc-asset::s03",
+          "j1-policy-asset-mgmt::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-15",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-employee::s08",
+          "j1-proc-access::s16",
+          "j1-policy-access::s03",
+          "j1-policy-hr::s02",
+          "sdm-policy-office::s02"
+        ],
+        "expected": [
+          "j1-proc-employee::s08",
+          "j1-policy-hr::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-16",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-employee::s04",
+          "sdm-policy-access::s03",
+          "sdm-policy-office::s02",
+          "j1-policy-access::s03",
+          "j1-proc-physical::s03"
+        ],
+        "expected": [
+          "j1-proc-employee::s04",
+          "sdm-procedure-offboarding::s01",
+          "sdm-policy-access::s03",
+          "j1-policy-access::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-17",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-risk::s05",
+          "j1-proc-risk::s04",
+          "sdm-policy-cyber::s03",
+          "sdm-policy-cyber::s01",
+          "j1-proc-risk::s01"
+        ],
+        "expected": [
+          "j1-proc-risk::s01",
+          "j1-proc-risk::s05",
+          "sdm-policy-risk::s03",
+          "sdm-policy-cyber::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-18",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01",
+          "j1-proc-audit::s06",
+          "j1-proc-sdlc::s02",
+          "sdm-policy-incident::s02"
+        ],
+        "expected": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-19",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-sdlc::s01",
+          "sdm-policy-development::s03",
+          "j1-policy-sdlc::s02",
+          "sdm-policy-application::s04",
+          "j1-proc-sdlc::s04"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s05",
+          "j1-policy-sdlc::s02",
+          "sdm-policy-development::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-20",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-encryption::s01",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03",
+          "j1-policy-data-protection::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 0.3333,
+        "recall5": 1.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-21",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-encryption::s03",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s11",
+          "j1-proc-data::s08",
+          "j1-policy-mdm::s01"
+        ],
+        "expected": [
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-22",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s01",
+          "sdm-policy-encryption::s03",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s08"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-23",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-threat::s04",
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s01",
+          "j1-proc-threat::s07",
+          "j1-policy-threat::s01"
+        ],
+        "expected": [
+          "j1-proc-threat::s04",
+          "sdm-policy-workstation::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-24",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-threat::s01",
+          "j1-proc-threat::s05",
+          "j1-proc-threat::s02",
+          "j1-proc-audit::s06",
+          "j1-proc-audit::s10"
+        ],
+        "expected": [
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s05",
+          "j1-proc-threat::s06",
+          "j1-policy-threat::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-25",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s03",
+          "j1-proc-mdm::s02",
+          "j1-proc-data::s10",
+          "j1-policy-data-mgmt::s01",
+          "j1-proc-data::s04"
+        ],
+        "expected": [
+          "j1-proc-data::s03",
+          "sdm-policy-retention::s03",
+          "j1-proc-mdm::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      }
+    ],
+    "jina-embeddings-v5-text-small-retrieval (official CUDA fp32) + BM25 (0.8/0.2)": [
+      {
+        "id": "eval-hb-01",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-policy-access::s05",
+          "sdm-policy-remote::s03",
+          "j1-proc-access::s16"
+        ],
+        "expected": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s15"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-02",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-policy-access::s05",
+          "j1-proc-access::s06"
+        ],
+        "expected": [
+          "j1-proc-access::s05",
+          "j1-proc-access::s15"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-03",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s05",
+          "j1-policy-access::s02",
+          "j1-proc-access::s14",
+          "j1-proc-access::s06",
+          "sdm-policy-encryption::s03"
+        ],
+        "expected": [
+          "j1-proc-access::s14",
+          "j1-policy-access::s04",
+          "j1-proc-access::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-04",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02",
+          "j1-policy-access::s02",
+          "sdm-policy-password::s01",
+          "j1-proc-access::s16"
+        ],
+        "expected": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-05",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-password::s02",
+          "j1-proc-access::s06",
+          "sdm-policy-password::s01",
+          "j1-policy-access::s02",
+          "j1-proc-ccm::s09"
+        ],
+        "expected": [
+          "j1-proc-access::s06",
+          "sdm-policy-password::s02",
+          "j1-proc-access::s12"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-06",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-remote::s03",
+          "j1-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-proc-access::s05",
+          "j1-proc-access::s17"
+        ],
+        "expected": [
+          "j1-proc-access::s17",
+          "sdm-policy-remote::s03",
+          "sdm-narrative-security::s04"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-07",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-workstation::s02",
+          "j1-proc-mdm::s01",
+          "sdm-policy-remote::s03",
+          "j1-proc-access::s04",
+          "j1-proc-employee::s01"
+        ],
+        "expected": [
+          "j1-proc-mdm::s01",
+          "j1-policy-mdm::s02",
+          "sdm-policy-workstation::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-08",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-ccm::s02",
+          "sdm-policy-change::s03",
+          "j1-proc-ccm::s03",
+          "j1-proc-ccm::s08",
+          "j1-proc-policy::s02"
+        ],
+        "expected": [
+          "j1-policy-ccm::s02",
+          "j1-proc-ccm::s03",
+          "j1-proc-ccm::s04",
+          "sdm-policy-change::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-09",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-change::s03",
+          "j1-policy-ccm::s02",
+          "j1-proc-policy::s02",
+          "j1-proc-ccm::s08",
+          "j1-proc-ccm::s01"
+        ],
+        "expected": [
+          "j1-proc-ccm::s08",
+          "j1-policy-ccm::s02",
+          "sdm-policy-change::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-10",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-classification::s04",
+          "j1-proc-data::s02",
+          "sdm-policy-classification::s03",
+          "sdm-policy-classification::s02",
+          "j1-policy-data-mgmt::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s02",
+          "j1-proc-data::s04",
+          "sdm-policy-classification::s04"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-11",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-vendor::s02",
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "sdm-policy-vendor::s02"
+        ],
+        "expected": [
+          "j1-proc-vendor::s04",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-12",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s02",
+          "j1-proc-vendor::s02"
+        ],
+        "expected": [
+          "j1-proc-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-13",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-vendor::s02",
+          "j1-proc-vendor::s02",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s03",
+          "j1-proc-vendor::s04"
+        ],
+        "expected": [
+          "j1-proc-vendor::s02",
+          "j1-proc-vendor::s04",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 1.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-14",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-breach::s03",
+          "j1-proc-breach::s02",
+          "j1-policy-breach::s02",
+          "sdm-policy-incident::s05",
+          "j1-policy-breach::s01"
+        ],
+        "expected": [
+          "j1-proc-breach::s03",
+          "j1-proc-breach::s04",
+          "j1-policy-breach::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-15",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-availability::s03",
+          "sdm-policy-continuity::s03",
+          "j1-policy-data-mgmt::s01",
+          "sdm-policy-media::s02",
+          "j1-policy-bcdr::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s01",
+          "j1-proc-bcdr::s02",
+          "sdm-policy-disaster::s03"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-16",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "sdm-policy-incident::s05",
+          "j1-proc-ir::s03",
+          "j1-proc-ir::s02",
+          "sdm-policy-availability::s03",
+          "j1-proc-bcdr::s03"
+        ],
+        "expected": [
+          "j1-proc-ir::s03",
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-17",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-ir::s02",
+          "sdm-policy-incident::s05",
+          "sdm-policy-incident::s02",
+          "j1-proc-ir::s03",
+          "sdm-policy-availability::s03"
+        ],
+        "expected": [
+          "j1-proc-ir::s02",
+          "j1-proc-ir::s03",
+          "sdm-policy-incident::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-18",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s02",
+          "j1-proc-access::s05",
+          "j1-proc-access::s16",
+          "j1-policy-access::s05",
+          "j1-proc-access::s01"
+        ],
+        "expected": [
+          "j1-proc-access::s01",
+          "j1-policy-access::s02",
+          "j1-proc-access::s11"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-19",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s01",
+          "j1-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-proc-access::s05"
+        ],
+        "expected": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s08",
+          "j1-proc-access::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-20",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s06",
+          "j1-proc-data::s12",
+          "sdm-policy-encryption::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s08",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-21",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-access::s11",
+          "j1-policy-access::s02",
+          "j1-policy-access::s05",
+          "j1-proc-access::s16",
+          "j1-policy-access::s03"
+        ],
+        "expected": [
+          "j1-policy-access::s05",
+          "j1-proc-access::s08",
+          "j1-proc-ccm::s12"
+        ],
+        "mrr5": 0.3333,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-hb-22",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s12",
+          "j1-policy-data-protection::s02"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-23",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01",
+          "j1-proc-ccm::s07",
+          "sdm-narrative-control::s05",
+          "j1-proc-ccm::s12"
+        ],
+        "expected": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-24",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-sdlc::s02",
+          "j1-proc-ir::s06"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-vuln::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-hb-25",
+        "queryType": "policy_section_draft",
+        "top5": [
+          "j1-proc-vuln::s01",
+          "sdm-policy-incident::s05",
+          "sdm-policy-availability::s03",
+          "j1-policy-policy-mgmt::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "expected": [
+          "j1-proc-vuln::s01",
+          "j1-proc-ccm::s07",
+          "sdm-procedure-patch::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.3333,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-01",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-privacy::s01",
+          "sdm-policy-availability::s01",
+          "j1-policy-data-protection::s02",
+          "j1-policy-policy-mgmt::s01",
+          "j1-policy-data-protection::s01"
+        ],
+        "expected": [
+          "j1-policy-privacy::s01",
+          "j1-proc-privacy::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-02",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-privacy::s01",
+          "j1-proc-data::s03",
+          "j1-proc-audit::s04",
+          "j1-proc-access::s09",
+          "j1-proc-compliance::s03"
+        ],
+        "expected": [
+          "j1-proc-data::s03",
+          "j1-policy-privacy::s01",
+          "j1-proc-data::s05"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-03",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-policy::s01",
+          "j1-policy-policy-mgmt::s02",
+          "j1-proc-compliance::s01",
+          "j1-proc-ism::s03",
+          "j1-proc-ism::s01"
+        ],
+        "expected": [
+          "j1-policy-program::s01",
+          "j1-proc-ism::s03",
+          "sdm-policy-information::s04"
+        ],
+        "mrr5": 0.25,
+        "recall5": 0.3333,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-04",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-access::s13",
+          "j1-proc-access::s02",
+          "j1-proc-access::s14",
+          "sdm-narrative-security::s05",
+          "j1-proc-audit::s03"
+        ],
+        "expected": [
+          "j1-proc-access::s13",
+          "sdm-narrative-security::s05",
+          "j1-policy-access::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-05",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s10",
+          "j1-proc-access::s13",
+          "j1-proc-access::s16",
+          "j1-proc-access::s02",
+          "j1-policy-access::s02"
+        ],
+        "expected": [
+          "j1-policy-access::s04",
+          "j1-proc-access::s14",
+          "j1-proc-audit::s08"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-06",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-access::s02",
+          "j1-proc-access::s16",
+          "j1-proc-role::s01",
+          "j1-proc-access::s08",
+          "j1-policy-access::s05"
+        ],
+        "expected": [
+          "j1-policy-access::s02",
+          "j1-policy-access::s03",
+          "j1-proc-access::s11"
+        ],
+        "mrr5": 0.0,
+        "recall5": 0.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-07",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-narrative-security::s04",
+          "j1-proc-threat::s01",
+          "sdm-policy-remote::s01",
+          "j1-proc-access::s17",
+          "sdm-policy-remote::s02"
+        ],
+        "expected": [
+          "j1-proc-access::s17",
+          "j1-proc-threat::s01",
+          "sdm-policy-remote::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-08",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-vendor::s03",
+          "j1-policy-vendor::s02",
+          "j1-policy-vendor::s01",
+          "sdm-policy-vendor::s02",
+          "j1-proc-vendor::s03"
+        ],
+        "expected": [
+          "j1-proc-vendor::s01",
+          "j1-policy-vendor::s02",
+          "sdm-policy-vendor::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-09",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-training::s03",
+          "j1-proc-training::s02",
+          "j1-proc-training::s01",
+          "j1-policy-rar::s02",
+          "sdm-policy-information::s01"
+        ],
+        "expected": [
+          "j1-proc-training::s01",
+          "j1-proc-training::s03",
+          "j1-policy-rar::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-10",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s08",
+          "j1-proc-audit::s10",
+          "sdm-policy-log::s03",
+          "j1-proc-events::s01",
+          "j1-proc-audit::s07"
+        ],
+        "expected": [
+          "j1-proc-audit::s08",
+          "sdm-policy-log::s03",
+          "j1-policy-system-audit::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-11",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-audit::s07",
+          "sdm-policy-log::s02",
+          "j1-proc-audit::s10",
+          "j1-proc-audit::s08",
+          "sdm-policy-log::s03"
+        ],
+        "expected": [
+          "j1-proc-audit::s07",
+          "sdm-policy-log::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-12",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-sdlc::s02",
+          "j1-policy-vendor::s02"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s11",
+          "sdm-narrative-security::s06",
+          "j1-proc-vuln::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-13",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-physical::s03",
+          "j1-policy-facility::s02",
+          "j1-policy-facility::s01",
+          "sdm-policy-office::s02",
+          "sdm-policy-office::s01"
+        ],
+        "expected": [
+          "j1-proc-physical::s03",
+          "j1-policy-facility::s02",
+          "sdm-policy-office::s02",
+          "sdm-policy-datacenter::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-14",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-asset::s03",
+          "j1-policy-asset-mgmt::s02",
+          "sdm-narrative-security::s07",
+          "j1-policy-asset-mgmt::s01",
+          "j1-proc-asset::s01"
+        ],
+        "expected": [
+          "j1-proc-asset::s03",
+          "j1-policy-asset-mgmt::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-15",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-employee::s08",
+          "j1-proc-access::s16",
+          "j1-policy-access::s03",
+          "j1-policy-hr::s02",
+          "sdm-policy-office::s02"
+        ],
+        "expected": [
+          "j1-proc-employee::s08",
+          "j1-policy-hr::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-16",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-employee::s04",
+          "sdm-policy-access::s03",
+          "sdm-policy-office::s02",
+          "j1-policy-access::s03",
+          "j1-proc-access::s02"
+        ],
+        "expected": [
+          "j1-proc-employee::s04",
+          "sdm-procedure-offboarding::s01",
+          "sdm-policy-access::s03",
+          "j1-policy-access::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-17",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-risk::s05",
+          "j1-proc-risk::s04",
+          "sdm-policy-cyber::s03",
+          "j1-proc-risk::s01",
+          "sdm-policy-cyber::s01"
+        ],
+        "expected": [
+          "j1-proc-risk::s01",
+          "j1-proc-risk::s05",
+          "sdm-policy-risk::s03",
+          "sdm-policy-cyber::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-18",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01",
+          "j1-proc-audit::s06",
+          "j1-proc-sdlc::s02",
+          "j1-proc-sdlc::s06"
+        ],
+        "expected": [
+          "j1-proc-vuln::s02",
+          "j1-policy-vuln-mgmt::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-19",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-sdlc::s01",
+          "sdm-policy-development::s03",
+          "j1-policy-sdlc::s02",
+          "sdm-policy-application::s04",
+          "j1-proc-sdlc::s04"
+        ],
+        "expected": [
+          "j1-proc-sdlc::s05",
+          "j1-policy-sdlc::s02",
+          "sdm-policy-development::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 0.6667,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-20",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-encryption::s01",
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s02",
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s06"
+        ],
+        "expected": [
+          "j1-proc-data::s08",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 0.5,
+        "recall5": 1.0,
+        "hit1": 0.0
+      },
+      {
+        "id": "eval-rfp-21",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "sdm-policy-encryption::s03",
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s08",
+          "j1-proc-data::s12"
+        ],
+        "expected": [
+          "j1-proc-data::s11",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-22",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s01",
+          "sdm-policy-encryption::s03",
+          "sdm-policy-encryption::s02",
+          "j1-proc-data::s08"
+        ],
+        "expected": [
+          "j1-proc-data::s06",
+          "sdm-policy-encryption::s03"
+        ],
+        "mrr5": 1.0,
+        "recall5": 1.0,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-23",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-threat::s04",
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s01",
+          "j1-proc-threat::s07",
+          "j1-policy-threat::s01"
+        ],
+        "expected": [
+          "j1-proc-threat::s04",
+          "sdm-policy-workstation::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.5,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-24",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-policy-threat::s01",
+          "j1-proc-threat::s05",
+          "j1-proc-threat::s02",
+          "j1-proc-audit::s06",
+          "j1-proc-audit::s10"
+        ],
+        "expected": [
+          "j1-proc-threat::s02",
+          "j1-proc-threat::s05",
+          "j1-proc-threat::s06",
+          "j1-policy-threat::s01"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.75,
+        "hit1": 1.0
+      },
+      {
+        "id": "eval-rfp-25",
+        "queryType": "rfp_security_questionnaire",
+        "top5": [
+          "j1-proc-data::s03",
+          "j1-proc-data::s10",
+          "j1-proc-mdm::s02",
+          "j1-policy-data-mgmt::s01",
+          "j1-proc-data::s04"
+        ],
+        "expected": [
+          "j1-proc-data::s03",
+          "sdm-policy-retention::s03",
+          "j1-proc-mdm::s02"
+        ],
+        "mrr5": 1.0,
+        "recall5": 0.6667,
+        "hit1": 1.0
+      }
+    ]
+  }
+}
