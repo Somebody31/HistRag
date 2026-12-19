@@ -142,9 +142,16 @@ def score_draft(
 
     # Hard safety caps so a single serious defect cannot be masked by a good average.
     applied_caps: list[str] = []
+    top_raw_cosine = max((s.raw_cosine for s in sources), default=0.0)
     if valid_citations_count == 0 and score > cfg.cap_no_citations:
         score = cfg.cap_no_citations
         applied_caps.append(f"No valid citations (capped at {cfg.cap_no_citations:.0%})")
+    if top_raw_cosine < cfg.weak_retrieval_cos_threshold and score > cfg.cap_weak_retrieval:
+        score = cfg.cap_weak_retrieval
+        applied_caps.append(
+            f"Weak historical match (top raw cos {top_raw_cosine:.3f} < {cfg.weak_retrieval_cos_threshold:.2f}, "
+            f"capped at {cfg.cap_weak_retrieval:.0%})"
+        )
     if unsupported_numbers and score > cfg.cap_unsupported_number:
         score = cfg.cap_unsupported_number
         applied_caps.append(

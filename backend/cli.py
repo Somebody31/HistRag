@@ -216,8 +216,11 @@ def cmd_draft(
             print(f"    [{c.status.upper():11s}] {tag} {c.claim}")
 
     if out_path:
+        clean_title = question.strip()
+        if len(clean_title) > 80:
+            clean_title = clean_title[:80].rsplit(" ", 1)[0].rstrip(" ,.;:") + "…"
         export_sec = ExportSection(
-            title=question[:80],
+            title=clean_title,
             prompt=question,
             draft=draft_out.draft,
             status="draft",

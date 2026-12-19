@@ -56,14 +56,18 @@ class Settings(BaseModel):
     conf_weight_retrieval: float = 0.30
     conf_weight_grounding: float = 0.30
     conf_weight_verification: float = 0.40
-    retrieval_cos_low: float = 0.35   # Raw cosine <= this maps to R = 0.0
-    retrieval_cos_high: float = 0.85  # Raw cosine >= this maps to R = 1.0
+    # Calibrated from real Slice 2 Suite A raw cosines (50 held-out + 5 unanswerable):
+    # unanswerable top-1 max=0.370, valid top-1 min=0.510..max=0.749, expected p10=0.491..p90=0.684.
+    retrieval_cos_low: float = 0.40   # Raw cosine <= this maps to R = 0.0
+    retrieval_cos_high: float = 0.70  # Raw cosine >= this maps to R = 1.0
 
     # Badge thresholds and hard safety caps
     badge_high_threshold: float = 0.80
     badge_medium_threshold: float = 0.55
+    weak_retrieval_cos_threshold: float = 0.45  # Dead center between unans max (0.370) & valid min (0.510)
     cap_no_citations: float = 0.35
     cap_unsupported_number: float = 0.45
+    cap_weak_retrieval: float = 0.50
     cap_has_tbd: float = 0.70
 
     def ensure_storage_dirs(self) -> None:

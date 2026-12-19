@@ -20,6 +20,7 @@ Local-first workspace that drafts RFP/policy/compliance answers from historical 
 | `backend/core/generate.py` | DeepSeek (`openai` SDK) grounded drafter (`[S#]` + `[TBD]`) and separate claim-verification judge. |
 | `backend/core/confidence.py` | Honest `0.30*R + 0.30*G + 0.40*V` scorer (raw cosine `R`, deterministic `G`, judge `V`) + safety caps. |
 | `backend/core/export.py` | Exports assembled drafts to `.md` or `.docx` with optional Sources Appendix. |
+| `backend/evals/` | Automated evals (`metrics.py`, `judges.py`, `run_eval.py`) + `reports/latest.{json,md}`. |
 | `data/` | Phase 1 public dataset: 301 sections / 83 docs (`corpus.json`) + 50 held-out queries (`eval_pairs.json`). |
 | `docs/` | `ARCHITECTURE.md` (design spec), `EVAL_PLAN.md` (eval suites), `LEARNING_GUIDE.md` (plain-English guide). |
 | `benchmarks/` | Phase 1 embedding/reranker benchmarks and `RESULTS.md` (locked `Qwen3-0.6B` dense-only decision). |
@@ -35,5 +36,6 @@ Local-first workspace that drafts RFP/policy/compliance answers from historical 
 ## Status
 
 - **Done (Phase 1):** Real corpus (301 sections), 50 eval pairs, embedding/reranker benchmarks, architecture v2.
-- **Done (Slice 1 — building/verifying):** Root `pyproject.toml`, `backend/config.py`, `backend/core/*` (10 UI-free files), `backend/cli.py`.
-- **Next:** Slice 2 (`backend/evals/` retrieval + generation + confidence calibration) → Slice 3 (`backend/server.py` FastAPI wrapper wired to `web/`).
+- **Done (Slice 1 — Checkpoint 1):** Root `pyproject.toml`, `backend/config.py`, `backend/core/*` (10 UI-free files), `backend/cli.py`.
+- **Done (Slice 2 — Checkpoint 2):** `backend/evals/*` verified (`R@5=0.733`, `Hit@5=0.980`, `MRR=0.874`, `NDCG@5=0.727`, `42.1 ms/q`, 5/5 unanswerable caught, Suite D 5/5 PASS).
+- **Next:** Slice 3 (`backend/server.py` FastAPI wrapper wired to `web/`).
