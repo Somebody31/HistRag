@@ -10,6 +10,7 @@ Local-first workspace that drafts RFP/policy/compliance answers from historical 
 | `.gitignore` | Ignores `.env`, `storage/`, `.venv/`, `__pycache__/`, `node_modules/`, `web/dist/`, benchmark caches. |
 | `backend/config.py` | Single settings file loading `.env` (`Qwen3-Embedding-0.6B` CUDA `fp32`, `dense`, `deepseek-flash`, confidence weights/caps). |
 | `backend/cli.py` | Thin CLI entrypoint: `ingest` (rebuild `storage/index.db`) and `draft` (retrieve, draft, score, export). |
+| `backend/server.py` | Thin FastAPI wrapper serving `/api/*` (matching `web/src/api.ts`) and built SPA `web/dist/`. |
 | `backend/core/types.py` | Pydantic models + 4 swap-friendly `Protocol` contracts (`Embedder`, `Store`, `Retriever`, `Generator`). |
 | `backend/core/store.py` | Built-in `sqlite3` store for disposable `storage/index.db` (`documents`, `sections` + `float32` BLOBs). |
 | `backend/core/bm25.py` | Pure-Python Okapi BM25 lexical search (kept off by default; activates only if `fusion != "dense"`). |
@@ -25,7 +26,7 @@ Local-first workspace that drafts RFP/policy/compliance answers from historical 
 | `docs/` | `ARCHITECTURE.md` (design spec), `EVAL_PLAN.md` (eval suites), `LEARNING_GUIDE.md` (plain-English guide). |
 | `benchmarks/` | Phase 1 embedding/reranker benchmarks and `RESULTS.md` (locked `Qwen3-0.6B` dense-only decision). |
 | `storage/` *(gitignored)* | `docs/`, `approved/`, `projects/` (source-of-truth) + disposable `index.db` (rebuilt via `ingest`). |
-| `web/` *(in progress)* | Thin Vite + React + TypeScript HITL review UI (`@web-builder`). |
+| `web/` | Thin Vite + React + TypeScript HITL review UI (`api.ts`, `types.ts`, 3 views, zero RAG logic). |
 
 ## Data Flow
 
@@ -38,4 +39,11 @@ Local-first workspace that drafts RFP/policy/compliance answers from historical 
 - **Done (Phase 1):** Real corpus (301 sections), 50 eval pairs, embedding/reranker benchmarks, architecture v2.
 - **Done (Slice 1 — Checkpoint 1):** Root `pyproject.toml`, `backend/config.py`, `backend/core/*` (10 UI-free files), `backend/cli.py`.
 - **Done (Slice 2 — Checkpoint 2):** `backend/evals/*` verified (`R@5=0.733`, `Hit@5=0.980`, `MRR=0.874`, `NDCG@5=0.727`, `42.1 ms/q`, 5/5 unanswerable caught, Suite D 5/5 PASS).
-- **Next:** Slice 3 (`backend/server.py` FastAPI wrapper wired to `web/`).
+- **Done (Slice 3 — verifying):** `backend/server.py` FastAPI wrapper wired to built `web/dist/` on one port (`:8000`).
+
+## Quick Commands
+
+- Rebuild index: `uv run python -m backend.cli ingest`
+- Draft via CLI: `uv run python -m backend.cli draft "<question>" --out draft.md`
+- Run evals: `uv run python -m backend.evals.run_eval --retrieval` (or `--quick`)
+- Run web app: `npm --prefix web run build && uv run uvicorn backend.server:app --port 8000`
