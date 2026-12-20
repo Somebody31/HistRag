@@ -11,7 +11,7 @@ import type {
   ProjectSummary,
 } from "./types";
 
-type TabKey = "review" | "new" | "library";
+type ViewKey = "review" | "new" | "library";
 
 interface Toast {
   message: string;
@@ -19,7 +19,9 @@ interface Toast {
 }
 
 export default function App() {
-  const [tab, setTab] = useState<TabKey>("review");
+  const [view, setView] = useState<ViewKey>("review");
+  const [railOpen, setRailOpen] = useState(true);
+
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [healthError, setHealthError] = useState<string | null>(null);
 
@@ -28,9 +30,8 @@ export default function App() {
   const [libraryLoading, setLibraryLoading] = useState(false);
 
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
-  const [activeProject, setActiveProject] = useState<ProjectDetail | null>(
-    null
-  );
+  const [activeProject, setActiveProject] = useState<ProjectDetail | null>(null);
+  const [selectedSectionId, setSelectedSectionId] = useState<string | null>(null);
 
   const [toast, setToast] = useState<Toast | null>(null);
 
@@ -54,9 +55,7 @@ export default function App() {
       setHealthError(null);
     } catch (error) {
       setHealth(null);
-      setHealthError(
-        error instanceof Error ? error.message : "Backend offline"
-      );
+      setHealthError(error instanceof Error ? error.message : "Backend offline");
     }
   }, []);
 
@@ -91,7 +90,8 @@ export default function App() {
       try {
         const detail = await getProject(projectId);
         setActiveProject(detail);
-        setTab("review");
+        setSelectedSectionId(detail.sections[0]?.id ?? null);
+        setView("review");
       } catch (error) {
         notify(
           error instanceof Error ? error.message : "Could not load project.",
@@ -102,7 +102,6 @@ export default function App() {
     [notify]
   );
 
-  // Initial load of status, library, and latest project.
   useEffect(() => {
     void refreshHealth();
     void refreshLibrary();
@@ -112,6 +111,7 @@ export default function App() {
         try {
           const latest = await getProject(list[0].id);
           setActiveProject(latest);
+          setSelectedSectionId(latest.sections[0]?.id ?? null);
         } catch {
           // Leave workspace empty if project cannot be loaded.
         }
@@ -119,10 +119,23 @@ export default function App() {
     })();
   }, [refreshHealth, refreshLibrary, refreshProjects]);
 
+  // Keep selectedSectionId valid when activeProject changes.
+  useEffect(() => {
+    if (!activeProject || activeProject.sections.length === 0) {
+      setSelectedSectionId(null);
+      return;
+    }
+    const exists = activeProject.sections.some((s) => s.id === selectedSectionId);
+    if (!exists) {
+      setSelectedSectionId(activeProject.sections[0].id);
+    }
+  }, [activeProject, selectedSectionId]);
+
   function handleProjectCreated(project: ProjectDetail) {
     setActiveProject(project);
+    setSelectedSectionId(project.sections[0]?.id ?? null);
     void refreshProjects();
-    setTab("review");
+    setView("review");
   }
 
   function handleProjectUpdated(project: ProjectDetail) {
@@ -146,90 +159,165 @@ export default function App() {
   }, [refreshLibrary, refreshHealth]);
 
   return (
-    <div className="app-shell">
-      <header className="top-bar">
-        <div className="brand-block">
-          <span className="brand-mark" aria-hidden="true">
-            H
-          </span>
-          <div>
-            <div className="brand-title">HistRag</div>
-            <div className="brand-subtitle">Cited historical drafting</div>
-          </div>
+    <div className="app-frame">
+      {/* Collapsible Left Navigation Rail */}
+      <aside
+        className={`sidebar ${railOpen ? "" : "collapsed"}`}
+        aria-label="Workspace navigation"
+      >
+        <div className="sidebar-head">
+          <button
+            type="button"
+            className="brand-btn"
+            onClick={() => setView(activeProject ? "review" : "library")}
+          >
+            <span className="brand-mark" aria-hidden="true">
+              H
+            </span>
+            <span className="brand-name">HistRag</span>
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setRailOpen(false)}
+            title="Collapse sidebar"
+            aria-label="Collapse sidebar"
+          >
+            ‹
+          </button>
         </div>
 
-        <nav className="nav-tabs" aria-label="Primary">
-          <button
-            type="button"
-            className={`nav-tab ${tab === "review" ? "active" : ""}`}
-            onClick={() => setTab("review")}
-          >
-            Review workspace
-          </button>
-          <button
-            type="button"
-            className={`nav-tab ${tab === "new" ? "active" : ""}`}
-            onClick={() => setTab("new")}
-          >
-            New draft
-          </button>
-          <button
-            type="button"
-            className={`nav-tab ${tab === "library" ? "active" : ""}`}
-            onClick={() => setTab("library")}
-          >
-            Historical library
-          </button>
+        <nav className="sidebar-scroll">
+          <div className="rail-group">
+            <button
+              type="button"
+              className={`rail-item ${view === "new" ? "active" : ""}`}
+              onClick={() => setView("new")}
+            >
+              <span className="rail-item-main">
+                <span aria-hidden="true">+</span>
+                <span className="rail-item-label">New draft</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className={`rail-item ${view === "library" ? "active" : ""}`}
+              onClick={() => setView("library")}
+            >
+              <span className="rail-item-main">
+                <span className="rail-item-label">Historical library</span>
+              </span>
+              <span className="rail-count">{totalSections}</span>
+            </button>
+          </div>
+
+          <div className="rail-group">
+            <div className="rail-group-label">Drafts</div>
+            {projects.length === 0 ? (
+              <div className="small dim" style={{ padding: "4px 8px" }}>
+                No drafts yet
+              </div>
+            ) : (
+              projects.map((p) => {
+                const isCurrentProject =
+                  view === "review" && activeProject?.id === p.id;
+                return (
+                  <div key={p.id}>
+                    <button
+                      type="button"
+                      className={`rail-item ${isCurrentProject ? "active" : ""}`}
+                      onClick={() => void openProject(p.id)}
+                    >
+                      <span className="rail-item-main">
+                        <span className="rail-item-label">{p.title}</span>
+                      </span>
+                      <span className="rail-count">
+                        {p.approved_count}/{p.section_count}
+                      </span>
+                    </button>
+
+                    {isCurrentProject && activeProject && (
+                      <ul className="rail-sections">
+                        {activeProject.sections.map((sec, idx) => {
+                          const isSelected = sec.id === selectedSectionId;
+                          return (
+                            <li key={sec.id}>
+                              <button
+                                type="button"
+                                className={`rail-section-btn ${isSelected ? "active" : ""}`}
+                                onClick={() => setSelectedSectionId(sec.id)}
+                                title={sec.title}
+                              >
+                                <span
+                                  className={`status-dot-sm dot-${sec.status}`}
+                                />
+                                <span className="rail-section-title">
+                                  {idx + 1}. {sec.title}
+                                </span>
+                                {sec.confidence && (
+                                  <span className="rail-count">
+                                    {Math.round(sec.confidence.overall * 100)}%
+                                  </span>
+                                )}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })
+            )}
+          </div>
         </nav>
 
-        <div className="status-area">
-          {health ? (
-            <div
-              className="status-badge status-online"
-              title={`LLM: ${health.llm_model} | Fusion: ${health.fusion}`}
-            >
-              <span className="status-dot" />
-              <span>{shortModelName(health.embedding_model)}</span>
-              <span className="status-sep" />
-              <span>{health.device.toUpperCase()}</span>
-              <span className="status-sep" />
-              <span className="tabular">{health.section_count} sections</span>
-            </div>
-          ) : (
-            <div
-              className="status-badge status-offline"
-              title={healthError ?? "Waiting for FastAPI backend on :8000"}
-            >
-              <span className="status-dot" />
-              <span>Backend offline</span>
-            </div>
-          )}
+        <div
+          className="sidebar-foot"
+          title={
+            health
+              ? `Model: ${health.embedding_model} | LLM: ${health.llm_model} | Fusion: ${health.fusion}`
+              : healthError ?? "Waiting for backend on :8000"
+          }
+        >
+          <span className={`status-dot ${health ? "online" : "offline"}`} />
+          <span className="sidebar-foot-text">
+            {health
+              ? `${shortModelName(health.embedding_model)} · ${health.device.toUpperCase()}`
+              : "Backend offline"}
+          </span>
         </div>
-      </header>
+      </aside>
 
-      <div className="app-body">
-        {tab === "review" && (
+      {/* Main Canvas Stage */}
+      <div className="main-stage">
+        {view === "review" && (
           <ReviewWorkspace
-            projects={projects}
+            railOpen={railOpen}
+            onOpenRail={() => setRailOpen(true)}
             project={activeProject}
-            onSelectProject={openProject}
+            selectedSectionId={selectedSectionId}
+            onSelectSection={setSelectedSectionId}
             onProjectUpdated={handleProjectUpdated}
             onSectionUpdated={handleSectionUpdated}
-            onNewDraftClick={() => setTab("new")}
+            onNewDraftClick={() => setView("new")}
             onLibraryChanged={handleLibraryChanged}
             onNotify={notify}
           />
         )}
-        {tab === "new" && (
+        {view === "new" && (
           <NewDraftView
-            projects={projects}
+            railOpen={railOpen}
+            onOpenRail={() => setRailOpen(true)}
             onProjectCreated={handleProjectCreated}
-            onOpenProject={openProject}
             onNotify={notify}
           />
         )}
-        {tab === "library" && (
+        {view === "library" && (
           <LibraryView
+            railOpen={railOpen}
+            onOpenRail={() => setRailOpen(true)}
             documents={documents}
             totalSections={totalSections}
             loading={libraryLoading}

@@ -1,18 +1,18 @@
 import { type FormEvent, useRef, useState } from "react";
 import { createProject, generateProject } from "../api";
-import type { ProjectDetail, ProjectSummary } from "../types";
+import type { ProjectDetail } from "../types";
 
 interface NewDraftViewProps {
-  projects: ProjectSummary[];
+  railOpen: boolean;
+  onOpenRail: () => void;
   onProjectCreated: (project: ProjectDetail) => void;
-  onOpenProject: (projectId: string) => Promise<void>;
   onNotify: (message: string, tone?: "info" | "success" | "error") => void;
 }
 
 export function NewDraftView({
-  projects,
+  railOpen,
+  onOpenRail,
   onProjectCreated,
-  onOpenProject,
   onNotify,
 }: NewDraftViewProps) {
   const [title, setTitle] = useState("");
@@ -48,7 +48,7 @@ export function NewDraftView({
 
       if (generateNow && project.sections.length > 0) {
         onNotify(
-          `Created "${project.title}" (${project.sections.length} sections). Generating drafts...`,
+          `Created "${project.title}" (${project.sections.length} sections). Generating drafts…`,
           "info"
         );
         project = await generateProject(project.id);
@@ -78,27 +78,37 @@ export function NewDraftView({
   }
 
   return (
-    <div className="page-container new-draft-layout">
-      <section className="panel" aria-labelledby="new-draft-heading">
-        <div className="panel-header">
-          <h1 id="new-draft-heading">Start a new draft</h1>
-          <p className="muted">
-            Paste incoming RFP questions, security questionnaire prompts, or
-            upload a target template. Each line or heading becomes a section to
-            draft and review.
-          </p>
+    <>
+      <header className="view-header">
+        <div className="view-header-left">
+          {!railOpen && (
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={onOpenRail}
+              title="Open sidebar"
+              aria-label="Open sidebar"
+            >
+              ☰
+            </button>
+          )}
+          <div className="breadcrumb">
+            <span className="breadcrumb-current">New draft</span>
+          </div>
         </div>
+      </header>
 
-        <form className="stack-form" onSubmit={handleSubmit}>
-          <label className="field">
-            <span>Project title</span>
-            <input
-              type="text"
-              placeholder="e.g. Acme Corp Security Questionnaire Q4"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-            />
-          </label>
+      <main className="main-scroll">
+        <form className="composer-wrap" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            className="composer-title-input"
+            placeholder="Draft title (e.g. Acme Security Questionnaire Q4)"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            aria-label="Draft title"
+            autoFocus
+          />
 
           <div className="segmented" role="tablist" aria-label="Target input">
             <button
@@ -108,7 +118,7 @@ export function NewDraftView({
               className={mode === "paste" ? "active" : ""}
               onClick={() => setMode("paste")}
             >
-              Paste questions or headings
+              Paste questions
             </button>
             <button
               type="button"
@@ -117,7 +127,7 @@ export function NewDraftView({
               className={mode === "file" ? "active" : ""}
               onClick={() => setMode("file")}
             >
-              Upload target document
+              Upload template
             </button>
           </div>
 
@@ -125,7 +135,7 @@ export function NewDraftView({
             <label className="field">
               <span>Questions or markdown headings (one per line)</span>
               <textarea
-                rows={9}
+                rows={11}
                 placeholder={
                   "How is customer data encrypted at rest and in transit?\nDescribe your incident response process and notification timeline.\n## Access control and MFA\nHow do you manage employee access reviews?"
                 }
@@ -162,14 +172,14 @@ export function NewDraftView({
               {file ? (
                 <>
                   <strong>{file.name}</strong>
-                  <span className="muted">
+                  <span className="muted small">
                     {(file.size / 1024).toFixed(1)} KB — click to replace
                   </span>
                 </>
               ) : (
                 <>
                   <strong>Choose a target document</strong>
-                  <span className="muted">
+                  <span className="muted small">
                     Accepts .md, .txt, .pdf, or .docx templates
                   </span>
                 </>
@@ -177,16 +187,16 @@ export function NewDraftView({
             </div>
           )}
 
-          <label className="checkbox-row">
-            <input
-              type="checkbox"
-              checked={generateNow}
-              onChange={(e) => setGenerateNow(e.target.checked)}
-            />
-            <span>Generate all sections immediately after creating</span>
-          </label>
+          <div className="composer-footer">
+            <label className="checkbox-row">
+              <input
+                type="checkbox"
+                checked={generateNow}
+                onChange={(e) => setGenerateNow(e.target.checked)}
+              />
+              <span>Generate drafts immediately</span>
+            </label>
 
-          <div className="form-actions">
             <button
               type="submit"
               className="btn btn-primary"
@@ -194,46 +204,15 @@ export function NewDraftView({
             >
               {submitting
                 ? generateNow
-                  ? "Creating and generating..."
-                  : "Creating project..."
+                  ? "Creating and generating…"
+                  : "Creating…"
                 : generateNow
-                  ? "Create and generate all sections"
-                  : "Create project"}
+                  ? "Create and generate"
+                  : "Create draft"}
             </button>
           </div>
         </form>
-      </section>
-
-      <aside className="panel" aria-labelledby="recent-projects-heading">
-        <div className="panel-header">
-          <h2 id="recent-projects-heading">Recent drafts</h2>
-          <p className="muted">Reopen a project to continue reviewing.</p>
-        </div>
-
-        {projects.length === 0 ? (
-          <div className="empty-state">
-            <strong>No draft projects yet.</strong>
-            <p>Create your first project to open the review workspace.</p>
-          </div>
-        ) : (
-          <ul className="project-list">
-            {projects.map((project) => (
-              <li key={project.id}>
-                <button
-                  type="button"
-                  className="project-list-item"
-                  onClick={() => void onOpenProject(project.id)}
-                >
-                  <span className="project-list-title">{project.title}</span>
-                  <span className="muted small">
-                    {project.approved_count} of {project.section_count} approved
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </aside>
-    </div>
+      </main>
+    </>
   );
 }

@@ -12,15 +12,16 @@ import {
   type ConfidenceLevel,
   type DraftSection,
   type ProjectDetail,
-  type ProjectSummary,
   type RetrievalHit,
   type SectionStatus,
 } from "../types";
 
 interface ReviewWorkspaceProps {
-  projects: ProjectSummary[];
+  railOpen: boolean;
+  onOpenRail: () => void;
   project: ProjectDetail | null;
-  onSelectProject: (projectId: string) => Promise<void>;
+  selectedSectionId: string | null;
+  onSelectSection: (sectionId: string) => void;
   onProjectUpdated: (project: ProjectDetail) => void;
   onSectionUpdated: (section: DraftSection) => void;
   onNewDraftClick: () => void;
@@ -29,45 +30,38 @@ interface ReviewWorkspaceProps {
 }
 
 export function ReviewWorkspace({
-  projects,
+  railOpen,
+  onOpenRail,
   project,
-  onSelectProject,
+  selectedSectionId,
   onProjectUpdated,
   onSectionUpdated,
   onNewDraftClick,
   onLibraryChanged,
   onNotify,
 }: ReviewWorkspaceProps) {
-  const [selectedSectionId, setSelectedSectionId] = useState<string | null>(
-    null
-  );
+  const [editorMode, setEditorMode] = useState<"preview" | "edit">("preview");
+  const [inspectorOpen, setInspectorOpen] = useState(true);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [regenOpen, setRegenOpen] = useState(false);
+
   const [draftText, setDraftText] = useState("");
   const [guidance, setGuidance] = useState("");
   const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>([]);
-  const [highlightedCitationId, setHighlightedCitationId] = useState<
-    string | null
-  >(null);
+  const [highlightedCitationId, setHighlightedCitationId] = useState<string | null>(
+    null
+  );
   const [expandedSourceId, setExpandedSourceId] = useState<string | null>(null);
   const [busyAction, setBusyAction] = useState<string | null>(null);
 
   const sourceRefs = useRef<Record<string, HTMLElement | null>>({});
 
-  // Keep active section valid whenever project changes.
-  useEffect(() => {
-    if (!project || project.sections.length === 0) {
-      setSelectedSectionId(null);
-      return;
-    }
-    const exists = project.sections.some((s) => s.id === selectedSectionId);
-    if (!exists) {
-      setSelectedSectionId(project.sections[0].id);
-    }
-  }, [project, selectedSectionId]);
-
+  const activeIndex = project
+    ? project.sections.findIndex((s) => s.id === selectedSectionId)
+    : -1;
   const activeSection: DraftSection | null =
-    project?.sections.find((s) => s.id === selectedSectionId) ?? null;
+    project && activeIndex >= 0 ? project.sections[activeIndex] : null;
 
-  // Sync local editor state when switching sections or receiving fresh server data.
   useEffect(() => {
     if (!activeSection) {
       setDraftText("");
@@ -84,17 +78,34 @@ export function ReviewWorkspace({
         : activeSection.sources.map((s) => s.section_id);
     setSelectedSourceIds(initialIds);
     setHighlightedCitationId(null);
+    setEditorMode(activeSection.draft.trim() ? "preview" : "edit");
+    setRegenOpen(false);
   }, [activeSection?.id, activeSection?.updated_at]);
 
+  // Close popovers on Escape
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setExportOpen(false);
+        setRegenOpen(false);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   function handleCitationClick(citationId: string) {
+    setInspectorOpen(true);
     setHighlightedCitationId(citationId);
-    const hit = activeSection?.sources.find(
-      (s) => s.citation_id === citationId
-    );
+    const hit = activeSection?.sources.find((s) => s.citation_id === citationId);
     if (hit) {
       setExpandedSourceId(hit.section_id);
-      const el = sourceRefs.current[hit.section_id];
-      el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      window.setTimeout(() => {
+        sourceRefs.current[hit.section_id]?.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
+      }, 40);
     }
   }
 
@@ -128,6 +139,7 @@ export function ReviewWorkspace({
         selected_source_ids: selectedSourceIds,
       });
       onSectionUpdated(updated);
+      setEditorMode("preview");
       onNotify(
         status === "approved"
           ? `Approved "${updated.title}".`
@@ -146,12 +158,14 @@ export function ReviewWorkspace({
   async function handleRegenerate() {
     if (!activeSection) return;
     setBusyAction("regenerate");
+    setRegenOpen(false);
     try {
       const updated = await regenerateSection(activeSection.id, {
         guidance: guidance.trim() || undefined,
         selected_source_ids: selectedSourceIds,
       });
       onSectionUpdated(updated);
+      setEditorMode("preview");
       onNotify(`Regenerated "${updated.title}".`, "success");
     } catch (error) {
       const message =
@@ -194,283 +208,332 @@ export function ReviewWorkspace({
 
   if (!project) {
     return (
-      <div className="page-container">
-        <div className="panel empty-workspace">
-          <h1>Review workspace</h1>
-          <p className="muted">
-            Select an existing draft project or paste a new set of RFP questions
-            to generate cited sections for review.
-          </p>
-          <div className="form-actions">
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={onNewDraftClick}
-            >
-              Start a new draft
-            </button>
-          </div>
-          {projects.length > 0 && (
-            <div className="recent-links">
-              <p className="muted small">Existing projects</p>
-              <ul className="project-list">
-                {projects.map((p) => (
-                  <li key={p.id}>
-                    <button
-                      type="button"
-                      className="project-list-item"
-                      onClick={() => void onSelectProject(p.id)}
-                    >
-                      <span className="project-list-title">{p.title}</span>
-                      <span className="muted small">
-                        {p.approved_count} of {p.section_count} approved
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+      <>
+        <header className="view-header">
+          <div className="view-header-left">
+            {!railOpen && (
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={onOpenRail}
+                title="Open sidebar"
+                aria-label="Open sidebar"
+              >
+                ☰
+              </button>
+            )}
+            <div className="breadcrumb">
+              <span className="breadcrumb-current">Drafts</span>
             </div>
-          )}
-        </div>
-      </div>
+          </div>
+        </header>
+        <main className="main-scroll">
+          <div className="empty-center">
+            <h1>No draft open</h1>
+            <p>
+              Select a draft from the sidebar or paste incoming RFP questions to
+              generate cited sections.
+            </p>
+            <div style={{ marginTop: 8 }}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={onNewDraftClick}
+              >
+                + New draft
+              </button>
+            </div>
+          </div>
+        </main>
+      </>
     );
   }
 
   const isDirty = activeSection ? draftText !== activeSection.draft : false;
-  const approvedCount = project.sections.filter(
-    (s) => s.status === "approved"
-  ).length;
 
   return (
-    <div className="workspace-grid">
-      {/* Left rail: project selector, sections, export */}
-      <aside className="rail-left" aria-label="Sections">
-        <div className="rail-top">
-          <label className="field">
-            <span className="small muted">Active project</span>
-            <select
-              value={project.id}
-              onChange={(e) => void onSelectProject(e.target.value)}
-            >
-              {projects.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.title}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <div className="progress-line">
-            <span className="small muted">
-              {approvedCount} of {project.sections.length} approved
-            </span>
+    <>
+      <header className="view-header">
+        <div className="view-header-left">
+          {!railOpen && (
             <button
               type="button"
-              className="btn btn-secondary btn-xs"
-              disabled={busyAction !== null}
-              onClick={() => void handleGenerateAll()}
+              className="icon-btn"
+              onClick={onOpenRail}
+              title="Open sidebar"
+              aria-label="Open sidebar"
             >
-              {busyAction === "generate-all"
-                ? "Generating..."
-                : "Generate all"}
+              ☰
             </button>
+          )}
+          <div className="breadcrumb">
+            <span className="breadcrumb-root">{project.title}</span>
+            {activeSection && (
+              <>
+                <span className="breadcrumb-sep">/</span>
+                <span className="breadcrumb-current">
+                  Section {activeIndex + 1} of {project.sections.length}
+                </span>
+              </>
+            )}
           </div>
+          {activeSection && <StatusPill status={activeSection.status} />}
         </div>
 
-        <ul className="section-nav">
-          {project.sections.map((section, idx) => {
-            const active = section.id === selectedSectionId;
-            return (
-              <li key={section.id}>
-                <button
-                  type="button"
-                  className={`section-nav-item ${active ? "active" : ""}`}
-                  onClick={() => setSelectedSectionId(section.id)}
+        <div className="view-header-right">
+          <button
+            type="button"
+            className="btn btn-ghost"
+            disabled={busyAction !== null}
+            onClick={() => void handleGenerateAll()}
+          >
+            {busyAction === "generate-all" ? "Generating…" : "Generate all"}
+          </button>
+
+          {activeSection && (
+            <button
+              type="button"
+              className={`pill pill-btn ${
+                activeSection.confidence
+                  ? `conf-${activeSection.confidence.level}`
+                  : "pill-muted"
+              }`}
+              onClick={() => setInspectorOpen((v) => !v)}
+              title={
+                inspectorOpen
+                  ? "Hide confidence & sources inspector"
+                  : "Show confidence & sources inspector"
+              }
+            >
+              {activeSection.confidence
+                ? `${capitalize(activeSection.confidence.level)} ${formatPercent(activeSection.confidence.overall)}`
+                : "Sources"}
+              <span aria-hidden="true">{inspectorOpen ? " ▸" : " ◂"}</span>
+            </button>
+          )}
+
+          <div className="popover-anchor">
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => setExportOpen((v) => !v)}
+              aria-expanded={exportOpen}
+              aria-haspopup="menu"
+            >
+              Export ▾
+            </button>
+            {exportOpen && (
+              <div className="popover-menu" role="menu">
+                <a
+                  className="popover-item"
+                  href={getExportUrl(project.id, "md")}
+                  download
+                  role="menuitem"
+                  onClick={() => setExportOpen(false)}
                 >
-                  <div className="section-nav-title">
-                    <span className="section-index">{idx + 1}.</span>
-                    <span>{section.title}</span>
-                  </div>
-                  <div className="section-nav-pills">
-                    <StatusPill status={section.status} />
-                    {section.confidence ? (
-                      <ConfidencePill confidence={section.confidence} />
-                    ) : (
-                      <span className="pill pill-muted">No draft</span>
-                    )}
-                  </div>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="rail-export">
-          <a
-            className="btn btn-secondary btn-sm"
-            href={getExportUrl(project.id, "md")}
-            download
-          >
-            Export .md
-          </a>
-          <a
-            className="btn btn-secondary btn-sm"
-            href={getExportUrl(project.id, "docx")}
-            download
-          >
-            Export .docx
-          </a>
-        </div>
-      </aside>
-
-      {/* Center editor */}
-      <main className="editor-pane">
-        {!activeSection ? (
-          <div className="empty-state">
-            <strong>This project has no sections yet.</strong>
-          </div>
-        ) : (
-          <>
-            <header className="editor-header">
-              <div className="row-between">
-                <div>
-                  <h1>{activeSection.title}</h1>
-                  <p className="prompt-text">{activeSection.prompt}</p>
-                </div>
-                <div className="header-pills">
-                  <StatusPill status={activeSection.status} />
-                  {activeSection.saved_to_library && (
-                    <span className="pill pill-high">Saved to library</span>
-                  )}
-                </div>
+                  <span>Markdown (.md)</span>
+                  <span className="dim small">.md</span>
+                </a>
+                <a
+                  className="popover-item"
+                  href={getExportUrl(project.id, "docx")}
+                  download
+                  role="menuitem"
+                  onClick={() => setExportOpen(false)}
+                >
+                  <span>Word document (.docx)</span>
+                  <span className="dim small">.docx</span>
+                </a>
               </div>
-            </header>
+            )}
+          </div>
+        </div>
+      </header>
 
-            <section className="draft-sheet" aria-label="Generated draft">
-              <div className="sheet-label row-between">
-                <span>Draft preview (click any [S#] citation to inspect)</span>
-                {isDirty && (
-                  <span className="unsaved-note">Unsaved edits</span>
+      <div className="review-body">
+        <main className="main-scroll">
+          {!activeSection ? (
+            <div className="empty-center">
+              <h1>No sections in this draft</h1>
+            </div>
+          ) : (
+            <article className="doc-canvas">
+              <div className="doc-heading-block">
+                <h1>{activeSection.title}</h1>
+                {activeSection.prompt.trim() !== activeSection.title.trim() && (
+                  <p className="prompt-text">{activeSection.prompt}</p>
                 )}
               </div>
-              {draftText.trim() ? (
-                <div className="draft-preview">
-                  {renderDraftWithCitations(
-                    draftText,
-                    activeSection.sources,
-                    highlightedCitationId,
-                    handleCitationClick
-                  )}
-                </div>
-              ) : (
-                <div className="empty-inline">
-                  No draft generated yet. Click{" "}
-                  <strong>Generate all</strong> or{" "}
-                  <strong>Regenerate</strong> to create a cited draft.
-                </div>
-              )}
-            </section>
 
-            <section className="editor-box">
-              <label className="field">
-                <span>Edit draft text</span>
+              <div className="draft-toolbar">
+                <div className="segmented" role="tablist" aria-label="Draft view">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={editorMode === "preview"}
+                    className={editorMode === "preview" ? "active" : ""}
+                    onClick={() => setEditorMode("preview")}
+                  >
+                    Preview
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={editorMode === "edit"}
+                    className={editorMode === "edit" ? "active" : ""}
+                    onClick={() => setEditorMode("edit")}
+                  >
+                    Edit
+                  </button>
+                </div>
+
+                {isDirty ? (
+                  <span className="unsaved-note">Unsaved changes</span>
+                ) : (
+                  <span className="dim small">
+                    {editorMode === "preview"
+                      ? "Click any [S#] citation to inspect its source"
+                      : "Editing draft text"}
+                  </span>
+                )}
+              </div>
+
+              {editorMode === "preview" ? (
+                draftText.trim() ? (
+                  <div className="draft-preview">
+                    {renderDraftWithCitations(
+                      draftText,
+                      activeSection.sources,
+                      highlightedCitationId,
+                      handleCitationClick
+                    )}
+                  </div>
+                ) : (
+                  <div className="empty-inline">
+                    No draft generated yet. Use <strong>Generate all</strong> or{" "}
+                    <strong>Regenerate</strong> to create a cited draft.
+                  </div>
+                )
+              ) : (
                 <textarea
-                  rows={9}
+                  className="draft-editor-textarea"
+                  rows={12}
                   value={draftText}
                   onChange={(e) => setDraftText(e.target.value)}
-                  placeholder="Generated draft appears here. Edit directly before approving."
+                  placeholder="Write or refine the draft here…"
+                  aria-label="Edit draft text"
                 />
-              </label>
+              )}
 
-              <label className="field">
-                <span>Optional guidance for regeneration</span>
-                <input
-                  type="text"
-                  value={guidance}
-                  onChange={(e) => setGuidance(e.target.value)}
-                  placeholder="e.g. Keep under 120 words, emphasize SOC 2 controls"
-                />
-              </label>
+              <div className="action-strip">
+                <div className="action-strip-group">
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    disabled={busyAction !== null || !draftText.trim()}
+                    onClick={() => void handlePatch("approved")}
+                  >
+                    {busyAction === "approve" ? "Approving…" : "Approve"}
+                  </button>
 
-              <div className="action-bar">
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  disabled={busyAction !== null || !draftText.trim()}
-                  onClick={() => void handlePatch("approved")}
-                >
-                  {busyAction === "approve" ? "Approving..." : "Approve"}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  disabled={busyAction !== null || !draftText.trim()}
-                  onClick={() => void handlePatch("edited")}
-                >
-                  {busyAction === "save-edit" ? "Saving..." : "Save edit"}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  disabled={busyAction !== null}
-                  onClick={() => void handleRegenerate()}
-                >
-                  {busyAction === "regenerate"
-                    ? "Regenerating..."
-                    : "Regenerate"}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  disabled={
-                    busyAction !== null ||
-                    activeSection.status !== "approved" ||
-                    activeSection.saved_to_library
-                  }
-                  title={
-                    activeSection.status !== "approved"
-                      ? "Approve this section before saving it back to the library"
+                  {(isDirty || editorMode === "edit") && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      disabled={busyAction !== null || !draftText.trim()}
+                      onClick={() => void handlePatch("edited")}
+                    >
+                      {busyAction === "save-edit" ? "Saving…" : "Save edit"}
+                    </button>
+                  )}
+
+                  <div className="popover-anchor">
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      disabled={busyAction !== null}
+                      onClick={() => setRegenOpen((v) => !v)}
+                      aria-expanded={regenOpen}
+                    >
+                      {busyAction === "regenerate"
+                        ? "Regenerating…"
+                        : "Regenerate ▾"}
+                    </button>
+
+                    {regenOpen && (
+                      <div className="popover-menu popover-left popover-panel">
+                        <label className="field">
+                          <span>Optional guidance</span>
+                          <input
+                            type="text"
+                            value={guidance}
+                            onChange={(e) => setGuidance(e.target.value)}
+                            placeholder="e.g. Keep concise in 2–3 sentences"
+                          />
+                        </label>
+                        <div className="row-between">
+                          <span className="dim small">
+                            Using {selectedSourceIds.length} of{" "}
+                            {activeSection.sources.length} sources
+                          </span>
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-xs"
+                            disabled={busyAction !== null}
+                            onClick={() => void handleRegenerate()}
+                          >
+                            Run regenerate
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="action-strip-group">
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    disabled={
+                      busyAction !== null ||
+                      activeSection.status !== "approved" ||
+                      activeSection.saved_to_library
+                    }
+                    title={
+                      activeSection.status !== "approved"
+                        ? "Approve this section before saving it to the historical library"
+                        : activeSection.saved_to_library
+                          ? "Already saved in the historical library"
+                          : "Index approved text for future reuse"
+                    }
+                    onClick={() => void handleSaveToLibrary()}
+                  >
+                    {busyAction === "save-library"
+                      ? "Saving…"
                       : activeSection.saved_to_library
-                        ? "Already indexed in the historical library"
-                        : "Save approved text as reusable history"
-                  }
-                  onClick={() => void handleSaveToLibrary()}
-                >
-                  {busyAction === "save-library"
-                    ? "Saving..."
-                    : activeSection.saved_to_library
-                      ? "In library"
-                      : "Save to library"}
-                </button>
+                        ? "In library"
+                        : "Save to library"}
+                  </button>
+                </div>
               </div>
-            </section>
-          </>
-        )}
-      </main>
+            </article>
+          )}
+        </main>
 
-      {/* Right panel: Confidence Breakdown + Historical Sources */}
-      <aside className="rail-right" aria-label="Verification and sources">
-        {activeSection && (
-          <>
-            <ConfidenceCard confidence={activeSection.confidence} />
+        {inspectorOpen && activeSection && (
+          <aside className="inspector" aria-label="Confidence and sources">
+            <ConfidenceSection confidence={activeSection.confidence} />
 
-            <section className="sources-section">
-              <div className="row-between sources-header">
-                <h2>Matched historical sources</h2>
-                <span className="small muted">
-                  {selectedSourceIds.length} of {activeSection.sources.length}{" "}
-                  selected
-                </span>
+            <section className="inspector-block">
+              <div className="row-between">
+                <h2 className="inspector-heading">
+                  Matched sources ({selectedSourceIds.length}/
+                  {activeSection.sources.length})
+                </h2>
               </div>
-              <p className="muted small">
-                Uncheck a source to exclude it the next time you click
-                Regenerate.
-              </p>
 
               {activeSection.sources.length === 0 ? (
-                <div className="empty-inline">
-                  No historical sources matched yet.
-                </div>
+                <div className="small muted">No sources matched yet.</div>
               ) : (
                 <ul className="source-list">
                   {activeSection.sources.map((hit) => {
@@ -485,30 +548,26 @@ export function ReviewWorkspace({
                         ref={(el) => {
                           sourceRefs.current[hit.section_id] = el;
                         }}
-                        className={`source-card ${isHighlighted ? "highlighted" : ""} ${checked ? "" : "excluded"}`}
+                        className={`source-row ${isHighlighted ? "highlighted" : ""} ${checked ? "" : "excluded"}`}
                       >
-                        <div className="source-card-top">
+                        <div className="row-between">
                           <label className="source-check">
                             <input
                               type="checkbox"
                               checked={checked}
                               onChange={() => toggleSource(hit.section_id)}
                             />
-                            <span className="cite-tag">
-                              [{hit.citation_id}]
-                            </span>
+                            <span className="cite-tag">[{hit.citation_id}]</span>
                           </label>
-                          <span className="similarity-score">
+                          <span className="small muted tabular">
                             {formatPercent(hit.score)} match
                           </span>
                         </div>
 
-                        <div className="source-meta">
-                          <strong>{hit.section_title}</strong>
-                          <span className="muted small">
-                            {hit.doc_title} (
-                            {DOC_TYPE_LABELS[hit.doc_type] ?? hit.doc_type})
-                          </span>
+                        <div className="source-title">{hit.section_title}</div>
+                        <div className="small dim">
+                          {hit.doc_title} ·{" "}
+                          {DOC_TYPE_LABELS[hit.doc_type] ?? hit.doc_type}
                         </div>
 
                         <p
@@ -519,13 +578,12 @@ export function ReviewWorkspace({
                         <button
                           type="button"
                           className="link-btn"
+                          style={{ alignSelf: "flex-start" }}
                           onClick={() =>
-                            setExpandedSourceId(
-                              expanded ? null : hit.section_id
-                            )
+                            setExpandedSourceId(expanded ? null : hit.section_id)
                           }
                         >
-                          {expanded ? "Show less" : "Read full excerpt"}
+                          {expanded ? "Show less" : "Read excerpt"}
                         </button>
                       </li>
                     );
@@ -533,10 +591,10 @@ export function ReviewWorkspace({
                 </ul>
               )}
             </section>
-          </>
+          </aside>
         )}
-      </aside>
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -550,46 +608,25 @@ function StatusPill({ status }: { status: SectionStatus }) {
   return <span className={`pill status-${status}`}>{label}</span>;
 }
 
-function ConfidencePill({ confidence }: { confidence: ConfidenceBreakdown }) {
-  const label =
-    confidence.level === "high"
-      ? "High"
-      : confidence.level === "medium"
-        ? "Medium"
-        : "Low";
-  return (
-    <span className={`pill conf-${confidence.level}`}>
-      {label} {formatPercent(confidence.overall)}
-    </span>
-  );
-}
-
-function ConfidenceCard({
+function ConfidenceSection({
   confidence,
 }: {
   confidence: ConfidenceBreakdown | null;
 }) {
   if (!confidence) {
     return (
-      <section className="confidence-card">
+      <section className="inspector-block">
         <div className="row-between">
-          <h2>Confidence breakdown</h2>
-          <span className="pill pill-muted">Not scored</span>
+          <h2 className="inspector-heading">Confidence</h2>
+          <span className="small dim">Not scored</span>
         </div>
-        <p className="muted small">
-          Scores are calculated from retrieval strength (R), citation grounding
-          (G), and claim verification (V) after a draft is generated.
+        <p className="small muted" style={{ margin: 0 }}>
+          Calculated from retrieval strength (R), citation grounding (G), and
+          claim verification (V) once generated.
         </p>
       </section>
     );
   }
-
-  const levelLabel =
-    confidence.level === "high"
-      ? "High confidence"
-      : confidence.level === "medium"
-        ? "Medium — inspect gaps"
-        : "Low — needs review";
 
   const hasWarnings =
     confidence.applied_caps.length > 0 ||
@@ -598,13 +635,17 @@ function ConfidenceCard({
     confidence.unsupported_claims.length > 0;
 
   return (
-    <section className={`confidence-card level-${confidence.level}`}>
-      <div className="confidence-head">
+    <section className="inspector-block">
+      <div className="row-between">
         <div>
-          <h2>Confidence breakdown</h2>
-          <span className={`level-text conf-text-${confidence.level}`}>
-            {levelLabel}
-          </span>
+          <h2 className="inspector-heading">Confidence</h2>
+          <div className={`small conf-text-${confidence.level}`}>
+            {confidence.level === "high"
+              ? "High confidence"
+              : confidence.level === "medium"
+                ? "Medium — inspect gaps"
+                : "Low — needs review"}
+          </div>
         </div>
         <div className={`overall-score conf-text-${confidence.level}`}>
           {formatPercent(confidence.overall)}
@@ -614,21 +655,18 @@ function ConfidenceCard({
       <div className="score-bars">
         <ScoreBar
           label="Retrieval (R)"
-          hint="Similarity of matched historical sections"
           value={confidence.retrieval_score}
           weight={confidence.weights.retrieval}
           level={scoreLevel(confidence.retrieval_score)}
         />
         <ScoreBar
           label="Grounding (G)"
-          hint="Cited sentences and exact numbers found in sources"
           value={confidence.grounding_score}
           weight={confidence.weights.grounding}
           level={scoreLevel(confidence.grounding_score)}
         />
         <ScoreBar
-          label="Claim verification (V)"
-          hint="Independent check of each claim against cited text"
+          label="Verification (V)"
           value={confidence.verification_score}
           weight={confidence.weights.verification}
           level={scoreLevel(confidence.verification_score)}
@@ -636,26 +674,26 @@ function ConfidenceCard({
       </div>
 
       {hasWarnings && (
-        <div className="warnings-box">
+        <div className="warnings-list">
           {confidence.applied_caps.map((cap, i) => (
-            <div key={`cap-${i}`} className="warning-item warning-cap">
+            <div key={`cap-${i}`} className="warning-item">
               {cap}
             </div>
           ))}
           {confidence.unsupported_numbers.length > 0 && (
             <div className="warning-item">
-              <strong>Unverified numbers/dates:</strong>{" "}
+              <strong>Unverified numbers:</strong>{" "}
               {confidence.unsupported_numbers.join(", ")}
             </div>
           )}
           {confidence.unsupported_claims.map((claim, i) => (
             <div key={`claim-${i}`} className="warning-item">
-              <strong>Unsupported claim:</strong> {claim}
+              <strong>Unsupported:</strong> {claim}
             </div>
           ))}
           {confidence.missing_details.length > 0 && (
             <div className="warning-item warning-tbd">
-              <strong>Missing details [TBD]:</strong>{" "}
+              <strong>Missing [TBD]:</strong>{" "}
               {confidence.missing_details.join("; ")}
             </div>
           )}
@@ -664,9 +702,7 @@ function ConfidenceCard({
 
       {confidence.claims.length > 0 && (
         <details className="claims-details">
-          <summary>
-            Claim-by-claim check ({confidence.claims.length})
-          </summary>
+          <summary>Claim check ({confidence.claims.length})</summary>
           <ul className="claims-list">
             {confidence.claims.map((item, i) => (
               <li key={i} className={`claim-row verdict-${item.verdict}`}>
@@ -676,7 +712,7 @@ function ConfidenceCard({
                     <span className="cite-tag">[{item.citation_id}]</span>
                   )}
                 </div>
-                <div className="claim-text">{item.claim}</div>
+                <div>{item.claim}</div>
                 {item.evidence && (
                   <div className="claim-evidence">“{item.evidence}”</div>
                 )}
@@ -691,36 +727,90 @@ function ConfidenceCard({
 
 function ScoreBar({
   label,
-  hint,
   value,
   weight,
   level,
 }: {
   label: string;
-  hint: string;
   value: number;
   weight: number;
   level: ConfidenceLevel;
 }) {
   const pct = Math.round(clamp(value) * 100);
   return (
-    <div className="score-bar-item" title={hint}>
+    <div className="score-bar-item">
       <div className="score-bar-label">
         <span>
-          <strong>{label}</strong>{" "}
-          <span className="muted small">({Math.round(weight * 100)}%)</span>
+          {label} <span className="dim small">({Math.round(weight * 100)}%)</span>
         </span>
         <span className="tabular">{pct}%</span>
       </div>
-      <div className="bar-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-        <div
-          className={`bar-fill bar-${level}`}
-          style={{ width: `${pct}%` }}
-        />
+      <div
+        className="bar-track"
+        role="progressbar"
+        aria-valuenow={pct}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <div className={`bar-fill bar-${level}`} style={{ width: `${pct}%` }} />
       </div>
-      <span className="score-bar-hint">{hint}</span>
     </div>
   );
+}
+
+function renderInlineTokens(
+  text: string,
+  knownIds: Set<string>,
+  highlightedCitationId: string | null,
+  onCitationClick: (citationId: string) => void,
+  keyPrefix: string
+): ReactNode[] {
+  const tokenRegex = /(\*\*[^*]+\*\*|\[S\d+\]|\[TBD[^\]]*\])/g;
+  const parts = text.split(tokenRegex);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={`${keyPrefix}-${i}`}>
+          {renderInlineTokens(
+            part.slice(2, -2),
+            knownIds,
+            highlightedCitationId,
+            onCitationClick,
+            `${keyPrefix}-b${i}`
+          )}
+        </strong>
+      );
+    }
+    const citeMatch = part.match(/^\[(S\d+)\]$/);
+    if (citeMatch) {
+      const id = citeMatch[1];
+      const isValid = knownIds.has(id);
+      const isActive = highlightedCitationId === id;
+      return (
+        <button
+          key={`${keyPrefix}-${i}`}
+          type="button"
+          className={`cite-chip ${isValid ? "" : "cite-invalid"} ${isActive ? "cite-active" : ""}`}
+          onClick={() => onCitationClick(id)}
+          title={
+            isValid
+              ? `Inspect source ${id}`
+              : `Citation ${id} not found in retrieved sources`
+          }
+        >
+          {part}
+        </button>
+      );
+    }
+    if (part.startsWith("[TBD")) {
+      return (
+        <span key={`${keyPrefix}-${i}`} className="tbd-chip">
+          {part}
+        </span>
+      );
+    }
+    return <span key={`${keyPrefix}-${i}`}>{part}</span>;
+  });
 }
 
 function renderDraftWithCitations(
@@ -730,47 +820,95 @@ function renderDraftWithCitations(
   onCitationClick: (citationId: string) => void
 ): ReactNode[] {
   const knownIds = new Set(sources.map((s) => s.citation_id));
-  const paragraphs = text.split(/\n{2,}/);
-  const tokenRegex = /(\[S\d+\]|\[TBD[^\]]*\])/g;
+  const blocks = text.split(/\n{2,}/);
 
-  return paragraphs.map((paragraph, pIdx) => {
-    const parts = paragraph.split(tokenRegex);
+  return blocks.map((block, bIdx) => {
+    const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+    const bulletLines = lines.filter((l) => /^[-*•]\s+/.test(l));
+
+    if (bulletLines.length > 0 && bulletLines.length === lines.length) {
+      return (
+        <ul key={bIdx} className="draft-list">
+          {lines.map((line, lIdx) => (
+            <li key={lIdx}>
+              {renderInlineTokens(
+                line.replace(/^[-*•]\s+/, ""),
+                knownIds,
+                highlightedCitationId,
+                onCitationClick,
+                `b${bIdx}-l${lIdx}`
+              )}
+            </li>
+          ))}
+        </ul>
+      );
+    }
+
+    if (lines.length > 1 && bulletLines.length > 0) {
+      const firstBullet = lines.findIndex((l) => /^[-*•]\s+/.test(l));
+      const intro = lines.slice(0, firstBullet).join(" ");
+      const items = lines.slice(firstBullet);
+      return (
+        <div key={bIdx} className="draft-mixed-block">
+          {intro && (
+            <p>
+              {renderInlineTokens(
+                intro,
+                knownIds,
+                highlightedCitationId,
+                onCitationClick,
+                `b${bIdx}-intro`
+              )}
+            </p>
+          )}
+          <ul className="draft-list">
+            {items.map((line, lIdx) => (
+              <li key={lIdx}>
+                {renderInlineTokens(
+                  line.replace(/^[-*•]\s+/, ""),
+                  knownIds,
+                  highlightedCitationId,
+                  onCitationClick,
+                  `b${bIdx}-li${lIdx}`
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    const headingMatch = block.trim().match(/^#{1,4}\s+(.+)$/);
+    if (headingMatch) {
+      return (
+        <h3 key={bIdx} className="draft-subheading">
+          {renderInlineTokens(
+            headingMatch[1],
+            knownIds,
+            highlightedCitationId,
+            onCitationClick,
+            `b${bIdx}-h`
+          )}
+        </h3>
+      );
+    }
+
     return (
-      <p key={pIdx}>
-        {parts.map((part, i) => {
-          const citeMatch = part.match(/^\[(S\d+)\]$/);
-          if (citeMatch) {
-            const id = citeMatch[1];
-            const isValid = knownIds.has(id);
-            const isActive = highlightedCitationId === id;
-            return (
-              <button
-                key={i}
-                type="button"
-                className={`cite-chip ${isValid ? "" : "cite-invalid"} ${isActive ? "cite-active" : ""}`}
-                onClick={() => onCitationClick(id)}
-                title={
-                  isValid
-                    ? `Jump to source ${id}`
-                    : `Citation ${id} not found in retrieved sources`
-                }
-              >
-                {part}
-              </button>
-            );
-          }
-          if (part.startsWith("[TBD")) {
-            return (
-              <span key={i} className="tbd-chip">
-                {part}
-              </span>
-            );
-          }
-          return <span key={i}>{part}</span>;
-        })}
+      <p key={bIdx}>
+        {renderInlineTokens(
+          block.trim(),
+          knownIds,
+          highlightedCitationId,
+          onCitationClick,
+          `b${bIdx}`
+        )}
       </p>
     );
   });
+}
+
+function capitalize(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 function formatPercent(value: number): string {
