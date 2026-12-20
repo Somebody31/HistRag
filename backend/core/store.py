@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -61,26 +62,30 @@ class SQLiteStore:
     def __init__(self, db_path: Path | str) -> None:
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        # check_same_thread=False lets FastAPI worker threads share the handle safely.
+        # Lock + check_same_thread=False ensures concurrent FastAPI worker threads
+        # never interleave queries on the shared SQLite connection.
+        self._lock = threading.RLock()
         self._conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
-        self._conn.execute("PRAGMA foreign_keys = ON;")
-        self._conn.executescript(SCHEMA_SQL)
-        self._conn.commit()
+        with self._lock:
+            self._conn.execute("PRAGMA foreign_keys = ON;")
+            self._conn.executescript(SCHEMA_SQL)
+            self._conn.commit()
 
     def close(self) -> None:
         """Close the underlying SQLite connection."""
-        self._conn.close()
+        with self._lock:
+            self._conn.close()
 
     def clear(self) -> None:
         """Delete all documents and sections (used before a clean `ingest` rebuild)."""
-        with self._conn:
+        with self._lock, self._conn:
             self._conn.execute("DELETE FROM sections")
             self._conn.execute("DELETE FROM documents")
 
     def upsert_document(self, doc: HistoricalDoc, sections: list[SectionRecord]) -> None:
         """Insert or replace one document and all of its sections atomically."""
-        with self._conn:
+        with self._lock, self._conn:
             self._conn.execute(
                 """
                 INSERT INTO documents (id, title, doc_type, source, filename, metadata, created_at)
@@ -126,21 +131,22 @@ class SQLiteStore:
 
     def delete_document(self, doc_id: str) -> None:
         """Remove a document and cascade-delete all of its sections."""
-        with self._conn:
+        with self._lock, self._conn:
             self._conn.execute("DELETE FROM documents WHERE id = ?", (doc_id,))
 
     def list_documents(self) -> list[HistoricalDocSummary]:
         """List all indexed documents with their section counts."""
-        rows = self._conn.execute(
-            """
-            SELECT d.id, d.title, d.doc_type, d.source, d.filename, d.created_at,
-                   COUNT(s.id) AS section_count
-            FROM documents d
-            LEFT JOIN sections s ON s.doc_id = d.id
-            GROUP BY d.id
-            ORDER BY d.created_at DESC, d.title ASC
-            """
-        ).fetchall()
+        with self._lock:
+            rows = self._conn.execute(
+                """
+                SELECT d.id, d.title, d.doc_type, d.source, d.filename, d.created_at,
+                       COUNT(s.id) AS section_count
+                FROM documents d
+                LEFT JOIN sections s ON s.doc_id = d.id
+                GROUP BY d.id
+                ORDER BY d.created_at DESC, d.title ASC
+                """
+            ).fetchall()
         return [
             HistoricalDocSummary(
                 id=row["id"],
@@ -156,16 +162,17 @@ class SQLiteStore:
 
     def get_all_sections_with_vectors(self) -> list[SectionVectorRow]:
         """Load every indexed section and its embedding vector into memory."""
-        rows = self._conn.execute(
-            """
-            SELECT s.id, s.doc_id, d.title AS doc_title, d.doc_type,
-                   s.section_title, s.content, d.source, s.position,
-                   s.metadata, s.embedding
-            FROM sections s
-            JOIN documents d ON d.id = s.doc_id
-            ORDER BY d.id ASC, s.position ASC
-            """
-        ).fetchall()
+        with self._lock:
+            rows = self._conn.execute(
+                """
+                SELECT s.id, s.doc_id, d.title AS doc_title, d.doc_type,
+                       s.section_title, s.content, d.source, s.position,
+                       s.metadata, s.embedding
+                FROM sections s
+                JOIN documents d ON d.id = s.doc_id
+                ORDER BY d.id ASC, s.position ASC
+                """
+            ).fetchall()
         return [
             SectionVectorRow(
                 id=row["id"],
@@ -184,5 +191,6 @@ class SQLiteStore:
 
     def section_count(self) -> int:
         """Return total number of indexed sections."""
-        row = self._conn.execute("SELECT COUNT(*) AS n FROM sections").fetchone()
-        return int(row["n"]) if row else 0
+        with self._lock:
+            row = self._conn.execute("SELECT COUNT(*) AS n FROM sections").fetchone()
+        return int(row["n"]) if row and row["n"] is not None else 0

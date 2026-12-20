@@ -245,14 +245,14 @@ a {
 /* Containers & Panels */
 .page-container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 24px 20px 40px;
 }
 
 .library-layout {
   display: grid;
-  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  grid-template-columns: minmax(290px, 350px) minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -565,21 +565,29 @@ textarea {
 
 .doc-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 13px;
 }
 
 .doc-table th {
   text-align: left;
-  padding: 8px 10px;
+  padding: 8px 8px;
   font-weight: 600;
   color: var(--ink-secondary);
   border-bottom: 1px solid var(--border-strong);
   white-space: nowrap;
 }
 
+.doc-table th:nth-child(1) { width: 31%; }
+.doc-table th:nth-child(2) { width: 19%; }
+.doc-table th:nth-child(3) { width: 12%; }
+.doc-table th:nth-child(4) { width: 9%; }
+.doc-table th:nth-child(5) { width: 13%; }
+.doc-table th:nth-child(6) { width: 16%; }
+
 .doc-table td {
-  padding: 10px;
+  padding: 10px 8px;
   border-bottom: 1px solid var(--border-line);
   vertical-align: top;
 }
@@ -596,11 +604,15 @@ textarea {
 .doc-title-cell {
   font-weight: 600;
   color: var(--ink-primary);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .doc-filename {
   font-size: 12px;
   color: var(--ink-muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .actions-col {
@@ -687,7 +699,7 @@ textarea {
 .workspace-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: 272px minmax(0, 1.35fr) minmax(300px, 0.95fr);
+  grid-template-columns: 244px minmax(0, 1.35fr) minmax(280px, 0.95fr);
   min-height: calc(100vh - 58px);
 }
 
@@ -1221,9 +1233,15 @@ textarea {
 }
 
 /* Responsive */
-@media (max-width: 1120px) {
+@media (max-width: 1080px) {
+  .library-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
   .workspace-grid {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 230px minmax(0, 1fr);
   }
 
   .rail-right {
