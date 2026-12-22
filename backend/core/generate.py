@@ -15,6 +15,11 @@ from typing import Any
 
 from openai import OpenAI
 
+from backend.core.privacy import (
+    is_approved_draft_source,
+    is_client_sensitive_source,
+    redact_leaked_client_identifiers,
+)
 from backend.core.types import ClaimVerification, DraftInput, DraftOutput, RetrievalHit
 
 DRAFT_SYSTEM_PROMPT = """You are HistRag, a careful proposal and policy drafter.
@@ -24,10 +29,14 @@ provided historical reference sections labeled [S1], [S2], ..., [SK].
 Hard rules:
 1. Put inline citations like [S1] or [S2] on every factual sentence.
 2. NEVER invent numbers, percentages, SLAs, timeframes, certifications, standards,
-   dates, tool names, or customer names that do not appear in the provided sources.
-3. If the question asks for something not covered by the sources, explicitly write
-   [TBD: specify <exact missing detail>] instead of guessing.
-4. Keep the tone professional, concrete, and concise.
+   dates, tool names, or customer names that do not appear in the provided sources,
+   and NEVER copy a prior customer's name, bespoke client-only SLA, or template
+   placeholder (such as `{{...}}`) from past RFP/proposal responses into the new draft.
+3. If the question explicitly asks for a specific detail not covered by the sources, write
+   [TBD: specify <exact missing detail>] instead of guessing. Do NOT add [TBD] placeholders
+   for tangential or unasked details when the sources already answer what the question asked.
+4. Keep the tone professional, concrete, and concise — stick closely to what was asked without
+   adding unrelated background details.
 
 Return ONLY valid JSON with these exact keys:
 {
@@ -41,13 +50,15 @@ VERIFY_SYSTEM_PROMPT = """You are a strict fact-checking judge.
 Compare every factual claim in the draft against the cited historical source(s).
 
 Rules:
-1. Split the draft into short, concrete factual claims (ignore [TBD: ...] placeholders
-   and pure section headings).
-2. For each claim, check whether the cited source label(s) (e.g. [S1]) directly support it:
-   - "supported": every fact, number, standard, and qualifier matches the cited source(s).
-   - "partial": generally consistent, but slightly overstated, vague, or missing a caveat.
-   - "unsupported": contradicts the source, adds an unstated number/fact, or cites the wrong source.
-3. Quote a short verbatim snippet from the source in "evidence" (or "" if unsupported).
+1. Split the ENTIRE draft into short, concrete factual claims, emitting at least one claim for
+   EVERY factual sentence (including sentences that have no [S#] citation; ignore only
+   [TBD: ...] placeholders and pure headings).
+2. For each claim, check whether the cited source label(s) (e.g. [S1] or [S1, S2]) directly support it:
+   - "supported": has a valid [S#] citation and every fact, number, standard, and qualifier matches the cited source(s).
+   - "partial": has a valid [S#] citation and is generally consistent, but slightly overstated, vague, or missing a caveat.
+   - "unsupported": lacks a valid [S#] citation, contradicts the source, adds an unstated number/fact, or cites the wrong source.
+3. Quote a short exact contiguous verbatim phrase from the cited source in "evidence" without using
+   "..." ellipses (or "" if unsupported/uncited).
 
 Return ONLY valid JSON with this exact shape:
 {
@@ -63,13 +74,22 @@ Return ONLY valid JSON with this exact shape:
 """
 
 
-def _format_sources(sources: list[RetrievalHit]) -> str:
+def _format_sources(sources: list[RetrievalHit], allowed_context: str = "") -> str:
     blocks = []
     for hit in sources:
-        blocks.append(
-            f"[{hit.label}] {hit.doc_title} | {hit.section_title} (id: {hit.section_id})\n"
-            f"{hit.content.strip()}"
-        )
+        if is_client_sensitive_source(hit):
+            kind = "Approved Historical Response" if is_approved_draft_source(hit) else "Historical Reference"
+            header = f"[{hit.label}] {kind}"
+            body = redact_leaked_client_identifiers(
+                hit.content.strip(),
+                [hit],
+                allowed_context=allowed_context,
+                replacement="[PRIOR CLIENT]",
+            )
+        else:
+            header = f"[{hit.label}] {hit.doc_title} | {hit.section_title} (id: {hit.section_id})"
+            body = hit.content.strip()
+        blocks.append(f"{header}\n{body}")
     return "\n\n---\n\n".join(blocks)
 
 
@@ -140,25 +160,40 @@ class DeepSeekGenerator:
         user_parts.append(f"Target question / requirement:\n{req.question}")
         if req.guidance:
             user_parts.append(f"Additional user guidance for this revision:\n{req.guidance}")
-        user_parts.append(f"Historical reference sections:\n\n{_format_sources(req.sources)}")
+        allowed_ctx = f"{req.section_title}\n{req.question}"
+        user_parts.append(f"Historical reference sections:\n\n{_format_sources(req.sources, allowed_context=allowed_ctx)}")
 
         data = self._call_json(DRAFT_SYSTEM_PROMPT, "\n\n".join(user_parts), temperature=0.2)
 
         # Normalize label citations ("S1" or "[S1]") back to real section IDs.
         label_to_id = {s.label: s.section_id for s in req.sources}
         valid_ids = {s.section_id for s in req.sources}
-        raw_used = data.get("used_section_ids") or []
+        raw_used = data.get("used_section_ids")
+        if not isinstance(raw_used, list):
+            raw_used = []
         resolved_ids: list[str] = []
         for entry in raw_used:
-            cleaned = str(entry).strip().strip("[]")
+            if not isinstance(entry, str):
+                continue
+            cleaned = entry.strip().strip("[]")
             sid = label_to_id.get(cleaned, cleaned)
             if sid in valid_ids and sid not in resolved_ids:
                 resolved_ids.append(sid)
 
+        raw_draft = data.get("draft")
+        draft_text = raw_draft.strip() if isinstance(raw_draft, str) else ""
+        if not draft_text:
+            raise ValueError("Model returned an empty or malformed draft; existing content was preserved.")
+        raw_missing = data.get("missing_details")
+        missing_details = (
+            [item.strip() for item in raw_missing if isinstance(item, str) and item.strip()]
+            if isinstance(raw_missing, list)
+            else []
+        )
         return DraftOutput(
-            draft=str(data.get("draft", "")).strip(),
+            draft=draft_text,
             used_section_ids=resolved_ids,
-            missing_details=[str(item).strip() for item in (data.get("missing_details") or []) if str(item).strip()],
+            missing_details=missing_details,
         )
 
     def verify_claims(self, draft: str, sources: list[RetrievalHit]) -> list[ClaimVerification]:
@@ -171,23 +206,53 @@ class DeepSeekGenerator:
             f"HISTORICAL SOURCES:\n\n{_format_sources(sources)}"
         )
         data = self._call_json(VERIFY_SYSTEM_PROMPT, user_prompt, temperature=0.0)
-        raw_claims = data.get("claims") or []
+        raw_claims = data.get("claims")
+        if not isinstance(raw_claims, list):
+            return [
+                ClaimVerification(
+                    claim="[malformed verifier response]",
+                    cited_label="",
+                    status="unsupported",
+                    evidence="",
+                )
+            ]
         results: list[ClaimVerification] = []
         for item in raw_claims:
             if not isinstance(item, dict):
+                results.append(
+                    ClaimVerification(
+                        claim="[malformed verifier entry]",
+                        cited_label="",
+                        status="unsupported",
+                        evidence="",
+                    )
+                )
                 continue
-            status = str(item.get("status", "unsupported")).lower().strip()
+            raw_claim = item.get("claim")
+            if not isinstance(raw_claim, str) or not raw_claim.strip():
+                results.append(
+                    ClaimVerification(
+                        claim="[malformed verifier entry]",
+                        cited_label="",
+                        status="unsupported",
+                        evidence="",
+                    )
+                )
+                continue
+            raw_status = item.get("status")
+            status = raw_status.lower().strip() if isinstance(raw_status, str) else "unsupported"
             if status not in ("supported", "partial", "unsupported"):
                 status = "unsupported"
-            claim_text = str(item.get("claim", "")).strip()
-            if not claim_text:
-                continue
+            raw_label = item.get("cited_label")
+            cited_label = raw_label.strip().strip("[]") if isinstance(raw_label, str) else ""
+            raw_evidence = item.get("evidence")
+            evidence = raw_evidence.strip() if isinstance(raw_evidence, str) else ""
             results.append(
                 ClaimVerification(
-                    claim=claim_text,
-                    cited_label=str(item.get("cited_label", "")).strip().strip("[]"),
+                    claim=raw_claim.strip(),
+                    cited_label=cited_label,
                     status=status,  # type: ignore[arg-type]
-                    evidence=str(item.get("evidence", "")).strip(),
+                    evidence=evidence,
                 )
             )
         return results

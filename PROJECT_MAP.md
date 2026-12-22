@@ -20,13 +20,15 @@ Local-first workspace that drafts RFP/policy/compliance answers from historical 
 | `backend/core/retrieve.py` | Dense cosine retriever with optional `minmax`/`dbsf`/`rrf` fusion; always keeps `raw_cosine`. |
 | `backend/core/generate.py` | DeepSeek (`openai` SDK) grounded drafter (`[S#]` + `[TBD]`) and separate claim-verification judge. |
 | `backend/core/confidence.py` | Honest `0.30*R + 0.30*G + 0.40*V` scorer (raw cosine `R`, deterministic `G`, judge `V`) + safety caps. |
+| `backend/core/privacy.py` | Deterministic prior-client redaction helpers shared by prompts, confidence scoring, and exports. |
 | `backend/core/export.py` | Exports assembled drafts to `.md` or `.docx` with optional Sources Appendix. |
-| `backend/evals/` | Automated evals (`metrics.py`, `judges.py`, `run_eval.py`) + `reports/latest.{json,md}`. |
-| `data/` | Phase 1 public dataset: 301 sections / 83 docs (`corpus.json`) + 50 held-out queries (`eval_pairs.json`). |
-| `docs/` | `ARCHITECTURE.md` (design spec), `EVAL_PLAN.md` (eval suites), `LEARNING_GUIDE.md` (plain-English guide). |
+| `tests/evals/` | Production eval suite (`pytest` + DeepEval 4.x + Fireworks Kimi K3.1 Pro judge, 42 cases, messy file fixtures). |
+| `data/` | Phase 1 public corpus: 301 sections / 83 docs (`corpus.json`). |
+| `docs/` | `ARCHITECTURE.md` (design spec), `LEARNING_GUIDE.md` (plain-English guide). |
 | `benchmarks/` | Phase 1 embedding/reranker benchmarks and `RESULTS.md` (locked `Qwen3-0.6B` dense-only decision). |
 | `storage/` *(gitignored)* | `docs/`, `approved/`, `projects/` (source-of-truth) + disposable `index.db` (rebuilt via `ingest`). |
 | `web/` | Thin Vite + React + TypeScript HITL review UI (`api.ts`, `types.ts`, 3 views, zero RAG logic). |
+| `sites/` | 10 standalone, calm Inspo-inspired frontend design concepts (`01-monograph/` through `10-nordic-mist/`) + `index.html` gallery launcher. |
 
 ## Data Flow
 
@@ -36,14 +38,15 @@ Local-first workspace that drafts RFP/policy/compliance answers from historical 
 
 ## Status
 
-- **Done (Phase 1):** Real corpus (301 sections), 50 eval pairs, embedding/reranker benchmarks, architecture v2.
+- **Done (Phase 1):** Real corpus (301 sections), embedding/reranker benchmarks, architecture v2.
 - **Done (Slice 1 — Checkpoint 1):** Root `pyproject.toml`, `backend/config.py`, `backend/core/*` (10 UI-free files), `backend/cli.py`.
-- **Done (Slice 2 — Checkpoint 2):** `backend/evals/*` verified (`R@5=0.733`, `Hit@5=0.980`, `MRR=0.874`, `NDCG@5=0.727`, `42.1 ms/q`, 5/5 unanswerable caught, Suite D 5/5 PASS).
 - **Done (Slice 3 — verifying):** `backend/server.py` FastAPI wrapper wired to built `web/dist/` on one port (`:8000`).
+- **Done (Evals v2 — executed):** Full 42-case suite (`tests/evals/`) with per-citation attribution & crash-safe checkpointing (`29/30` passing: 99.0% faithfulness, 98.4% attribution, 100% numeric/premise/history traps, 0 near-miss false highs; remaining tuning: calibration ECE `0.203` & strict High-precision `81.8%`).
 
 ## Quick Commands
 
 - Rebuild index: `uv run python -m backend.cli ingest`
 - Draft via CLI: `uv run python -m backend.cli draft "<question>" --out draft.md`
-- Run evals: `uv run python -m backend.evals.run_eval --retrieval` (or `--quick`)
+- Free evals (E2E + retrieval): `uv run pytest -m "e2e or retrieval"`
+- Full evals (DeepEval + Kimi): `uv run pytest tests/evals/`
 - Run web app: `npm --prefix web run build && uv run uvicorn backend.server:app --port 8000`

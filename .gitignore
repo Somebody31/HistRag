@@ -16,8 +16,10 @@ storage/
 **/node_modules/
 web/dist/
 
-# Benchmark caches
+# Benchmark & eval caches
 benchmarks/.cache/
+tests/evals/.cache/
+.deepeval/
 
 # OS noise
 .DS_Store

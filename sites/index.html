@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HistRag — 10 Calm Standalone Frontend Designs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f6f3;
+      --surface: #ffffff;
+      --ink: #141413;
+      --muted: #5a5a55;
+      --border: #dfdfd8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 48px 24px 88px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    header {
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 22px;
+      margin-bottom: 36px;
+    }
+    h1 { font-size: 34px; letter-spacing: -0.03em; margin: 0 0 8px; }
+    header p { margin: 0; color: var(--muted); max-width: 72ch; font-size: 15px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    }
+    .swatch-bar {
+      height: 76px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .swatch-dots { display: flex; gap: 6px; }
+    .dot { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.35); }
+    .num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .body { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card h2 { margin: 0; font-size: 18px; letter-spacing: -0.015em; }
+    .inspo { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+    .desc { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .cta {
+      margin-top: auto;
+      padding-top: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>HistRag — 10 Calm Standalone Frontend Designs</h1>
+      <p>Every site opens to one calm, distraction-free draft canvas. Sources, R/G/V confidence scores, and claim audits glide open only when you click an inline <code>[S#]</code> citation or inspection trigger. All 10 folders are completely isolated and end-to-end interactive.</p>
+    </header>
+
+    <div class="grid">
+      <a class="card" href="./01-monograph/index.html">
+        <div class="swatch-bar" style="background:#fafaf7;border-bottom:1px solid #e2e1da;">
+          <span class="num" style="background:#20201e;color:#fafaf7;">01 · Light</span>
+          <div class="swatch-dots"><span class="dot" style="background:#fafaf7;"></span><span class="dot" style="background:#20201e;"></span><span class="dot" style="background:#1d4e3e;"></span></div>
+        </div>
+        <div class="body">
+          <div class="inspo">Inspo: gwern-net · Source Serif 4</div>
+          <h2>Archival Monograph</h2>
+          <p class="desc">Zero permanent sidebar. Centered serif reading column with a quiet top bar and on-demand slide-over drawers for dossiers, sources, confidence, and claims.</p>
+          <div class="cta"><span>Open Site 01</span><span>01-monograph/</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./02-sentinel/index.html">
+        <div class="swatch-bar" style="background:#0a0a0a;border-top:3px solid #e8483a;">
+          <span class="num" style="background:#e8483a;color:#ffffff;">02 · Dark</span>
+          <div class="swatch-dots"><span class="dot" style="background:#0a0a0a;"></span><span class="dot" style="background:#e8483a;"></span><span class="dot" style="background:#34d399;"></span></div>
+        </div>
+        <div class="body">
+          <div class="inspo">Inspo: sourcegraph-com · Space Grotesk</div>
+          <h2>Sentinel Console</h2>
+          <p class="desc">Minimal obsidian canvas topped by a thin vermilion hairline. Single centered dark draft with chip triggers that glide open a right-hand Evidence Console.</p>
+          <div class="cta"><span>Open Site 02</span><span>02-sentinel/</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./03-swiss-ledger/index.html">
+        <div class="swatch-bar" style="background:#f5f1eb;border-bottom:2px solid #63200c;">
+          <span class="num" style="background:#63200c;color:#fbf9f6;">03 · Warm</span>
+          <div class="swatch-dots"><span class="dot" style="background:#f5f1eb;"></span><span class="dot" style="background:#63200c;"></span><span class="dot" style="background:#a05120;"></span></div>
+        </div>
+        <div class="body">
+          <div class="inspo">Inspo: ciid-dk · Barlow Condensed</div>
+          <h2>Swiss Typographic Ledger</h2>
+          <p class="desc">Warm mineral stone &amp; espresso ink with sharp rectilinear hairlines, quiet left section index, monumental condensed titles, and an on-demand Evidence Ledger drawer.</p>
+          <div class="cta"><span>Open Site 03</span><span>03-swiss-ledger/</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./04-kinetic-studio/index.html">
+        <div class="swatch-bar" style="background:#f7f6f2;border-bottom:1px solid #e6e3dc;">
+          <span class="num" style="background:#111111;color:#f5d312;">04 · Light</span>
+          <div class="swatch-dots"><span class="dot" style="background:#f5d312;"></span><span class="dot" style="background:#111111;"></span><span class="dot" style="background:#04a25c;"></span></div>
+        </div>
+        <div class="body">
+          <div class="inspo">Inspo: clay-com · Plus Jakarta Sans</div>
+          <h2>Kinetic Bento Studio</h2>
+          <p class="desc">Floating pill nav above one airy rounded white studio card, pitch-black pills, and an on-demand inspection modal featuring an SVG radial confidence donut.</p>
+          <div class="cta"><span>Open Site 04</span><span>04-kinetic-studio/</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./05-retrieval-grid/index.html">
+        <div class="swatch-bar" style="background:#f4f7fb;border-left:10px solid #0e1e36;border-bottom:1px solid #dfe7f0;">
+          <span class="num" style="background:#0c63db;color:#ffffff;">05 · Light</span>
+          <div class="swatch-dots"><span class="dot" style="background:#0e1e36;"></span><span class="dot" style="background:#0c63db;"></span><span class="dot" style="background:#07bdb5;"></span></div>
+        </div>
+        <div class="body">
+          <div class="inspo">Inspo: elastic-co · DM Sans</div>
+          <h2>Retrieval Grid Workbench</h2>
+          <p class="desc">Compact 60px navy icon rail, crisp white full-width draft canvas, and a sleek minimized Bottom Evidence Dock with Elastic-style color-blocked R/G/V tiles inside.</p>
+          <div class="cta"><span>Open Site 05</span><span>05-retrieval-grid/</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./06-editorial-cobalt/index.html">
+        <div class="swatch-bar" style="background:#ffffff;border-bottom:1px solid #e6e6eb;">
+          <span class="num" style="background:#433dce;color:#ffffff;">06 · Light</span>
+          <div class="swatch-dots"><span class="dot" style="background:#ffffff;"></span><span class="dot" style="background:#433dce;"></span><span class="dot" style="background:#16794b;"></span></div>
+        </div>
+        <div class="body">
+          <div class="inspo">Inspo: duabyab-com · Cormorant Garamond</div>
+          <h2>Editorial Cobalt</h2>
+          <p class="desc">Pure gallery white with light high-contrast serif titles in electric cobalt, whisper-quiet top-right nav, floating 3-trigger bottom pill, and frosted right drawer.</p>
+          <div class="cta"><span>Open Site 06</span><span>06-editorial-cobalt/</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./07-sage-memo/index.html">
+        <div class="swatch-bar" style="background:#f3f6f3;border-bottom:1px solid #dfe6e0;">
+          <span class="num" style="background:#1c7c48;color:#ffffff;">07 · Soft</span>
+          <div class="swatch-dots"><span class="dot" style="background:#f3f6f3;"></span><span class="dot" style="background:#1c7c48;"></span><span class="dot" style="background:#f4dca4;"></span></div>
+        </div>
+        <div class="body">
+          <div class="inspo">Inspo: flomoapp-com · Plus Jakarta Sans</div>
+          <h2>Sage Memo</h2>
+          <p class="desc">Serene Flomo-inspired memo workspace in soft sage mist with a borderless left status filter, one airy white memo card, warm oat citations, and collapsible bottom tray.</p>
+          <div class="cta"><span>Open Site 07</span><span>07-sage-memo/</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./08-obsidian-gallery/index.html">
+        <div class="swatch-bar" style="background:#000000;border-bottom:3px solid #fb745c;">
+          <span class="num" style="background:#ffffff;color:#000000;">08 · Dark</span>
+          <div class="swatch-dots"><span class="dot" style="background:#000000;"></span><span class="dot" style="background:#ffffff;"></span><span class="dot" style="background:#fb745c;"></span></div>
+        </div>
+        <div class="body">
+          <div class="inspo">Inspo: nbstudio-co-uk · Space Grotesk</div>
+          <h2>Obsidian Gallery</h2>
+          <p class="desc">Stark black void with deliberate right-hand negative space, left-anchored white reading column, and a slim coral-edged bottom gallery ledge that expands on click.</p>
+          <div class="cta"><span>Open Site 08</span><span>08-obsidian-gallery/</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./09-museum-ochre/index.html">
+        <div class="swatch-bar" style="background:#161614;border-bottom:1px solid #2e2d29;">
+          <span class="num" style="background:#cca43c;color:#161614;">09 · Dark</span>
+          <div class="swatch-dots"><span class="dot" style="background:#161614;"></span><span class="dot" style="background:#cca43c;"></span><span class="dot" style="background:#68ca98;"></span></div>
+        </div>
+        <div class="body">
+          <div class="inspo">Inspo: studiomuseum-org · Space Grotesk</div>
+          <h2>Museum Ochre</h2>
+          <p class="desc">Warm gallery charcoal &amp; matte bone text on a centered dark stone plinth, paired with a signature right-edge vertical ochre tab that glides open the Evidence Drawer.</p>
+          <div class="cta"><span>Open Site 09</span><span>09-museum-ochre/</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./10-nordic-mist/index.html">
+        <div class="swatch-bar" style="background:#f4f7fa;border-bottom:1px solid #dde5ee;">
+          <span class="num" style="background:#046cbc;color:#ffffff;">10 · Light</span>
+          <div class="swatch-dots"><span class="dot" style="background:#f4f7fa;"></span><span class="dot" style="background:#046cbc;"></span><span class="dot" style="background:#8f826a;"></span></div>
+        </div>
+        <div class="body">
+          <div class="inspo">Inspo: modernhealth-com · DM Sans</div>
+          <h2>Nordic Mist</h2>
+          <p class="desc">Tranquil misty alabaster &amp; oceanic blue guided step-by-step review with serene horizontal progress dots, one airy sheet, and a frosted floating bottom action capsule.</p>
+          <div class="cta"><span>Open Site 10</span><span>10-nordic-mist/</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

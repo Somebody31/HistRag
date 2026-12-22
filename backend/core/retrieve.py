@@ -7,6 +7,8 @@ so `confidence.py` stays honest even if a user switches fusion modes.
 
 from __future__ import annotations
 
+import threading
+
 import numpy as np
 
 from backend.config import FusionMode
@@ -58,24 +60,39 @@ class HybridRetriever:
         self.embedder = embedder
         self.fusion = fusion
         self.bm25_weight = max(0.0, min(1.0, bm25_weight))
+        self._lock = threading.RLock()
         self._rows: list[SectionVectorRow] = []
         self._matrix: np.ndarray = np.empty((0, 0), dtype=np.float32)
         self._bm25: BM25Index | None = None
+        self._last_db_sig: tuple[int, int, int, int] | None = None
         self.refresh()
 
+    def ensure_fresh(self) -> None:
+        """Auto-reload embeddings if the underlying SQLite DB was modified externally (e.g. CLI rebuild)."""
+        with self._lock:
+            sig_fn = getattr(self.store, "db_signature", None)
+            if callable(sig_fn):
+                sig = sig_fn()
+                if self._last_db_sig is not None and sig != self._last_db_sig:
+                    self.refresh()
+
     def refresh(self) -> None:
-        """Reload sections and embedding matrix from the store after ingest/edits."""
-        rows = [r for r in self.store.get_all_sections_with_vectors() if r.vector.size > 0]
-        self._rows = rows
-        if rows:
-            mat = np.vstack([r.vector for r in rows]).astype(np.float32)
-            # Ensure unit length in case vectors came from an external store.
-            norms = np.linalg.norm(mat, axis=1, keepdims=True)
-            norms = np.where(norms > 1e-12, norms, 1.0)
-            self._matrix = mat / norms
-        else:
-            self._matrix = np.empty((0, 0), dtype=np.float32)
-        self._bm25 = None
+        """Reload sections and embedding matrix atomically under lock along with the DB signature."""
+        with self._lock:
+            sig_fn = getattr(self.store, "db_signature", None)
+            rows = [r for r in self.store.get_all_sections_with_vectors() if r.vector.size > 0]
+            sig = sig_fn() if callable(sig_fn) else None
+            self._rows = rows
+            if rows:
+                mat = np.vstack([r.vector for r in rows]).astype(np.float32)
+                # Ensure unit length in case vectors came from an external store.
+                norms = np.linalg.norm(mat, axis=1, keepdims=True)
+                norms = np.where(norms > 1e-12, norms, 1.0)
+                self._matrix = mat / norms
+            else:
+                self._matrix = np.empty((0, 0), dtype=np.float32)
+            self._bm25 = None
+            self._last_db_sig = sig
 
     def _get_bm25(self) -> BM25Index:
         if self._bm25 is None:
@@ -91,58 +108,62 @@ class HybridRetriever:
         include_section_ids: set[str] | None = None,
     ) -> list[RetrievalHit]:
         """Rank sections using a pre-computed query vector (fast path for evals)."""
-        if not self._rows:
-            return []
+        with self._lock:
+            self.ensure_fresh()
+            rows = self._rows
+            matrix = self._matrix
+            if not rows:
+                return []
 
-        q = np.asarray(query_vec, dtype=np.float32)
-        q_norm = float(np.linalg.norm(q))
-        if q_norm > 1e-12:
-            q = q / q_norm
+            q = np.asarray(query_vec, dtype=np.float32)
+            q_norm = float(np.linalg.norm(q))
+            if q_norm > 1e-12:
+                q = q / q_norm
 
-        raw_cos = self._matrix @ q  # shape (N,), values in [-1, 1]
-        use_bm25 = self.fusion != "dense" and self.bm25_weight > 0.0 and bool(query_text.strip())
+            raw_cos = matrix @ q  # shape (N,), values in [-1, 1]
+            use_bm25 = self.fusion != "dense" and self.bm25_weight > 0.0 and bool(query_text.strip())
 
-        if use_bm25:
-            bm25_map = self._get_bm25().score_all(query_text)
-            bm25_arr = np.array([bm25_map.get(r.id, 0.0) for r in self._rows], dtype=np.float32)
-            w_dense = 1.0 - self.bm25_weight
-            if self.fusion == "minmax":
-                combined = w_dense * _minmax_norm(raw_cos) + self.bm25_weight * _minmax_norm(bm25_arr)
-            elif self.fusion == "dbsf":
-                combined = w_dense * _dbsf_norm(raw_cos) + self.bm25_weight * _dbsf_norm(bm25_arr)
-            else:  # "rrf"
-                combined = _rrf_fuse(raw_cos, bm25_arr, self.bm25_weight)
-        else:
-            bm25_arr = np.zeros(len(self._rows), dtype=np.float32)
-            combined = raw_cos
+            if use_bm25:
+                bm25_map = self._get_bm25().score_all(query_text)
+                bm25_arr = np.array([bm25_map.get(r.id, 0.0) for r in rows], dtype=np.float32)
+                w_dense = 1.0 - self.bm25_weight
+                if self.fusion == "minmax":
+                    combined = w_dense * _minmax_norm(raw_cos) + self.bm25_weight * _minmax_norm(bm25_arr)
+                elif self.fusion == "dbsf":
+                    combined = w_dense * _dbsf_norm(raw_cos) + self.bm25_weight * _dbsf_norm(bm25_arr)
+                else:  # "rrf"
+                    combined = _rrf_fuse(raw_cos, bm25_arr, self.bm25_weight)
+            else:
+                bm25_arr = np.zeros(len(rows), dtype=np.float32)
+                combined = raw_cos
 
-        candidate_indices = [
-            i for i, r in enumerate(self._rows) if include_section_ids is None or r.id in include_section_ids
-        ]
-        candidate_indices.sort(key=lambda i: float(combined[i]), reverse=True)
-        chosen = candidate_indices[:top_k]
+            candidate_indices = [
+                i for i, r in enumerate(rows) if include_section_ids is None or r.id in include_section_ids
+            ]
+            candidate_indices.sort(key=lambda i: float(combined[i]), reverse=True)
+            chosen = candidate_indices[:top_k]
 
-        hits: list[RetrievalHit] = []
-        for rank, idx in enumerate(chosen, start=1):
-            row = self._rows[idx]
-            hits.append(
-                RetrievalHit(
-                    section_id=row.id,
-                    doc_id=row.doc_id,
-                    doc_title=row.doc_title,
-                    doc_type=row.doc_type,
-                    section_title=row.section_title,
-                    content=row.content,
-                    source=row.source,
-                    score=float(combined[idx]),
-                    raw_cosine=float(raw_cos[idx]),
-                    bm25_score=float(bm25_arr[idx]),
-                    rank=rank,
-                    label=f"S{rank}",
-                    metadata=row.metadata,
+            hits: list[RetrievalHit] = []
+            for rank, idx in enumerate(chosen, start=1):
+                row = rows[idx]
+                hits.append(
+                    RetrievalHit(
+                        section_id=row.id,
+                        doc_id=row.doc_id,
+                        doc_title=row.doc_title,
+                        doc_type=row.doc_type,
+                        section_title=row.section_title,
+                        content=row.content,
+                        source=row.source,
+                        score=float(combined[idx]),
+                        raw_cosine=float(raw_cos[idx]),
+                        bm25_score=float(bm25_arr[idx]),
+                        rank=rank,
+                        label=f"S{rank}",
+                        metadata=row.metadata,
+                    )
                 )
-            )
-        return hits
+            return hits
 
     def search(
         self,

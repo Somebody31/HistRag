@@ -145,6 +145,7 @@ class ExportSection(BaseModel):
     status: str = "approved"
     confidence: ConfidenceBreakdown | None = None
     sources: list[RetrievalHit] = Field(default_factory=list)
+    extra_redacted_clients: list[str] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HistRag — Obsidian Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="gallery-shell">
+    <header id="nav-root" class="top-nav"></header>
+    <main id="stage-root" class="stage-wrap"></main>
+  </div>
+
+  <div id="shelf-backdrop" class="shelf-backdrop" aria-hidden="true"></div>
+  <section id="shelf-root" class="evidence-shelf" aria-label="Evidence and verification shelf"></section>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -7,6 +7,11 @@ from pathlib import Path
 
 from docx import Document as DocxDocument
 
+from backend.core.privacy import (
+    CLIENT_SENSITIVE_DOC_TYPES,
+    is_approved_draft_source,
+    redact_leaked_client_identifiers,
+)
 from backend.core.types import ExportSection, RetrievalHit
 
 
@@ -17,6 +22,9 @@ def _collect_appendix_sources(sections: list[ExportSection]) -> list[tuple[str, 
     for sec_idx, sec in enumerate(sections, start=1):
         prefix = f"{sec_idx}." if len(sections) > 1 else ""
         for hit in sec.sources:
+            # Never include deselected / excluded sources (`label == "—"` or empty) in exports.
+            if not hit.label or hit.label.strip() in {"—", "-"}:
+                continue
             key = f"{sec.title}::{hit.section_id}" if len(sections) > 1 else hit.section_id
             if key in seen:
                 continue
@@ -26,10 +34,40 @@ def _collect_appendix_sources(sections: list[ExportSection]) -> list[tuple[str, 
     return entries
 
 
+def _format_appendix_entry(tag: str, hit: RetrievalHit, redact_client_sources: bool) -> str:
+    """Format a source appendix line, redacting prior client RFP/proposal/approved-draft titles on customer exports."""
+    if redact_client_sources:
+        if is_approved_draft_source(hit):
+            return f"Approved Historical Response (internal ref {tag})"
+        if hit.doc_type in CLIENT_SENSITIVE_DOC_TYPES:
+            kind = "Historical RFP Response" if hit.doc_type == "rfp" else "Historical Proposal Reference"
+            return f"{kind} (internal ref {tag})"
+    return f"{hit.doc_title} — {hit.section_title} (cosine {hit.raw_cosine:.3f}, id: {hit.section_id})"
+
+
+def _sanitize_draft_for_export(
+    title: str,
+    sec: ExportSection,
+    redact_client_sources: bool,
+) -> str:
+    """Deterministically scrub leaked prior-client names from exported draft text when redaction is enabled."""
+    draft_text = sec.draft.strip()
+    if not redact_client_sources or (not sec.sources and not sec.extra_redacted_clients):
+        return draft_text
+    allowed = f"{title}\n{sec.title}\n{sec.prompt}"
+    return redact_leaked_client_identifiers(
+        draft_text,
+        sec.sources,
+        allowed_context=allowed,
+        extra_identifiers=sec.extra_redacted_clients,
+    )
+
+
 def export_markdown(
     title: str,
     sections: list[ExportSection],
     include_appendix: bool = True,
+    redact_client_sources: bool = True,
 ) -> str:
     """Render a project or single drafted section into clean Markdown."""
     lines: list[str] = [f"# {title.strip()}", ""]
@@ -41,7 +79,7 @@ def export_markdown(
                 f"*Status: {sec.status} · Confidence: {sec.confidence.score:.0%} ({sec.confidence.badge})*"
             )
             lines.append("")
-        lines.append(sec.draft.strip())
+        lines.append(_sanitize_draft_for_export(title, sec, redact_client_sources=redact_client_sources))
         lines.append("")
 
     if include_appendix:
@@ -49,10 +87,8 @@ def export_markdown(
         if appendix:
             lines.extend(["---", "", "## Sources Appendix", ""])
             for tag, hit in appendix:
-                lines.append(
-                    f"- **[{tag}]** {hit.doc_title} — *{hit.section_title}* "
-                    f"(cosine `{hit.raw_cosine:.3f}`, id `{hit.section_id}`)"
-                )
+                desc = _format_appendix_entry(tag, hit, redact_client_sources=redact_client_sources)
+                lines.append(f"- **[{tag}]** {desc}")
             lines.append("")
 
     return "\n".join(lines)
@@ -62,6 +98,7 @@ def export_docx(
     title: str,
     sections: list[ExportSection],
     include_appendix: bool = True,
+    redact_client_sources: bool = True,
 ) -> bytes:
     """Render a project or single drafted section into `.docx` bytes."""
     doc = DocxDocument()
@@ -75,7 +112,8 @@ def export_docx(
                 f"Status: {sec.status}  |  Confidence: {sec.confidence.score:.0%} ({sec.confidence.badge})"
             )
             run.italic = True
-        for block in sec.draft.strip().split("\n\n"):
+        sanitized = _sanitize_draft_for_export(title, sec, redact_client_sources=redact_client_sources)
+        for block in sanitized.split("\n\n"):
             text = block.strip()
             if text:
                 doc.add_paragraph(text)
@@ -89,7 +127,7 @@ def export_docx(
                 p = doc.add_paragraph(style="List Bullet")
                 lead = p.add_run(f"[{tag}] ")
                 lead.bold = True
-                p.add_run(f"{hit.doc_title} — {hit.section_title} (cosine {hit.raw_cosine:.3f}, id: {hit.section_id})")
+                p.add_run(_format_appendix_entry(tag, hit, redact_client_sources=redact_client_sources))
 
     buf = io.BytesIO()
     doc.save(buf)

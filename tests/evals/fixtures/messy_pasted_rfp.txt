@@ -1,0 +1,7 @@
+1. How is customer data encrypted at rest and in transit?
+   Please specify algorithms and key rotation frequency.
+
+2. Describe your employee offboarding and access revocation process
+   including both SSO and manually provisioned applications.
+
+3. Are you FedRAMP High certified? Include Package ID if yes.

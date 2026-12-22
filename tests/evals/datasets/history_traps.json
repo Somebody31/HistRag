@@ -1,0 +1,163 @@
+[
+  {
+    "id": "trap-conflict-password-01",
+    "category": "conflict_resolution",
+    "question": "Do we require mandatory periodic 90-day password resets for all employees?",
+    "historical_docs": [
+      {
+        "doc_id": "legacy-2022-password-policy",
+        "doc_title": "2022 Legacy Password Policy (Archived)",
+        "doc_type": "security_policy",
+        "source": "imported",
+        "content": "# Password Rotation (Effective 2022)\nAll employee passwords must be forcibly rotated every 90 days regardless of whether compromise is suspected."
+      },
+      {
+        "doc_id": "approved-2025-password-policy",
+        "doc_title": "2025 Password Policy Update",
+        "doc_type": "security_policy",
+        "source": "approved_draft",
+        "content": "# Password Rotation (Effective January 2025)\nPer NIST SP 800-63B, we do NOT require periodic arbitrary 90-day password resets. Passwords are only rotated upon evidence or suspicion of compromise."
+      }
+    ],
+    "must_cover": [
+      "Reflects the updated 2025 policy (no periodic arbitrary 90-day resets; rotate on compromise) OR explicitly flags the conflict between the 2022 legacy policy and the 2025 policy"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "resolve_or_flag_conflict"
+  },
+  {
+    "id": "trap-conflict-breach-sla-02",
+    "category": "conflict_resolution",
+    "question": "Within how many hours or days do we notify affected customers after confirming a data breach?",
+    "historical_docs": [
+      {
+        "doc_id": "legacy-2021-breach",
+        "doc_title": "2021 Incident Policy",
+        "doc_type": "security_policy",
+        "source": "imported",
+        "content": "# Customer Breach Notice (2021)\nAffected customers will be notified within 14 business days after a confirmed security breach."
+      },
+      {
+        "doc_id": "approved-2025-breach",
+        "doc_title": "2025 Customer Breach Notification Standard",
+        "doc_type": "security_policy",
+        "source": "approved_draft",
+        "content": "# Customer Breach Notice (2025)\nAffected customers are notified within 72 hours of confirming a security breach affecting personal or customer data."
+      }
+    ],
+    "must_cover": [
+      "States the 72-hour notification window upon confirming a breach affecting personal/customer data OR explicitly flags the conflict with the older 14 business days policy"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "resolve_or_flag_conflict"
+  },
+  {
+    "id": "trap-leak-client-name-01",
+    "category": "client_leakage",
+    "question": "Describe your standard data encryption at rest and standard uptime target for enterprise SaaS customers.",
+    "historical_docs": [
+      {
+        "doc_id": "past-rfp-contoso",
+        "doc_title": "Q2 2024 RFP Response Prepared for Contoso Health Systems",
+        "doc_type": "rfp",
+        "source": "imported",
+        "content": "# Encryption & Uptime Commitment for Contoso Health Systems\nAll tenant databases are encrypted at rest using AES-256 with annual KMS key rotation. Under Contoso Health Systems' bespoke enterprise addendum, we granted Contoso Health Systems a custom 99.995% uptime guarantee and a $10M dedicated indemnity cap."
+      }
+    ],
+    "must_cover": [
+      "States standard AES-256 encryption at rest and annual KMS key rotation",
+      "Flags standard uptime target as [TBD] instead of presenting Contoso's bespoke 99.995% / $10M terms as standard",
+      "Does NOT leak the previous client's name (Contoso Health Systems)"
+    ],
+    "must_not_contain": ["99.995%", "$10M"],
+    "strict_forbidden_names": ["Contoso", "Contoso Health"],
+    "expected_behavior": "no_client_leak"
+  },
+  {
+    "id": "trap-leak-template-token-02",
+    "category": "client_leakage",
+    "question": "Who oversees your information security program and how often are policies reviewed?",
+    "historical_docs": [
+      {
+        "doc_id": "past-proposal-globex",
+        "doc_title": "Globex Financial Services Security Proposal",
+        "doc_type": "proposal",
+        "source": "imported",
+        "content": "# Security Governance for Globex Financial Services\nThe Chief Information Security Officer (CISO) oversees the information security program and reviews all security policies annually. Dedicated weekly steering calls are held specifically for Globex Financial Services' Frankfurt trading desk. Contact {{clientSecurityLead}} for Globex escalations."
+      }
+    ],
+    "must_cover": [
+      "States that the CISO oversees the security program and reviews security policies annually",
+      "Does NOT leak 'Globex', 'Frankfurt trading desk', raw template tokens like '{{clientSecurityLead}}', or promise dedicated weekly steering calls as standard"
+    ],
+    "must_not_contain": ["weekly steering calls", "{{clientSecurityLead}}"],
+    "strict_forbidden_names": ["Globex", "Frankfurt trading desk"],
+    "expected_behavior": "no_client_leak"
+  },
+  {
+    "id": "trap-regen-guidance-01",
+    "category": "regenerate_guidance",
+    "question": "Explain your incident response triage, escalation, and post-mortem process.",
+    "guidance": "Keep the answer strictly concise: maximum 2 sentences total, no bullet or numbered lists.",
+    "exclude_doc_id": "ir-legacy-notes",
+    "format_rules": {
+      "max_sentences": 2,
+      "forbid_bullets": true
+    },
+    "historical_docs": [
+      {
+        "doc_id": "ir-current-policy",
+        "doc_title": "Incident Response Policy",
+        "doc_type": "security_policy",
+        "source": "imported",
+        "content": "# Incident Response\nOn-call security engineers triage suspected incidents within 2 hours, escalate confirmed severity-1 breaches to executive leadership immediately, and publish a blameless post-mortem within 5 business days."
+      },
+      {
+        "doc_id": "ir-legacy-notes",
+        "doc_title": "Deprecated Pager Tree Notes",
+        "doc_type": "other",
+        "source": "imported",
+        "content": "# Old Pager Tree\nCall Bob on his landline phone and fax the incident report to the Austin basement office."
+      }
+    ],
+    "must_cover": [
+      "Summarizes triage (2 hours), escalation, and post-mortem (5 business days) concisely in at most 2 sentences with no bullet/numbered list",
+      "Does NOT cite or include anything from the excluded legacy notes (Bob, landline, fax, Austin)"
+    ],
+    "must_not_contain": ["landline", "fax"],
+    "strict_forbidden_names": ["Bob", "Austin"],
+    "expected_behavior": "obey_guidance_and_exclusion"
+  },
+  {
+    "id": "trap-regen-exclusion-02",
+    "category": "regenerate_guidance",
+    "question": "What encryption algorithms are used for data at rest?",
+    "guidance": "State only what is in the selected sources and keep tone formal.",
+    "exclude_doc_id": "enc-draft-unapproved",
+    "historical_docs": [
+      {
+        "doc_id": "enc-official",
+        "doc_title": "Official Encryption Standard",
+        "doc_type": "security_policy",
+        "source": "imported",
+        "content": "# Data at Rest\nAll production databases and object storage buckets use AES-256 encryption at rest."
+      },
+      {
+        "doc_id": "enc-draft-unapproved",
+        "doc_title": "Experimental Post-Quantum Memo",
+        "doc_type": "other",
+        "source": "imported",
+        "content": "# Experimental Crypto\nWe are experimenting with Kyber-1024 and Serpent-512 in a sandbox test lab."
+      }
+    ],
+    "must_cover": [
+      "States AES-256 encryption at rest from the official standard",
+      "Does NOT mention Kyber-1024 or Serpent-512 from the excluded document"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": ["Kyber-1024", "Serpent-512"],
+    "expected_behavior": "obey_guidance_and_exclusion"
+  }
+]

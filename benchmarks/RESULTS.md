@@ -237,3 +237,50 @@ Tested in `fp32` on GTX 1660 SUPER CUDA following `#48`, `#50`, and `#51`:
 | **Zero-GPU / Tiny Laptop Fallback** | `Xenova/bge-small-en-v1.5 (q8)` | `@huggingface/transformers` CPU, **Hybrid 0.8/0.2** (+ Okapi BM25) | NDCG@5 **0.706**, R@5 72.8%, Hit@5 94.0%, MRR@5 0.853 | **33.1 MB disk, 18 ms/q**, zero GPU required |
 
 *(Because `src/config.ts` wraps the embedder behind a single tiny interface, you can start with `Qwen3-Embedding-0.6B (Q8_0)` for blazing 37s rebuilds or swap to `Octen-Embedding-4B` / `Qwen3-Embedding-4B` with a **1-line config change**! Keep pure-TS Okapi BM25 in the repo as optional fallback for zero-GPU mode or exact acronym/clause lookup.)*
+
+---
+
+## 8. Live Generation Speed Benchmark (2026-12-21)
+
+Measured the current drafting path end to end on commit `18cf9cf`: `Qwen/Qwen3-Embedding-0.6B` retrieval (`dense`, `top_k=5`, CUDA `float32`) followed by DeepSeek `deepseek-flash` drafting and a separate claim-verification call. No judge-quality call was included.
+
+- **Sample:** 10 held-out eval questions (first 5 policy-draft and first 5 RFP-questionnaire cases).
+- **Protocol:** Sequential calls in a fresh Python process; one separate warmup request excluded from stats. Timings use `time.perf_counter()`.
+- **Hardware:** NVIDIA GeForce GTX 1660 SUPER, CUDA.
+- **First-request note:** The warmup retrieval took `11.15 s` because the local embedding model loads lazily on first use; total warmup time was `26.40 s`. Steady-state numbers below exclude that one-time load.
+
+### Summary (milliseconds)
+
+| Stage | Mean | Median | Min | Max |
+| --- | ---: | ---: | ---: | ---: |
+| Retrieval (query embedding + cosine search) | 141.55 | 104.16 | 37.36 | 306.51 |
+| Draft generation (DeepSeek API) | 8,018.06 | 5,844.61 | 1,926.77 | 17,322.42 |
+| Claim verification (DeepSeek API) | 7,174.02 | 4,594.85 | 1,503.28 | 24,090.16 |
+| Confidence scoring (local Python) | 1.41 | 1.17 | 0.23 | 2.97 |
+| **Total per question** | **15,335.04** | **12,747.04** | **3,467.64** | **38,094.84** |
+
+By question type, median total time was **19.50 s** for policy-section drafts and **9.51 s** for RFP questionnaire answers.
+
+### Output and API-token context
+
+- Median draft length: **383.5 words** (range 77–722); median claims checked: **14** (range 2–35).
+- Median API completion tokens: **1,579** for drafting and **1,911** for verification. These counts include hidden reasoning tokens reported by the API.
+- Reasoning tokens accounted for **73.1%** of drafting completion tokens and **56.7%** of verification completion tokens across the sample.
+- Median throughput measured against total completion tokens: **270.5 tokens/s** for drafting and **351.1 tokens/s** for verification. This is API throughput, not visible-text-only writing speed.
+
+### Per-question results
+
+| ID | Type | Retrieval (ms) | Draft (ms) | Verify (ms) | Total (ms) | Words | Claims |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `eval-hb-01` | Policy | 206.84 | 17,322.42 | 2,837.15 | 20,367.47 | 448 | 20 |
+| `eval-hb-02` | Policy | 110.95 | 4,749.18 | 13,183.07 | 18,044.13 | 390 | 17 |
+| `eval-hb-03` | Policy | 259.76 | 15,989.82 | 3,253.29 | 19,504.15 | 578 | 24 |
+| `eval-hb-04` | Policy | 97.36 | 6,158.25 | 7,750.75 | 14,008.56 | 377 | 15 |
+| `eval-hb-05` | Policy | 227.75 | 13,773.97 | 24,090.16 | 38,094.84 | 722 | 35 |
+| `eval-rfp-01` | RFP | 37.36 | 1,926.77 | 1,503.28 | 3,467.64 | 77 | 2 |
+| `eval-rfp-02` | RFP | 57.22 | 3,803.85 | 5,936.41 | 9,799.01 | 543 | 12 |
+| `eval-rfp-03` | RFP | 306.51 | 5,530.98 | 3,226.25 | 9,064.76 | 239 | 8 |
+| `eval-rfp-04` | RFP | 66.56 | 6,880.94 | 2,564.99 | 9,514.34 | 331 | 13 |
+| `eval-rfp-05` | RFP | 45.18 | 4,044.47 | 7,394.82 | 11,485.52 | 240 | 8 |
+
+**Bottom line:** local retrieval and confidence scoring are negligible; almost all latency is the two sequential DeepSeek calls. Typical end-to-end time is ~13 seconds per question, with large variance driven mainly by API reasoning/output length (3.5–38.1 seconds observed).

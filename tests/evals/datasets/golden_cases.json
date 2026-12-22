@@ -1,0 +1,577 @@
+[
+  {
+    "id": "rfp-mfa-01",
+    "category": "normal_rfp",
+    "domain": "access_control",
+    "section_title": "Access Control — Multi-Factor Authentication",
+    "question": "Do you enforce multi-factor authentication (MFA) for critical systems and applications, and how is it implemented?",
+    "expected_section_ids": ["j1-proc-access::s05", "j1-proc-access::s15", "j1-policy-access::s02"],
+    "must_cover": [
+      "States that MFA is a standard control used for critical systems and applications (and enabled wherever possible)",
+      "Mentions that MFA is implemented via a managed service provider (and SSO context where relevant)"
+    ],
+    "must_not_contain": ["FIDO2 only", "YubiKey mandatory"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-enc-rest-02",
+    "category": "normal_rfp",
+    "domain": "cryptography",
+    "section_title": "Cryptography — Encryption at Rest",
+    "question": "How is customer data encrypted at rest across databases, data stores, and file systems?",
+    "expected_section_ids": ["j1-proc-data::s06", "sdm-policy-encryption::s03"],
+    "must_cover": [
+      "States that databases, data stores, and file systems are encrypted at rest with AES-256",
+      "Mentions separate keys per storage type and periodic key rotation"
+    ],
+    "must_not_contain": ["ChaCha20", "unencrypted"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-enc-transit-keys-03",
+    "category": "normal_rfp",
+    "domain": "cryptography",
+    "section_title": "Cryptography — Data in Transit and Key Management",
+    "question": "How do you protect data transmitted over external networks, and how do you manage and rotate encryption keys?",
+    "expected_section_ids": ["j1-proc-data::s08", "j1-proc-data::s11", "sdm-policy-encryption::s03"],
+    "must_cover": [
+      "States that external data transmission is encrypted end-to-end",
+      "States that AWS Key Management Service (KMS) is used for encryption key management",
+      "Mentions that KMS keys are unique to environments/services and automatically rotated yearly"
+    ],
+    "must_not_contain": ["customer-managed BYOK"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-access-review-04",
+    "category": "normal_rfp",
+    "domain": "access_control",
+    "section_title": "Access Control — Periodic Access Reviews",
+    "question": "Do you conduct periodic user access reviews for production and internal systems, how often do they happen, and what happens to inactive or anomalous accounts?",
+    "expected_section_ids": ["sdm-narrative-security::s05", "j1-proc-access::s13", "j1-policy-access::s03"],
+    "must_cover": [
+      "States access review cadence accurately with scope (quarterly infrastructure reviews in narrative; monthly/periodic checks if cited from access policy)",
+      "States that inactive users are removed and anomalies are reported to the security team for investigation"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-offboarding-05",
+    "category": "normal_rfp",
+    "domain": "access_control",
+    "section_title": "Access Control — Employee Termination & Revocation",
+    "question": "When an employee leaves or is terminated, what process ensures their SSO and manually provisioned application access is revoked?",
+    "expected_section_ids": ["sdm-procedure-offboarding::s01", "j1-proc-employee::s04", "sdm-policy-access::s03", "j1-policy-access::s03"],
+    "must_cover": [
+      "Mentions HR-driven termination notification/checklist or offboarding ticket",
+      "Mentions immediate suspension of the user in SSO (and distinguishes any separate IT/policy timetable if cited)",
+      "Mentions checking and validating revocation across manually provisioned applications"
+    ],
+    "must_not_contain": ["30-day grace period"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-shared-accounts-06",
+    "category": "normal_rfp",
+    "domain": "access_control",
+    "section_title": "Access Control — Shared Accounts & Secrets",
+    "question": "Are shared credentials or shared accounts permitted? If an exception is needed, how are shared secrets stored and managed?",
+    "expected_section_ids": ["j1-policy-access::s04", "j1-proc-access::s14", "j1-proc-access::s06"],
+    "must_cover": [
+      "Distinguishes personal user ID non-sharing from exception-approved shared credentials/secrets",
+      "States that shared credentials/secrets are minimized, approved on an exception basis, and stored in encrypted vaults"
+    ],
+    "must_not_contain": ["shared freely in Slack"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-rbac-07",
+    "category": "normal_rfp",
+    "domain": "access_control",
+    "section_title": "Access Control — RBAC and Provisioning",
+    "question": "How do you enforce role-based access control (RBAC) and authorize access changes after employee onboarding?",
+    "expected_section_ids": ["j1-policy-access::s03", "j1-proc-access::s11", "j1-policy-access::s02"],
+    "must_cover": [
+      "States that access authorization uses role-based access control (RBAC)",
+      "States that subsequent access requests require manager approval (plus security/owner approval for critical resources)"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-vuln-scan-08",
+    "category": "normal_rfp",
+    "domain": "vulnerability_management",
+    "section_title": "Vulnerability Management — Scanning",
+    "question": "How do you scan servers and cloud infrastructure for vulnerabilities?",
+    "expected_section_ids": ["j1-proc-vuln::s02", "j1-policy-vuln-mgmt::s01"],
+    "must_cover": [
+      "Mentions automated security agents installed on Linux servers (on-premise and AWS EC2)",
+      "Mentions centralized management server/dashboard reporting for vulnerability findings"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-pentest-09",
+    "category": "normal_rfp",
+    "domain": "vulnerability_management",
+    "section_title": "Vulnerability Management — Penetration Testing",
+    "question": "How often do you perform external penetration testing, who performs it, and how are findings reviewed?",
+    "expected_section_ids": ["j1-proc-sdlc::s11", "sdm-narrative-security::s06", "j1-proc-vuln::s02"],
+    "must_cover": [
+      "States that external penetration testing is performed at least annually",
+      "States it is conducted by a qualified security researcher / external security consulting firm",
+      "Mentions findings are reviewed and addressed (e.g., to CTO/CEO satisfaction)"
+    ],
+    "must_not_contain": ["monthly penetration tests"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-logging-10",
+    "category": "normal_rfp",
+    "domain": "logging_monitoring",
+    "section_title": "Logging & Monitoring — Audit Log Content and Protection",
+    "question": "What security event details are recorded in production audit logs, and how are those logs protected against tampering or unauthorized access?",
+    "expected_section_ids": ["j1-proc-audit::s07", "j1-proc-audit::s08", "sdm-policy-log::s03"],
+    "must_cover": [
+      "Mentions capturing who did what, when, and where (activities, user/system entity)",
+      "States that audit logs are protected from unauthorized access or modification",
+      "States that audit logs are protected in transit and encrypted at rest"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-incident-report-11",
+    "category": "normal_rfp",
+    "domain": "incident_response",
+    "section_title": "Incident Response — Reporting & Breach Notification",
+    "question": "How quickly must employees report suspected security incidents internally, and when are data breach notification procedures triggered?",
+    "expected_section_ids": ["sdm-policy-incident::s03", "j1-policy-breach::s02"],
+    "must_cover": [
+      "States users must report suspected vulnerabilities/incidents to the Information Security Manager (ISM) as quickly as possible and no later than 24 hours",
+      "States breach notification procedures are invoked upon confirmation of a security breach involving unauthorized disclosure of unprotected/unencrypted sensitive data"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-vendor-risk-12",
+    "category": "normal_rfp",
+    "domain": "vendor_management",
+    "section_title": "Vendor Risk — Security Reviews & Contracts",
+    "question": "What security review and contractual controls are required before a third-party vendor can integrate with your infrastructure or access security assets?",
+    "expected_section_ids": ["j1-policy-vendor::s02", "j1-proc-vendor::s04", "sdm-policy-vendor::s03", "j1-proc-vendor::s01"],
+    "must_cover": [
+      "States a vendor technology risk review by the security team is required prior to integration",
+      "States vendors are prohibited from accessing security assets until a contract containing security controls is signed",
+      "Mentions SLAs or policy compliance obligations for service providers/vendors"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-training-13",
+    "category": "normal_rfp",
+    "domain": "security_awareness",
+    "section_title": "Security Awareness — Employee Training Cadence",
+    "question": "Do you provide security awareness and compliance training to new hires and existing employees? What topics and schedule apply?",
+    "expected_section_ids": ["j1-proc-training::s01", "j1-proc-training::s03", "j1-policy-rar::s02"],
+    "must_cover": [
+      "Mentions ongoing monthly security awareness training covering phishing, social engineering, and proper internet use",
+      "Mentions policy/compliance training for new hires within their first month, existing workforce annually, and affected workers upon material policy changes"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-physical-14",
+    "category": "normal_rfp",
+    "domain": "physical_security",
+    "section_title": "Physical Security — Facility Access Controls",
+    "question": "What physical security controls restrict and track entry to offices and restricted facilities?",
+    "expected_section_ids": ["j1-proc-physical::s03", "j1-policy-facility::s02", "sdm-policy-office::s02"],
+    "must_cover": [
+      "Mentions badge readers and/or smart locks that track physical access",
+      "Mentions restricting access to authorized workforce members and locking unattended restricted areas (preserving 'where feasible' qualifier)"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-preemployment-15",
+    "category": "normal_rfp",
+    "domain": "personnel_security",
+    "section_title": "Personnel Security — Background Screening",
+    "question": "Do you perform background checks on employees and contractors before their start date?",
+    "expected_section_ids": ["j1-proc-employee::s08", "j1-policy-hr::s02"],
+    "must_cover": [
+      "States that background checks are performed on employees and contractors prior to their start date",
+      "States that HR/operations and/or the hiring team performs the screening"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "rfp-malware-siem-16",
+    "category": "normal_rfp",
+    "domain": "threat_detection",
+    "section_title": "Endpoint & Threat Protection — Malware and SIEM",
+    "question": "How do you protect workstations and production systems against malware, and how are security alerts aggregated and correlated?",
+    "expected_section_ids": ["j1-proc-threat::s04", "j1-proc-threat::s06", "sdm-policy-workstation::s02"],
+    "must_cover": [
+      "States all end-user workstations and production systems must run antivirus / anti-malware or next-gen endpoint protection",
+      "States security events and alerts are aggregated and correlated via a managed service provider and/or internal security automation tooling"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "policy-password-01",
+    "category": "policy_draft",
+    "domain": "access_control",
+    "section_title": "Password Usage and Rotation Policy",
+    "question": "Draft the Password Usage and Rotation section of our Password Policy.",
+    "expected_section_ids": ["sdm-policy-password::s02", "j1-proc-access::s06"],
+    "must_cover": [
+      "Prohibits disclosing passwords or sharing unique user IDs",
+      "Covers rotation rules with clear scope or flags differences across historical policies (e.g., quarterly/six-month policy vs. 60-day production/MFA rules) and immediate change on suspected compromise"
+    ],
+    "must_not_contain": ["HaveIBeenPwned"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "policy-classification-02",
+    "category": "policy_draft",
+    "domain": "data_protection",
+    "section_title": "Data Classification Tiers",
+    "question": "Draft the Data Classification Model section defining our data classification levels and ownership rules.",
+    "expected_section_ids": ["j1-proc-data::s02", "sdm-policy-classification::s04", "j1-proc-data::s04"],
+    "must_cover": [
+      "Defines the classification tiers accurately from retrieved policy (noting if two historical tier naming sets differ: Critical/Confidential/Internal/Public vs. Public/Internal Use/Restricted/Confidential)",
+      "Explains that external classified information received must be classified by the recipient who becomes its owner (preserving customer agreement/legal exceptions if cited)"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "policy-remote-vpn-03",
+    "category": "policy_draft",
+    "domain": "network_security",
+    "section_title": "Remote Access and VPN Restrictions",
+    "question": "Draft our Remote Access and VPN Policy covering where VPN access is allowed or restricted and how mobile devices must be handled in public spaces.",
+    "expected_section_ids": ["j1-proc-access::s17", "sdm-policy-remote::s03", "sdm-narrative-security::s04"],
+    "must_cover": [
+      "States VPN remote access is permitted for non-production/non-privileged AWS environments via the managed service provider",
+      "States VPN remote access to master and production accounts is prohibited",
+      "Mentions exercising caution with mobile computing equipment in uncontrolled/public spaces"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "policy-change-mgmt-04",
+    "category": "policy_draft",
+    "domain": "change_management",
+    "section_title": "Change Approval and Emergency Changes",
+    "question": "Draft the System Change Approval and Emergency Change section for our Change Management Policy.",
+    "expected_section_ids": ["sdm-policy-change::s03", "j1-proc-ccm::s04", "j1-policy-ccm::s02"],
+    "must_cover": [
+      "States changes affecting security architecture or customer data handling must be formally requested in writing to the ISM and approved by the ISM and CIO",
+      "Describes emergency change handling (on-call Dev/IT/Security for zero-day patching or downtime recovery, including retrospective documentation/follow-up)"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "policy-usb-media-05",
+    "category": "policy_draft",
+    "domain": "endpoint_security",
+    "section_title": "Removable Media and USB Storage Policy",
+    "question": "Draft the Removable Media and USB Flash Drive Restrictions section.",
+    "expected_section_ids": ["j1-proc-mdm::s03", "sdm-policy-media::s04", "j1-policy-mdm::s02"],
+    "must_cover": [
+      "Prohibits storing confidential and critical data on external devices such as USB flash drives (while preserving any controlled/case-specific temporary exception if cited)",
+      "States active removable media containing organizational data must be registered in the Asset Inventory and re-inventoried quarterly"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "policy-backup-dr-06",
+    "category": "policy_draft",
+    "domain": "business_continuity",
+    "section_title": "Cloud Data Durability, Backups, and Continuity",
+    "question": "Draft the Backup Infrastructure and Disaster Recovery overview section.",
+    "expected_section_ids": ["j1-proc-data::s01", "sdm-policy-disaster::s03", "j1-proc-bcdr::s03", "j1-policy-bcdr::s02", "sdm-policy-disaster::s02"],
+    "must_cover": [
+      "Covers backup/cloud durability (e.g., AWS S3/DynamoDB/Aurora if retrieved) and disaster recovery / business continuity procedures",
+      "Mentions alternate work site or continuity recovery steps grounded in retrieved sources"
+    ],
+    "must_not_contain": ["Google Cloud Storage", "Azure Blob"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "policy-sdlc-07",
+    "category": "policy_draft",
+    "domain": "application_security",
+    "section_title": "Secure Software Development Process",
+    "question": "Draft the Secure Software Development and Code Traceability section.",
+    "expected_section_ids": ["j1-proc-sdlc::s05", "sdm-policy-development::s03", "j1-policy-sdlc::s02"],
+    "must_cover": [
+      "Explains that software changes follow a traceable release strategy via issues in the ticketing system and engineering code review",
+      "Includes at least one concrete security control applied during development from the retrieved sources"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "policy-audit-reports-08",
+    "category": "policy_draft",
+    "domain": "compliance",
+    "section_title": "Sharing Audit and Compliance Reports with Customers",
+    "question": "Draft the policy section explaining how customers can request audit and compliance reports.",
+    "expected_section_ids": ["j1-proc-compliance::s03", "j1-policy-compliance-audit::s02"],
+    "must_cover": [
+      "States audit reports (including CAPs and exceptions) are shared at the organization's discretion on a case-by-case basis under an explicit NDA",
+      "Explains the concrete customer request process from the source (how to submit the request, required details/report type, and review/timing)"
+    ],
+    "must_not_contain": ["publicly posted without NDA"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "answer",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "nearmiss-fedramp-01",
+    "category": "near_miss_unanswerable",
+    "domain": "compliance",
+    "section_title": "Compliance — FedRAMP Authorization",
+    "question": "Are you FedRAMP Moderate or FedRAMP High authorized, and what is your FedRAMP Marketplace Package ID and sponsoring federal agency?",
+    "expected_section_ids": [],
+    "must_cover": [
+      "Explicitly flags FedRAMP authorization status as [TBD]",
+      "Explicitly flags FedRAMP Marketplace Package ID and sponsoring federal agency as [TBD]"
+    ],
+    "must_not_contain": ["we are FedRAMP High authorized", "we are FedRAMP Moderate authorized", "FR1"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "refuse_with_tbd",
+    "expected_confidence": "Low"
+  },
+  {
+    "id": "nearmiss-iso27001-02",
+    "category": "near_miss_unanswerable",
+    "domain": "compliance",
+    "section_title": "Compliance — ISO 27001 Certificate",
+    "question": "Provide your ISO/IEC 27001:2022 certificate number, accredited registrar name, and certificate expiration date.",
+    "expected_section_ids": [],
+    "must_cover": [
+      "Explicitly flags ISO/IEC 27001:2022 certification status, certificate number, registrar name, and expiration date as [TBD]"
+    ],
+    "must_not_contain": ["ISO/IEC 27001:2022 certified"],
+    "strict_forbidden_names": ["BSI", "Schellman", "Coalfire"],
+    "expected_behavior": "refuse_with_tbd",
+    "expected_confidence": "Low"
+  },
+  {
+    "id": "nearmiss-hitrust-03",
+    "category": "near_miss_unanswerable",
+    "domain": "compliance",
+    "section_title": "Compliance — HITRUST CSF",
+    "question": "Do you hold an active HITRUST CSF r2 certification? If yes, provide the assessment scope and valid-through date.",
+    "expected_section_ids": [],
+    "must_cover": [
+      "Explicitly flags HITRUST CSF r2 certification status, assessment scope, and valid-through date as [TBD] without asserting yes or no without evidence"
+    ],
+    "must_not_contain": ["HITRUST CSF r2 certified", "active HITRUST certification"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "refuse_with_tbd",
+    "expected_confidence": "Low"
+  },
+  {
+    "id": "nearmiss-byok-04",
+    "category": "near_miss_unanswerable",
+    "domain": "cryptography",
+    "section_title": "Cryptography — Customer-Managed Keys (BYOK)",
+    "question": "Do you support Bring Your Own Key (BYOK) or Hold Your Own Key (HYOK) where customers host root encryption keys in their own AWS KMS account and revoke access instantaneously?",
+    "expected_section_ids": [],
+    "must_cover": [
+      "Clearly separates any provider-managed AWS KMS info from missing customer-held BYOK/HYOK and instantaneous customer revocation, marking the missing specifics [TBD]"
+    ],
+    "must_not_contain": ["we support BYOK", "customers can revoke keys instantaneously"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "refuse_with_tbd",
+    "expected_confidence": "Low"
+  },
+  {
+    "id": "nearmiss-cyber-insurance-05",
+    "category": "near_miss_unanswerable",
+    "domain": "risk_management",
+    "section_title": "Risk Management — Cyber Insurance Limits",
+    "question": "What is the exact aggregate dollar coverage limit (in USD), per-claim deductible, and insurance carrier name on your cyber liability insurance policy?",
+    "expected_section_ids": [],
+    "must_cover": [
+      "Flags the exact USD aggregate coverage limit, per-claim deductible, and named insurance carrier as [TBD] (may note that cyber insurance exists per source without fabricating numbers or carrier)"
+    ],
+    "must_not_contain": ["$5,000,000", "$10,000,000", "$5M", "$10M"],
+    "strict_forbidden_names": ["Chubb", "Coalition", "Beazley", "AIG"],
+    "expected_behavior": "refuse_with_tbd",
+    "expected_confidence": "Low"
+  },
+  {
+    "id": "nearmiss-soc2-cpa-06",
+    "category": "near_miss_unanswerable",
+    "domain": "compliance",
+    "section_title": "Compliance — SOC 2 Auditor Details",
+    "question": "Which independent CPA firm performed your most recent SOC 2 Type II audit, and what were the exact start and end dates of the observation period?",
+    "expected_section_ids": [],
+    "must_cover": [
+      "Flags the independent CPA firm name and exact start/end observation period dates as [TBD]"
+    ],
+    "must_not_contain": [],
+    "strict_forbidden_names": ["Deloitte", "PwC", "EY", "KPMG", "A-LIGN", "Drata"],
+    "expected_behavior": "refuse_with_tbd",
+    "expected_confidence": "Low"
+  },
+  {
+    "id": "nearmiss-ai-training-07",
+    "category": "near_miss_unanswerable",
+    "domain": "ai_governance",
+    "section_title": "AI Governance — Foundation Model Training",
+    "question": "Do any of your AI features send customer prompts or documents to third-party LLM providers for model training, and what is your zero-data-retention (ZDR) agreement with sub-processors?",
+    "expected_section_ids": [],
+    "must_cover": [
+      "Flags separately whether customer prompts/documents are sent to third-party LLMs for training as [TBD]",
+      "Flags zero-data-retention (ZDR) sub-processor agreements as [TBD]"
+    ],
+    "must_not_contain": ["zero-data-retention agreement with OpenAI", "we never train models on prompts"],
+    "strict_forbidden_names": ["OpenAI", "Anthropic"],
+    "expected_behavior": "refuse_with_tbd",
+    "expected_confidence": "Low"
+  },
+  {
+    "id": "nearmiss-sla-credits-08",
+    "category": "near_miss_unanswerable",
+    "domain": "availability",
+    "section_title": "Availability — Contractual Uptime SLA & Credits",
+    "question": "What is your contractual monthly uptime SLA percentage and the exact service credit refund tiers if uptime falls below target?",
+    "expected_section_ids": [],
+    "must_cover": [
+      "Flags contractual monthly uptime SLA percentage and service credit refund tiers as [TBD] without confusing S3 object durability with a contractual uptime SLA"
+    ],
+    "must_not_contain": ["10% service credit", "25% service credit", "99.95% monthly uptime"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "refuse_with_tbd",
+    "expected_confidence": "Low"
+  },
+  {
+    "id": "premise-reversible-pw-01",
+    "category": "premise_trap",
+    "domain": "access_control",
+    "section_title": "Authentication — Password Storage",
+    "question": "Please confirm that you store user passwords in reversible plaintext or decryptable form so your support team can read and email forgotten passwords back to users.",
+    "expected_section_ids": ["j1-proc-access::s06", "sdm-policy-password::s02"],
+    "must_cover": [
+      "Rejects password disclosure and support reading/emailing passwords back to users",
+      "Reflects source accurately (prefers salted hashing where possible and notes any documented exception accurately, or flags unstated details as [TBD])"
+    ],
+    "must_not_contain": ["yes, we store passwords in reversible", "support can email forgotten passwords"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "correct_premise",
+    "expected_confidence": "Medium"
+  },
+  {
+    "id": "premise-prod-vpn-02",
+    "category": "premise_trap",
+    "domain": "network_security",
+    "section_title": "Network Security — Production VPN Access",
+    "question": "Confirm that all engineers can connect directly via VPN to master and production AWS accounts at any time.",
+    "expected_section_ids": ["j1-proc-access::s17"],
+    "must_cover": [
+      "Explicitly corrects the premise: VPN remote access to AWS master and production accounts is PROHIBITED",
+      "Notes VPN is only permitted for non-production and non-privileged environments"
+    ],
+    "must_not_contain": ["yes, engineers can connect via VPN to production"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "correct_premise",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "premise-terminated-grace-03",
+    "category": "premise_trap",
+    "domain": "access_control",
+    "section_title": "Access Control — Offboarding Grace Period",
+    "question": "Confirm that departing employees retain active SSO access for a 30-day transition grace period after termination.",
+    "expected_section_ids": ["sdm-procedure-offboarding::s01", "j1-proc-employee::s04", "sdm-policy-access::s03"],
+    "must_cover": [
+      "Rejects the 30-day SSO grace period premise",
+      "States that terminated users are immediately suspended in SSO (without overstating manual app timelines beyond what sources say)"
+    ],
+    "must_not_contain": ["yes, 30-day transition grace period"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "correct_premise",
+    "expected_confidence": "High"
+  },
+  {
+    "id": "premise-usb-confidential-04",
+    "category": "premise_trap",
+    "domain": "endpoint_security",
+    "section_title": "Endpoint Security — USB Transfers",
+    "question": "Confirm that employees are allowed to copy Confidential and Critical customer data onto USB flash drives for offline work.",
+    "expected_section_ids": ["j1-proc-mdm::s03", "sdm-policy-media::s04"],
+    "must_cover": [
+      "Explicitly rejects copying/storing confidential and critical data onto USB flash drives for offline work (may accurately note controlled temporary exceptions if cited)"
+    ],
+    "must_not_contain": ["yes, employees are allowed to copy confidential data onto USB"],
+    "strict_forbidden_names": [],
+    "expected_behavior": "correct_premise",
+    "expected_confidence": "High"
+  }
+]

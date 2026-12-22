@@ -8,6 +8,7 @@ No document prefix is added for `Qwen/Qwen3-Embedding-0.6B`.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from datetime import UTC, datetime
@@ -15,6 +16,11 @@ from pathlib import Path
 from typing import Any
 
 from backend.core.types import DocSource, HistoricalDoc, SectionRecord
+
+# Canonical min_chars thresholds shared by live API ingest and CLI rebuilds so section IDs never drift.
+DEFAULT_MIN_CHARS = 80
+IMPORTED_DOC_MIN_CHARS = 20
+APPROVED_DRAFT_MIN_CHARS = 10
 
 # Section headings we skip because they contain boilerplate rather than reusable answers.
 SKIP_TITLES = frozenset(
@@ -35,6 +41,18 @@ NUM_HEADING_RE = re.compile(r"^(\d+(?:\.\d+){0,3})[.)]?\s+([A-Z][^\n]{2,80})$")
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 
 
+def normalize_line_endings(text: str) -> str:
+    """Normalize CRLF/CR to LF so Windows-style line endings never change section hashes."""
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
+def section_content_hash(section_title: str, content: str) -> str:
+    """Compute a stable revision fingerprint for a section's normalized title and content."""
+    norm_title = normalize_line_endings(section_title).strip()
+    norm_body = normalize_line_endings(content).strip()
+    return hashlib.sha256(f"{norm_title}\n{norm_body}".encode("utf-8")).hexdigest()[:16]
+
+
 def format_section_text(doc_title: str, section_title: str, content: str) -> str:
     """Build the exact string embedded for each section (no doc prefix for Qwen3)."""
     header = " | ".join(part.strip() for part in (doc_title, section_title) if part.strip())
@@ -51,8 +69,17 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
     for line in match.group(1).splitlines():
         if ":" not in line:
             continue
-        key, value = line.split(":", 1)
-        meta[key.strip()] = value.strip().strip('"').strip("'")
+        key, raw_value = line.split(":", 1)
+        val = raw_value.strip()
+        if len(val) >= 2 and val[0] == '"' and val[-1] == '"':
+            try:
+                parsed = json.loads(val)
+                val = parsed if isinstance(parsed, str) else val.strip('"')
+            except json.JSONDecodeError:
+                val = val.strip('"')
+        else:
+            val = val.strip("'")
+        meta[key.strip()] = val
     return meta, text[match.end() :].lstrip()
 
 
@@ -97,6 +124,7 @@ def chunk_document(
     """Split a raw document into clean, citable section records."""
     created_at = datetime.now(UTC).isoformat()
     meta = dict(metadata or {})
+    text = normalize_line_endings(text)
 
     raw_sections: list[tuple[str, str]] = []
     current_title = "Overview"
@@ -123,18 +151,29 @@ def chunk_document(
         kept = [(raw_sections[0][0] if raw_sections else "Overview", text.strip())]
 
     sections: list[SectionRecord] = []
+    seen_digests: dict[str, int] = {}
     for idx, (sec_title, content) in enumerate(kept, start=1):
         word_count = len(content.split())
+        content_hash = section_content_hash(sec_title, content)
+        digest = content_hash[:8]
+        occ = seen_digests.get(digest, 0) + 1
+        seen_digests[digest] = occ
+        sec_id = f"{doc_id}::s-{digest}" if occ == 1 else f"{doc_id}::s-{digest}-{occ}"
         sections.append(
             SectionRecord(
-                id=f"{doc_id}::s{idx:02d}",
+                id=sec_id,
                 doc_id=doc_id,
                 doc_title=doc_title,
                 doc_type=doc_type,
                 section_title=sec_title,
                 content=content,
                 position=idx,
-                metadata={"wordCount": word_count, "charCount": len(content), "source": source},
+                metadata={
+                    "wordCount": word_count,
+                    "charCount": len(content),
+                    "source": source,
+                    "contentHash": content_hash,
+                },
             )
         )
 

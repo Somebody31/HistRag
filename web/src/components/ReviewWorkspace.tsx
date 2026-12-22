@@ -72,10 +72,9 @@ export function ReviewWorkspace({
     }
     setDraftText(activeSection.draft);
     setGuidance(activeSection.guidance ?? "");
-    const initialIds =
-      activeSection.selected_source_ids.length > 0
-        ? activeSection.selected_source_ids
-        : activeSection.sources.map((s) => s.section_id);
+    const initialIds = Array.isArray(activeSection.selected_source_ids)
+      ? activeSection.selected_source_ids
+      : activeSection.sources.map((s) => s.section_id);
     setSelectedSourceIds(initialIds);
     setHighlightedCitationId(null);
     setEditorMode(activeSection.draft.trim() ? "preview" : "edit");
