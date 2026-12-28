@@ -20,25 +20,34 @@ Teams responding to RFPs, security questionnaires, compliance narratives, and pr
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
   subgraph Ingest["1. Ingestion (Rebuildable)"]
-    S["Source Files\ndata/corpus.json\nstorage/docs/\nstorage/approved/"] --> P["parse.py\nPDF / DOCX / MD / TXT"]
-    P --> C["chunk.py\nSection-level chunks + hashes"]
-    C --> E["embed.py\nQwen3-Embedding-0.6B"]
-    E --> DB[("storage/index.db\nSQLite + float32 BLOBs")]
+    direction TD
+    S["Source Files\ndata/corpus.json · storage/docs/ · storage/approved/"]
+    P["parse.py — Extract PDF / DOCX / MD / TXT"]
+    C["chunk.py — Section-level chunks + content hashes"]
+    E["embed.py — Qwen3-Embedding-0.6B (local float32)"]
+    DB[("storage/index.db\nSQLite + float32 BLOBs")]
+    S --> P --> C --> E --> DB
   end
 
   subgraph Pipeline["2. Retrieve, Draft & Verify"]
-    Q["Target Project / RFP\nQuestions & Headings"] --> R["retrieve.py\nDense cosine (raw scores)"]
+    direction TD
+    Q["Target Project / RFP Questions"]
+    R["retrieve.py — Dense cosine (raw unnormalized scores)"]
+    PR["privacy.py — Prior-client identifier redaction"]
+    G["generate.py — DeepSeek draft + independent verify_claims"]
+    CF["confidence.py — 0.30*R + 0.30*G + 0.40*V + hard caps"]
+    Q --> R
     DB --> R
-    R --> PR["privacy.py\nPrior-client redaction"]
-    PR --> G["generate.py\nDeepSeek draft + verify_claims"]
-    G --> CF["confidence.py\n0.30*R + 0.30*G + 0.40*V + caps"]
+    R --> PR --> G --> CF
   end
 
   subgraph Review["3. HITL Review & Export"]
-    CF --> UI["React Review UI / CLI\nEdit, Approve, Regenerate"]
-    UI --> EX["export.py\nMarkdown / DOCX + Appendix"]
+    direction TD
+    UI["React Review UI / CLI — Edit, Approve, Regenerate"]
+    EX["export.py — Markdown / DOCX + Citations Appendix"]
+    CF --> UI --> EX
     UI -.->|"Save approved draft"| S
   end
 ```
