@@ -13,7 +13,7 @@ from sentence_transformers import SentenceTransformer
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCH_DIR = Path(__file__).resolve().parents[1]
-OUT_PATH = BENCH_DIR / "results-gemma2-cuda.json"
+OUT_PATH = BENCH_DIR / "results" / "results-gemma2-cuda.json"
 
 
 def metrics_for_ranking(ranked_ids, expected_ids):

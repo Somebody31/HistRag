@@ -9,8 +9,7 @@
     "bench": "tsx run-benchmark.ts"
   },
   "dependencies": {
-    "@huggingface/transformers": "^4.3.2",
-    "minisearch": "^7.1.2"
+    "@huggingface/transformers": "^4.3.2"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",

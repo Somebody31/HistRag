@@ -5,7 +5,7 @@ Official PyTorch CUDA benchmark on GTX 1660 SUPER (TU116 sm_75, 6 GiB VRAM) for:
   2. microsoft/harrier-oss-v1-0.6b (official MIT weights, 1024d, last_token)
 
 Uses float32 (verified faster than fp16 on TU116/cu132) after a quick sanity warmup.
-Saves benchmarks/results-jina-harrier-cuda.json (dense + hybrid 0.7/0.3 and 0.8/0.2).
+Saves benchmarks/results/results-jina-harrier-cuda.json (dense + hybrid 0.7/0.3 and 0.8/0.2).
 """
 import gc
 import json
@@ -19,7 +19,7 @@ from sentence_transformers import SentenceTransformer
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCH_DIR = Path(__file__).resolve().parents[1]
-OUT_PATH = BENCH_DIR / "results-jina-harrier-cuda.json"
+OUT_PATH = BENCH_DIR / "results" / "results-jina-harrier-cuda.json"
 
 STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "but", "by", "for", "if", "in",

@@ -23,3 +23,8 @@ tests/evals/.cache/
 
 # OS noise
 .DS_Store
+
+# Generated inspection index and local evaluation reports
+/data/raw/corpus_index.txt
+/tests/evals/reports/latest.json
+/tests/evals/reports/latest.md

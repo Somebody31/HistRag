@@ -1,7 +1,7 @@
 """
 Runs Qwen/Qwen3-Reranker-0.6B (fp32, Apache-2.0) on GTX 1660 SUPER CUDA
 using logits_to_keep=1 so full-vocab logits are ONLY computed on the last token
-(saves ~1.45 GB VRAM!) and merges cleanly into benchmarks/results-rerank.json.
+(saves ~1.45 GB VRAM!) and merges cleanly into benchmarks/results/results-rerank.json.
 """
 import json
 import math
@@ -14,8 +14,8 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 ROOT = Path(__file__).resolve().parents[2]
 BENCH_DIR = Path(__file__).resolve().parents[1]
 CORPUS_PATH = ROOT / "data" / "corpus.json"
-CAND_PATH = BENCH_DIR / "top20-candidates.json"
-OUT_PATH = BENCH_DIR / "results-rerank.json"
+CAND_PATH = BENCH_DIR / "results" / "top20-candidates.json"
+OUT_PATH = BENCH_DIR / "results" / "results-rerank.json"
 
 
 def p(*args, **kwargs):
@@ -94,7 +94,7 @@ def main():
     ])
     p(f"Sanity scores: AES={sc[0]:.4f} Seattle={sc[1]:.4f}")
 
-    # Load existing results-rerank.json and append cleanly
+    # Load existing results/results-rerank.json and append cleanly
     bundle = json.loads(OUT_PATH.read_text(encoding="utf-8"))
     bundle["results"] = [r for r in bundle["results"] if r["modelId"] != model_id]
     bundle["errors"] = [e for e in bundle.get("errors", []) if e.get("model") != "Qwen3-Reranker-0.6B"]

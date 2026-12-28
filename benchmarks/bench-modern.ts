@@ -391,7 +391,7 @@ async function main() {
     }
   }
 
-  const outPath = path.resolve(import.meta.dirname, "results-modern.json");
+  const outPath = path.resolve(import.meta.dirname, "results/results-modern-onnx.json");
   fs.writeFileSync(
     outPath,
     JSON.stringify(

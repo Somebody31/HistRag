@@ -6,7 +6,7 @@ import { getLlama } from "node-llama-cpp";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
 const GGUF_DIR = path.resolve(__dirname, "../.cache/gguf");
-const OUT_PATH = path.resolve(__dirname, "../results-gguf-smaller.json");
+const OUT_PATH = path.resolve(__dirname, "../results/results-gguf-smaller.json");
 
 const SPECS = [
   {

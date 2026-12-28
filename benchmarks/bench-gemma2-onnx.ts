@@ -19,7 +19,7 @@ import { bytesToMB, formatPct, modelCachePath, round2, round4 } from "./utils.js
 const CACHE_DIR = path.resolve(import.meta.dirname, ".cache/hf");
 env.cacheDir = CACHE_DIR;
 const MODEL_ID = "onnx-community/embeddinggemma-2-ONNX";
-const OUT_PATH = path.resolve(import.meta.dirname, "results-gemma2-onnx.json");
+const OUT_PATH = path.resolve(import.meta.dirname, "results/results-gemma2-onnx.json");
 
 interface EvalPair {
   id: string;

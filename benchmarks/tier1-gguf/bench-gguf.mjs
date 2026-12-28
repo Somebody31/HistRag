@@ -6,7 +6,7 @@ import { getLlama } from "node-llama-cpp";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
 const MODEL_PATH = path.resolve(__dirname, "../.cache/gguf/Qwen3-Embedding-4B-Q4_K_M.gguf");
-const OUT_PATH = path.resolve(__dirname, "../results-tier1-gguf.json");
+const OUT_PATH = path.resolve(__dirname, "../results/results-tier1-gguf.json");
 
 const STOPWORDS = new Set([
   "a", "an", "and", "are", "as", "at", "be", "but", "by", "for", "if", "in",

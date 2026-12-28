@@ -301,7 +301,7 @@ async function main() {
     }
   }
 
-  const outPath = path.resolve(import.meta.dirname, "results-modern-extra.json");
+  const outPath = path.resolve(import.meta.dirname, "results/results-modern-extra.json");
   fs.writeFileSync(outPath, JSON.stringify({ runDate: new Date().toISOString(), nodeVersion: process.version, results, skipped, perQueryOutputs }, null, 2), "utf8");
   console.log(`\nSaved ${outPath}`);
 }

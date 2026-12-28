@@ -1,37 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 
-/**
- * Recursively computes total byte size of a directory (returns 0 if missing).
- */
-export function dirSizeBytes(dirPath: string): number {
-  if (!fs.existsSync(dirPath)) return 0;
-  let total = 0;
-  const stack = [dirPath];
-  while (stack.length > 0) {
-    const current = stack.pop()!;
-    let entries: fs.Dirent[];
-    try {
-      entries = fs.readdirSync(current, { withFileTypes: true });
-    } catch {
-      continue;
-    }
-    for (const entry of entries) {
-      const full = path.join(current, entry.name);
-      if (entry.isDirectory()) {
-        stack.push(full);
-      } else if (entry.isFile()) {
-        try {
-          total += fs.statSync(full).size;
-        } catch {
-          // ignore transient files
-        }
-      }
-    }
-  }
-  return total;
-}
-
 export function bytesToMB(bytes: number): number {
   return Math.round((bytes / (1024 * 1024)) * 100) / 100;
 }

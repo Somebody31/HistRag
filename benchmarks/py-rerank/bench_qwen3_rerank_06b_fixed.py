@@ -20,8 +20,8 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 ROOT = Path(__file__).resolve().parents[2]
 BENCH_DIR = Path(__file__).resolve().parents[1]
 CORPUS_PATH = ROOT / "data" / "corpus.json"
-CAND_PATH = BENCH_DIR / "top20-candidates.json"
-OUT_PATH = BENCH_DIR / "results-qwen3-reranker-06b-fixed.json"
+CAND_PATH = BENCH_DIR / "results" / "top20-candidates.json"
+OUT_PATH = BENCH_DIR / "results" / "results-qwen3-reranker-06b-fixed.json"
 
 CUSTOM_TASK = (
     "Given a target compliance/security policy section to draft or an RFP security "

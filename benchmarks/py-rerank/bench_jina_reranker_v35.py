@@ -18,8 +18,8 @@ from transformers import AutoModel
 ROOT = Path(__file__).resolve().parents[2]
 BENCH_DIR = Path(__file__).resolve().parents[1]
 CORPUS_PATH = ROOT / "data" / "corpus.json"
-CAND_PATH = BENCH_DIR / "top20-candidates.json"
-OUT_PATH = BENCH_DIR / "results-jina-reranker-v35.json"
+CAND_PATH = BENCH_DIR / "results" / "top20-candidates.json"
+OUT_PATH = BENCH_DIR / "results" / "results-jina-reranker-v35.json"
 
 
 def p(*args, **kwargs):

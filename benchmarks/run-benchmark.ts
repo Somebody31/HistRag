@@ -343,7 +343,7 @@ function buildMarkdownReport(data: {
 
 Run date: ${data.runDate}  
 Runtime: Node \`${data.nodeVersion}\`, \`@huggingface/transformers\` v4.3.2 (local ONNX on CPU — zero Docker, zero external vector DB)  
-Raw machine-readable outputs: [\`results.json\`](./results.json)
+Raw machine-readable outputs: [\`results.json\`](./results/results.json)
 
 ## Dataset Summary
 - **Historical corpus:** ${data.corpusStats.sections} sections across ${data.corpusStats.documents} documents (${docTypeLines})
@@ -953,7 +953,7 @@ async function main() {
     perQueryOutputs,
   };
 
-  const resultsJsonPath = path.resolve(import.meta.dirname, "results.json");
+  const resultsJsonPath = path.resolve(import.meta.dirname, "results/results.json");
   fs.writeFileSync(resultsJsonPath, JSON.stringify(payload, null, 2), "utf8");
 
   const reportMd = buildMarkdownReport({

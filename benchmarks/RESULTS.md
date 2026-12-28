@@ -1,8 +1,10 @@
 # HistRag Retrieval Benchmark Results
 
+> The current application uses Qwen3 dense retrieval. Earlier recommendations below record the experiments in order. The standalone `bench-modern.ts` run writes `results/results-modern-onnx.json`. The merge script writes `results/results-modern.json` using the recorded ONNX rows in its source.
+
 Run date: 2026-12-19T03:02:31.499Z  
 Runtime: Node `v26.15.0`, `@huggingface/transformers` v4.3.2 (local ONNX on CPU — zero Docker, zero external vector DB)  
-Raw machine-readable outputs: [`results.json`](./results.json)
+Raw machine-readable outputs: [`results.json`](./results/results.json)
 
 ## Dataset Summary
 - **Historical corpus:** 301 sections across 83 documents (security_policy (125), security_procedure (143), compliance_narrative (33))
@@ -121,14 +123,14 @@ When a section is split into multiple overlapping chunks, retrieval scores are r
 - Okapi BM25 uses `k1 = 1.5`, `b = 0.75`, Lucene non-negative IDF, lowercase alphanumeric tokenization with English stopwords removed, summing over unique query terms.
 - Reranking uses `Xenova/ms-marco-MiniLM-L-6-v2` over the top 20 candidates produced by Hybrid RRF (1:1).
 - Latency excludes initial model download/load time and warms up 1 dummy query first.
-- All code is self-contained inside `benchmarks/` so `@verifier` can independently re-run `npm run bench`.
+- From the repository root, `npm --prefix benchmarks run bench` reads `data/corpus.json` and `data/eval_pairs.json`. Run in a disposable copy because it rewrites this report and `results/results.json`.
 
 ---
 
 ## 5. Top-Down Modern Model Ladder (2025–2026 Models, Largest Fitting → Smallest)
 
 Hardware: **NVIDIA GeForce GTX 1660 SUPER (6 GiB VRAM total, ~5.1–5.56 GiB free, Turing TU116 sm_75, no Tensor Cores)**, 12-core Intel i5-10400F CPU, 15 GiB RAM.  
-Unified raw outputs: [`results-modern.json`](./results-modern.json) (plus [`results-tier1-gguf.json`](./results-tier1-gguf.json), [`results-gguf-extra.json`](./results-gguf-extra.json), [`results-gguf-smaller.json`](./results-gguf-smaller.json), [`results-gemma2-gguf.json`](./results-gemma2-gguf.json), [`results-gemma2-cuda.json`](./results-gemma2-cuda.json)).
+Unified raw outputs: [`results-modern.json`](./results/results-modern.json) (plus [`results-tier1-gguf.json`](./results/results-tier1-gguf.json), [`results-gguf-extra.json`](./results/results-gguf-extra.json), [`results-gguf-smaller.json`](./results/results-gguf-smaller.json), [`results-gemma2-gguf.json`](./results/results-gemma2-gguf.json), [`results-gemma2-cuda.json`](./results/results-gemma2-cuda.json)).
 
 > **Key Answers on Requested Models:**
 > - **No official `Qwen3-Embedding-0.8B` exists** — official sizes are `0.6B`, `4B`, `8B` (plus `Qwen3-VL-Embedding-2B`/`8B`). `Qwen3-Embedding-4B` (`Q4_K_M`, 2.38 GB) is the largest official Qwen3 embedding model that fits safely inside 6 GiB VRAM with compute headroom (`4.45 / 6.70 GB` used via Vulkan).
@@ -167,7 +169,7 @@ Unified raw outputs: [`results-modern.json`](./results-modern.json) (plus [`resu
 
 *\*Conversion & license caveats:*
 - `mradermacher/harrier-oss-v1-0.6b-GGUF` scored near-random (`0.058` NDCG@5) — confirmed broken third-party GGUF export! Official `microsoft/harrier-oss-v1-0.6b` (PyTorch CUDA `fp32`, MIT) scored **`0.693` dense / `0.711` hybrid (0.8/0.2)**.
-- `†` `jinaai/jina-embeddings-v5-text-small-retrieval` (pre-merged official retrieval weights of `jinaai/jina-embeddings-v5-text-small`, `Query: ` / `Document: ` prompts, `max_seq_len=1024`) uses **`CC-BY-NC-4.0` (non-commercial!)**. Raw outputs saved in [`results-jina-harrier-cuda.json`](./results-jina-harrier-cuda.json).
+- `†` `jinaai/jina-embeddings-v5-text-small-retrieval` (pre-merged official retrieval weights of `jinaai/jina-embeddings-v5-text-small`, `Query: ` / `Document: ` prompts, `max_seq_len=1024`) uses **`CC-BY-NC-4.0` (non-commercial!)**. Raw outputs saved in [`results-jina-harrier-cuda.json`](./results/results-jina-harrier-cuda.json).
 - `ggml-org/embeddinggemma-300M-GGUF` scored `0.103` NDCG@5 lower (`0.625`) than `onnx-community/embeddinggemma-300m-ONNX` (`0.728`) — likely pooling/dense-projection difference in the GGUF export.
 - Redundant CPU-heavy ONNX runs (`Qwen3-Embedding-0.6B-ONNX`, `embeddinggemma-2-ONNX`) were canceled per user CPU-usage request once GPU/official CUDA results were measured.
 
@@ -181,11 +183,11 @@ For the tiny 33M `bge-small-en-v1.5 (q8)`, adding BM25 jumped NDCG@5 from **`0.6
 
 ## 6. Modern GPU Reranker Benchmark (Python CUDA on GTX 1660 SUPER)
 
-Both top TypeScript embedders achieved **100.0% Hit@20** (`top20-candidates.json`):
+Both top TypeScript embedders achieved **100.0% Hit@20** ([`top20-candidates.json`](./results/top20-candidates.json)):
 - `Qwen3-Embedding-0.6B (Q8_0)` top-20 ceiling: **Recall@20 = 91.3%, Hit@20 = 100.0%**
 - `Octen-Embedding-4B (Q4_K_M)` top-20 ceiling: **Recall@20 = 94.3%, Hit@20 = 100.0%**
 
-Raw outputs: [`results-rerank.json`](./results-rerank.json).
+Raw outputs: [`results-rerank.json`](./results/results-rerank.json).
 
 > **Hardware Finding (Turing TU116 / `sm_75`):** The GTX 1660 SUPER has **no Tensor Cores**. Under PyTorch `2.16.0+cu132`, `fp16` GEMMs hit a slow fallback (`0.56 TFLOPS` fp16 vs `1.36 TFLOPS` fp32), making `bge-reranker-v2-m3` **7.1× faster in `fp32`** (`1.75 s` vs `12.5 s` per 20-pair test). Both Python rerankers below ran in `fp32`.
 
@@ -207,8 +209,8 @@ Raw outputs: [`results-rerank.json`](./results-rerank.json).
 ### 6b. Follow-Up Reranker Tests (No 512-Token Cutoff, Custom Instruction, RRF Fusion)
 
 Tested in `fp32` on GTX 1660 SUPER CUDA following `#48`, `#50`, and `#51`:
-- **`jinaai/jina-reranker-v3.5`** (`CC-BY-NC-4.0`, non-commercial; native LBNL listwise, `max_doc_length=8192` — **0 truncated pairs**). Raw outputs: [`results-jina-reranker-v35.json`](./results-jina-reranker-v35.json).
-- **`Qwen/Qwen3-Reranker-0.6B` (fixed)** (Apache-2.0; `max_length=1536` — only **22/1000** pairs truncated — plus custom HistRag operational-clause instruction; all 20 scores & ranks saved). Raw outputs: [`results-qwen3-reranker-06b-fixed.json`](./results-qwen3-reranker-06b-fixed.json).
+- **`jinaai/jina-reranker-v3.5`** (`CC-BY-NC-4.0`, non-commercial; native LBNL listwise, `max_doc_length=8192` — **0 truncated pairs**). Raw outputs: [`results-jina-reranker-v35.json`](./results/results-jina-reranker-v35.json).
+- **`Qwen/Qwen3-Reranker-0.6B` (fixed)** (Apache-2.0; `max_length=1536` — only **22/1000** pairs truncated — plus custom HistRag operational-clause instruction; all 20 scores & ranks saved). Raw outputs: [`results-qwen3-reranker-06b-fixed.json`](./results/results-qwen3-reranker-06b-fixed.json).
 
 | Strategy | R@1 | R@3 | R@5 | Hit@1 | Hit@5 | MRR@5 | NDCG@5 | Rerank Latency | Peak VRAM | vs. Base NDCG@5 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

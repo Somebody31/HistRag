@@ -168,7 +168,7 @@ We replaced our early Slice 2 eval script with a full **production test gate** b
   - **Real Messy Fixtures:** A `.docx` with tables, a multi-page `.pdf` with repeated headers/footers and real dates/retention windows, and a messy multi-line pasted RFP `.txt`.
   - **3 Production Input Modes:** Tests retrieval across CLI bare questions, real FastAPI web-paste titles, and template headings at `top_k=5`.
 
-### Latest Full-Suite Report Card (`29/30` Tests Passing)
+### Historical Full-Suite Report Card (`29/30` Tests Passing)
 
 | Area | Metric | Score |
 | --- | --- | ---: |
@@ -217,6 +217,6 @@ uv run pytest tests/evals/
 ## Want to Explore Deeper?
 - Project overview & 1-page file map: [`../PROJECT_MAP.md`](../PROJECT_MAP.md)
 - Technical blueprint & architecture: [`ARCHITECTURE.md`](./ARCHITECTURE.md)
-- Production eval suite guide & latest report: [`../tests/evals/README.md`](../tests/evals/README.md) & [`../tests/evals/reports/latest.md`](../tests/evals/reports/latest.md)
+- [Production evaluation guide](../tests/evals/README.md). Each run writes a local report to `tests/evals/reports/latest.md` for the selected tests.
 - Full embedding, reranker & live speed benchmarks: [`../benchmarks/RESULTS.md`](../benchmarks/RESULTS.md)
 - Raw dataset sources & licenses: [`../data/README.md`](../data/README.md)

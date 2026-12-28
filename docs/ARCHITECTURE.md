@@ -1,6 +1,6 @@
 # HistRag Architecture
 
-> **Status:** Final v2 — user locked in **`Qwen/Qwen3-Embedding-0.6B`** (dense-only, zero reranker) with a **Python backend (`uv` + `FastAPI` + PyTorch CUDA `fp32`)** and a **TypeScript React (`Vite` + `React`) thin HITL frontend**. Ready for Phase 2 Slice 1 implementation.
+> The CLI, FastAPI backend and React review interface are implemented. See the [project map](../PROJECT_MAP.md) for current commands and status.
 
 HistRag is a small, beginner-friendly web app that generates new documents (RFP/RFI responses, proposals, security questionnaires, manuals, compliance reports) by reusing **historical similar documents** with inline citations, an honest confidence score, and a human review workflow.
 
@@ -38,16 +38,16 @@ To make sure you **never have to throw this project away and start over**:
 
 ## 3. Verified Tech Stack
 
-All versions below were verified directly on this machine (`Python 3.14.10`, `uv 0.14.0`, `Node v26.15.0`, PyPI JSON API, and `npm`).
+The project uses Python 3.12. See the root `uv.lock` and `web/package-lock.json` for exact dependency versions. The measurements below describe the original development environment.
 
 | Layer | Choice | Verified Version | Why |
 | --- | --- | --- | --- |
-| Backend Runtime | Python + `uv` | `Python 3.14.10` / `uv 0.14.0` | Clean virtualenv (`backend/.venv`) with native GPU CUDA acceleration for `Qwen3-Embedding-0.6B`. |
+| Backend Runtime | Python + `uv` | `Python 3.12` / `uv 0.14.0` | Clean virtualenv (`.venv`) with native GPU CUDA acceleration for `Qwen3-Embedding-0.6B`. |
 | Embeddings (Local GPU) | `torch` + `transformers` (`Qwen/Qwen3-Embedding-0.6B`) | `torch 2.16.0+cu132`, `transformers 5.27.1` | Official Apache-2.0 weights on GTX 1660 SUPER in **`fp32`** *(TU116/cu132 quirk: `fp32` is **7.1× faster** than `fp16` on this GPU!)*. ~`2.5 GB` VRAM, ~`35s` ingest, ~`42 ms/query`. |
 | Reranker | **Disabled by default** (`reranker_enabled = False`) | — | Benchmarked 4 rerankers + GPT-6.3-Astra forensic audit (`#49`, `#55`): pure reranking hurt every retriever; `RRF 2:1` gained only `+0.004–0.005` (noise) at `+5.9–6.5 s/q`. Hook kept in config only. |
 | Database | Built-in `sqlite3` | `SQLite 3.55.0` | Disposable index file `storage/index.db` holding `documents`, `sections`, and raw `float32` embedding BLOBs (~`1.2 MB` for `301 × 1024d`). |
 | Numerical Ops | `numpy` | `2.5.5` | Fast vectorized cosine similarity over `float32` matrix (sub-millisecond for thousands of sections). |
-| LLM Backend | DeepSeek API via `openai` Python SDK | `openai 3.74.1` | Pointed at `base_url="https://api.deepseek.com"` with `DEEPSEEK_API_KEY` from `.env`. Verified live (`#7`): `['deepseek-flash', 'deepseek-v4-pro']`; default `deepseek-flash` (`deepseek-chat` maps to `deepseek-flash`). |
+| LLM Backend | DeepSeek via the OpenAI Python SDK | See `uv.lock` | Uses Fireworks when configured, otherwise the direct DeepSeek API. |
 | File Parsing | `pypdf` + `python-docx` + stdlib | `pypdf 7.4.1`, `python-docx 1.2.0` | Extracts clean text from `.pdf`, `.docx`, `.md`, and `.txt`. |
 | Export | Built-in Markdown + `python-docx` | `python-docx 1.2.0` | Exports approved drafts as `.md` or `.docx` (headings, paragraphs, citations appendix). |
 | Validation & Config | `pydantic` + `python-dotenv` | `2.14.4` / `1.2.4` | Validates API payloads, `.env` settings, and structured JSON responses from DeepSeek. |
@@ -157,7 +157,7 @@ top_k: int = 5
 
 ### 5.3 Grounded Draft Generation (`core/generate.py`)
 
-Using the `openai` Python SDK pointed at `https://api.deepseek.com` with `model="deepseek-flash"` (configurable in `backend/config.py`; `deepseek-chat` is a live alias that maps to `deepseek-flash`):
+With `FIREWORKS_API_KEY`, the default model is `accounts/fireworks/models/deepseek-v4p1-flash-1214`. Otherwise the SDK uses `DEEPSEEK_API_KEY` and `deepseek-flash`. See `backend/config.py` for URL and model overrides.
 - Pass the incoming requirement/question + the top `K` retrieved historical sections labeled `[S1]`, `[S2]`, ..., `[SK]`.
 - Prompt rules:
   1. Write a clear, tailored draft addressing the target question **using only facts from `[S1]..[SK]`**.
@@ -172,11 +172,11 @@ Every generated section gets a **0–100% confidence score** built from three tr
 
 | Component | Weight* | How It Is Measured | What Failure It Catches |
 | --- | --- | --- | --- |
-| **1. Retrieval Strength (`R`)** | `0.30` | **Raw (unnormalized)** `Qwen3-Embedding-0.6B` cosine similarity of the top cited historical sections (rescaled with fixed calibration bounds tuned in `EVAL_PLAN.md` Suite C — *never* min-max normalized, so unrelated/unanswerable queries stay honestly low). | Weak or irrelevant historical matches ("garbage in"). |
+| **1. Retrieval Strength (`R`)** | `0.30` | **Raw (unnormalized)** `Qwen3-Embedding-0.6B` cosine similarity of the top cited historical sections (rescaled with fixed calibration bounds — *never* min-max normalized, so unrelated/unanswerable queries stay honestly low). | Weak or irrelevant historical matches ("garbage in"). |
 | **2. Grounding & Citation Coverage (`G`)** | `0.30` | Deterministic Python checks (no LLM): (a) fraction of factual sentences with a valid `[S#]` citation pointing to a real retrieved section, (b) share of key terms and **all numbers/percentages/standards** (e.g. `99.9%`, `AES-256`, `SOC 2`) appearing verbatim in cited source text. | Uncited claims, hallucinated citation IDs, invented numbers/SLAs. |
 | **3. Claim Verification (`V`)** | `0.40` | A *separate* short DeepSeek call (`deepseek-flash`, JSON mode) extracts factual claims from the draft and grades each against its cited `[S#]` text: `supported = 1.0`, `partial = 0.5`, `unsupported = 0.0`, returning exact `evidence` quotes. | Subtle exaggerations, swapped facts, or answers that distort the historical source. |
 
-*\*Starting weights — tuned and validated against real eval data using `docs/EVAL_PLAN.md`.*
+The [calibration tests](../tests/evals/test_calibration.py) measure how well these scores predict draft quality. Calibration remains open.
 
 ```python
 score = 0.30 * R + 0.30 * G + 0.40 * V
@@ -190,7 +190,7 @@ if has_explicit_missing_tbd:
     score = min(score, 0.70)
 ```
 
-**UI Badges (initial thresholds — calibrated via `EVAL_PLAN.md`):**
+**UI Badges (initial thresholds):**
 - **High (`>= 0.80`):** Strong historical match, all claims verified, no `[TBD]` gaps. Ready for quick human skim + Approve.
 - **Medium (`0.55–0.79`):** Partial match or minor `[TBD]` gaps. Inspect highlighted claims.
 - **Low (`< 0.55`):** Weak source match, unsupported claim, or missing history. Flagged **Needs Review**.
@@ -268,68 +268,17 @@ A calm, split-pane TypeScript React SPA built with Vite (zero RAG logic in the b
 
 ---
 
-## 9. Proposed Folder Structure (~18 Small Files)
+## 9. Repository layout
 
-Compact, strictly separated, ready to become `PROJECT_MAP.md` at Slice 1:
+The [project map](../PROJECT_MAP.md) lists the current directories. The root Python project packages `backend/`. The web app uses `web/`, while the [design gallery](prototypes/index.html) runs independently.
 
-```text
-HistRag/
-├── .env                          # DEEPSEEK_API_KEY (gitignored)
-├── PROJECT_MAP.md                # 1-page live map (created at Slice 1)
-├── data/                         # Real public benchmark/demo corpus (Phase 1)
-├── benchmarks/                   # Phase 1 model & reranker benchmarks
-├── docs/
-│   ├── ARCHITECTURE.md           # This file
-│   ├── EVAL_PLAN.md              # Automated evaluation & calibration plan
-│   └── LEARNING_GUIDE.md         # Zero-jargon beginner guide
-├── storage/                      # Local data (gitignored)
-│   ├── docs/                     # Source-of-truth uploaded historical files
-│   ├── approved/                 # Source-of-truth approved sections (.md)
-│   ├── projects/                 # Human draft/edit state (<id>.json)
-│   └── index.db                  # DISPOSABLE SQLite + vectors (rebuilt via ingest)
-├── backend/                      # Python backend (uv, ~14 small files)
-│   ├── pyproject.toml            # Python deps managed by `uv`
-│   ├── config.py                 # Single settings file (model, dtype, fusion, weights)
-│   ├── cli.py                    # Slice 1 CLI: `ingest` and `draft`
-│   ├── server.py                 # Slice 3 thin FastAPI wrapper + serves web/dist
-│   ├── core/                     # 100% UI/HTTP-free RAG logic (10 files)
-│   │   ├── types.py              # Protocols: Embedder, Store, Retriever, Generator
-│   │   ├── store.py              # sqlite3 implementation of Store
-│   │   ├── bm25.py               # Optional pure-Python Okapi BM25 (default off)
-│   │   ├── parse.py              # MD / TXT / PDF (pypdf) / DOCX (python-docx)
-│   │   ├── chunk.py              # Section-level chunking + metadata cleanup
-│   │   ├── embed.py              # Qwen3-Embedding-0.6B CUDA fp32 Embedder
-│   │   ├── retrieve.py           # Dense cosine + configurable fusion hook
-│   │   ├── generate.py           # DeepSeek Generator with [S#] citations
-│   │   ├── confidence.py         # R (raw cosine) + G + V scoring & hard caps
-│   │   └── export.py             # Markdown + DOCX export builder
-│   └── evals/                    # Slice 2 automated eval runner (3 files)
-│       ├── metrics.py            # Recall@K, Hit@K, MRR, NDCG, ECE, Spearman
-│       ├── judges.py             # Deterministic checks + DeepSeek LLM-as-judge
-│       └── run_eval.py           # Automated eval CLI -> console + JSON/MD report
-└── web/                          # Slice 3 thin Vite + React + TS HITL UI (6 files)
-    ├── package.json              # Scripts: dev, build
-    ├── index.html
-    ├── vite.config.ts            # Proxies /api to FastAPI (:8000) during dev
-    ├── main.tsx                  # React entry point
-    ├── api.ts                    # Typed fetch helpers for /api/*
-    ├── App.tsx                   # Library, New Draft, Review Workspace, Export
-    └── styles.css                # Clean, readable layout & confidence badges
-```
+The historical model comparison uses `data/eval_pairs.json` and stores its [results](../benchmarks/RESULTS.md) in `benchmarks/results/`. The production tests use their own cases in `tests/evals/datasets/`.
 
-*(100% of RAG logic lives in 10 small files inside `backend/core/`. `cli.py`, `server.py`, and `evals/` are thin callers; `web/` has zero RAG logic.)*
+## 10. Verification
 
----
-
-## 10. Incremental Build Plan (3 Vertical Slices + Git Checkpoints)
-
-Build one small working slice at a time. Commit to `git` and update `PROJECT_MAP.md` after each slice passes so you always have a verified checkpoint and never lose progress:
-
-| Slice | Goal | Commands to Verify | Checkpoint |
-| --- | --- | --- | --- |
-| **Slice 1 — Core CLI Pipeline** | Build `backend/pyproject.toml`, `backend/config.py`, `backend/core/*`, and `backend/cli.py`. Ingest `data/corpus.json` into `storage/index.db`, retrieve similar sections, generate 1 grounded draft with `[S#]` citations + confidence breakdown, and export `.md`/`.docx`. | `uv run python -m backend.cli ingest` and `uv run python -m backend.cli draft "<question>"` | `git commit` + create 1-page `PROJECT_MAP.md` |
-| **Slice 2 — Evals & Smoke Tests** | Build `backend/evals/*` calling the exact same `backend/core/` functions. Run retrieval metrics (confirming official PyTorch CUDA `fp32` `Qwen3-0.6B`), generation faithfulness/citation judges, confidence calibration, and the full ingest -> reuse -> export smoke test. | `uv run python -m backend.evals.run_eval --retrieval` and `--quick` | `git commit` + update `PROJECT_MAP.md` |
-| **Slice 3 — Thin HITL Web UI** | Build `backend/server.py` (FastAPI wrapper around `backend/core/`) and `web/*` (Library, New Draft, Review Workspace with Approve / Edit / Regenerate / Save to Library, Export). | `npm --prefix web run build && uv run uvicorn backend.server:app --port 8000` | `git commit` + update `PROJECT_MAP.md` |
+- Run `uv run pytest -m "e2e or retrieval"` for local parsing, API, safety and retrieval checks.
+- Run `npm --prefix web run build` to check TypeScript and build the interface.
+- See the [evaluation guide](../tests/evals/README.md) for the paid draft quality and calibration checks.
 
 ---
 
@@ -355,4 +304,4 @@ Build one small working slice at a time. Commit to `git` and update `PROJECT_MAP
 | Reranker | **Disabled by default (`#49`, `#55`, `#58`):** `reranker_enabled = False` hook kept in config only |
 | Chunking strategy | **Locked (`#13`):** Section-level (`doc_title \| section_title\n\ncontent`) |
 | DeepSeek model names verified live | **Verified (`#7`):** `['deepseek-flash', 'deepseek-v4-pro']` (`deepseek-chat` maps to `deepseek-flash`, `150 ms`) |
-| Confidence calibration | Starting formula `0.30*R + 0.30*G + 0.40*V` with raw cosine for `R` + hard caps; calibrated in Slice 2 (`docs/EVAL_PLAN.md`) |
+| Confidence calibration | Starting formula `0.30*R + 0.30*G + 0.40*V` with raw cosine for `R` + hard caps; see the [evaluation guide](../tests/evals/README.md) |

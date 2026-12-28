@@ -1,6 +1,6 @@
 /**
  * Combines verified machine-readable benchmark JSON outputs into a single
- * unified `benchmarks/results-modern.json` for easy comparison and verifier audit.
+ * unified `benchmarks/results/results-modern.json` for easy comparison and verifier audit.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -11,13 +11,13 @@ const read = (f: string) => {
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null;
 };
 
-const phase1 = read("results.json");
-const tier1 = read("results-tier1-gguf.json");
-const ggufSmall = read("results-gguf-smaller.json");
-const ggufExtra = read("results-gguf-extra.json");
-const gemma2Gguf = read("results-gemma2-gguf.json");
-const gemma2Cuda = read("results-gemma2-cuda.json");
-const jinaHarrierCuda = read("results-jina-harrier-cuda.json");
+const phase1 = read("results/results.json");
+const tier1 = read("results/results-tier1-gguf.json");
+const ggufSmall = read("results/results-gguf-smaller.json");
+const ggufExtra = read("results/results-gguf-extra.json");
+const gemma2Gguf = read("results/results-gemma2-gguf.json");
+const gemma2Cuda = read("results/results-gemma2-cuda.json");
+const jinaHarrierCuda = read("results/results-jina-harrier-cuda.json");
 
 // Exact completed rows printed by `bench-modern.ts` (before the redundant
 // CPU-only Qwen3-0.6B ONNX step was canceled per user CPU request).
@@ -36,7 +36,7 @@ const onnxModernCompleted = [
     avgQueryLatencyMs: 17.55,
     modelDiskMB: 33.12,
     vramUsedGB: 0,
-    source: "results.json + bench-modern.ts stdout",
+    source: "results/results.json + bench-modern.ts stdout",
   },
   {
     name: "bge-small-en-v1.5 (q8 ONNX CPU) + BM25 (0.7/0.3)",
@@ -184,6 +184,6 @@ const out = {
   ],
 };
 
-const outPath = path.join(DIR, "results-modern.json");
+const outPath = path.join(DIR, "results/results-modern.json");
 fs.writeFileSync(outPath, JSON.stringify(out, null, 2), "utf8");
 console.log(`Wrote ${outPath} (${out.results.length} rows)`);

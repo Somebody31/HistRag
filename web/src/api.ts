@@ -14,7 +14,7 @@ import type {
   SaveToLibraryResponse,
 } from "./types";
 
-export class ApiError extends Error {
+class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) {
     super(message);
