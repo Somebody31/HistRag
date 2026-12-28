@@ -1,42 +1,66 @@
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { createProject, generateProject } from "../api";
 import type { ProjectDetail } from "../types";
+import type { InputTab } from "../urlState";
+import { FileDropzone, SegmentedControl } from "./SharedControls";
+
+const INPUT_OPTIONS = [
+  { value: "paste", label: "Paste questions" },
+  { value: "file", label: "Upload file" },
+] as const;
 
 interface NewDraftViewProps {
-  railOpen: boolean;
-  onOpenRail: () => void;
+  mode: InputTab;
+  onModeChange: (mode: InputTab) => void;
   onProjectCreated: (project: ProjectDetail) => void;
   onNotify: (message: string, tone?: "info" | "success" | "error") => void;
 }
 
 export function NewDraftView({
-  railOpen,
-  onOpenRail,
+  mode,
+  onModeChange,
   onProjectCreated,
   onNotify,
 }: NewDraftViewProps) {
   const [title, setTitle] = useState("");
-  const [mode, setMode] = useState<"paste" | "file">("paste");
   const [questionsText, setQuestionsText] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [generateNow, setGenerateNow] = useState(true);
+  const [titleError, setTitleError] = useState<string | null>(null);
+  const [inputError, setInputError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  function handleFileSelected(chosen: File | null) {
+    setFile(chosen);
+    setInputError(null);
+    if (chosen && !title.trim()) {
+      setTitle(chosen.name.replace(/\.[^.]+$/, ""));
+      setTitleError(null);
+    }
+  }
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
+    let hasError = false;
+
     if (!title.trim()) {
-      onNotify("Give this draft project a title.", "error");
-      return;
+      setTitleError("Enter a draft title.");
+      hasError = true;
+    } else {
+      setTitleError(null);
     }
+
     if (mode === "paste" && !questionsText.trim()) {
-      onNotify("Paste at least one question or section heading.", "error");
-      return;
+      setInputError("Enter at least one question or section heading.");
+      hasError = true;
+    } else if (mode === "file" && !file) {
+      setInputError("Choose a file to split into sections.");
+      hasError = true;
+    } else {
+      setInputError(null);
     }
-    if (mode === "file" && !file) {
-      onNotify("Choose a target document file to split into sections.", "error");
-      return;
-    }
+
+    if (hasError) return;
 
     setSubmitting(true);
     try {
@@ -47,30 +71,20 @@ export function NewDraftView({
       });
 
       if (generateNow && project.sections.length > 0) {
-        onNotify(
-          `Created "${project.title}" (${project.sections.length} sections). Generating drafts…`,
-          "info"
-        );
+        onNotify(`Drafting "${project.title}"…`, "info");
         project = await generateProject(project.id);
-        onNotify(
-          `Generated ${project.sections.length} draft sections with citations.`,
-          "success"
-        );
+        onNotify(`Drafted "${project.title}".`, "success");
       } else {
-        onNotify(
-          `Created "${project.title}" with ${project.sections.length} sections.`,
-          "success"
-        );
+        onNotify(`Created "${project.title}".`, "success");
       }
 
       setTitle("");
       setQuestionsText("");
       setFile(null);
-      if (fileInputRef.current) fileInputRef.current.value = "";
       onProjectCreated(project);
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "Could not create project.";
+        error instanceof Error ? error.message : "Could not create draft.";
       onNotify(message, "error");
     } finally {
       setSubmitting(false);
@@ -78,141 +92,112 @@ export function NewDraftView({
   }
 
   return (
-    <>
-      <header className="view-header">
-        <div className="view-header-left">
-          {!railOpen && (
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={onOpenRail}
-              title="Open sidebar"
-              aria-label="Open sidebar"
-            >
-              ☰
-            </button>
-          )}
-          <div className="breadcrumb">
-            <span className="breadcrumb-current">New draft</span>
-          </div>
-        </div>
-      </header>
+    <main className="plinth">
+      <h1 className="plinth-title">New draft</h1>
+      <p className="plinth-prompt">
+        Split pasted questions or a questionnaire file into sections drafted
+        from your library.
+      </p>
 
-      <main className="main-scroll">
-        <form className="composer-wrap" onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
+        <div className="field">
+          <label htmlFor="draft-title" className="field-label">
+            Title
+          </label>
           <input
+            id="draft-title"
             type="text"
-            className="composer-title-input"
-            placeholder="Draft title (e.g. Acme Security Questionnaire Q4)"
+            className="input"
+            placeholder="Acme Security Questionnaire Q4"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            aria-label="Draft title"
+            onChange={(e) => {
+              setTitle(e.target.value);
+              if (titleError) setTitleError(null);
+            }}
             autoFocus
           />
-
-          <div className="segmented" role="tablist" aria-label="Target input">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === "paste"}
-              className={mode === "paste" ? "active" : ""}
-              onClick={() => setMode("paste")}
-            >
-              Paste questions
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === "file"}
-              className={mode === "file" ? "active" : ""}
-              onClick={() => setMode("file")}
-            >
-              Upload template
-            </button>
-          </div>
-
-          {mode === "paste" ? (
-            <label className="field">
-              <span>Questions or markdown headings (one per line)</span>
-              <textarea
-                rows={11}
-                placeholder={
-                  "How is customer data encrypted at rest and in transit?\nDescribe your incident response process and notification timeline.\n## Access control and MFA\nHow do you manage employee access reviews?"
-                }
-                value={questionsText}
-                onChange={(e) => setQuestionsText(e.target.value)}
-              />
-            </label>
-          ) : (
-            <div
-              className={`dropzone ${file ? "has-file" : ""}`}
-              onClick={() => fileInputRef.current?.click()}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  fileInputRef.current?.click();
-                }
-              }}
-            >
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".md,.txt,.pdf,.docx"
-                hidden
-                onChange={(e) => {
-                  const chosen = e.target.files?.[0] ?? null;
-                  setFile(chosen);
-                  if (chosen && !title.trim()) {
-                    setTitle(chosen.name.replace(/\.[^.]+$/, ""));
-                  }
-                }}
-              />
-              {file ? (
-                <>
-                  <strong>{file.name}</strong>
-                  <span className="muted small">
-                    {(file.size / 1024).toFixed(1)} KB — click to replace
-                  </span>
-                </>
-              ) : (
-                <>
-                  <strong>Choose a target document</strong>
-                  <span className="muted small">
-                    Accepts .md, .txt, .pdf, or .docx templates
-                  </span>
-                </>
-              )}
+          {titleError && (
+            <div className="field-error" role="alert">
+              {titleError}
             </div>
           )}
+        </div>
 
-          <div className="composer-footer">
-            <label className="checkbox-row">
-              <input
-                type="checkbox"
-                checked={generateNow}
-                onChange={(e) => setGenerateNow(e.target.checked)}
-              />
-              <span>Generate drafts immediately</span>
-            </label>
+        <div className="field">
+          <SegmentedControl
+            ariaLabel="Draft input method"
+            options={INPUT_OPTIONS}
+            value={mode}
+            onChange={(next) => {
+              onModeChange(next);
+              setInputError(null);
+            }}
+          />
+        </div>
 
-            <button
-              type="submit"
-              className="btn btn-primary"
-              disabled={submitting}
+        {mode === "paste" ? (
+          <div className="field">
+            <label
+              htmlFor="draft-questions"
+              className="field-label"
+              title="Enter one question per line or use headings to split into sections"
             >
-              {submitting
-                ? generateNow
-                  ? "Creating and generating…"
-                  : "Creating…"
-                : generateNow
-                  ? "Create and generate"
-                  : "Create draft"}
-            </button>
+              Questions or headings
+            </label>
+            <textarea
+              id="draft-questions"
+              className="textarea"
+              rows={8}
+              placeholder={
+                "How is customer data encrypted at rest and in transit?\nDescribe your incident response process and notification timeline.\nHow do you manage employee access reviews?"
+              }
+              value={questionsText}
+              onChange={(e) => {
+                setQuestionsText(e.target.value);
+                if (inputError) setInputError(null);
+              }}
+            />
+            {inputError && (
+              <div className="field-error" role="alert">
+                {inputError}
+              </div>
+            )}
           </div>
-        </form>
-      </main>
-    </>
+        ) : (
+          <FileDropzone
+            id="draft-file"
+            label="Template file"
+            file={file}
+            error={inputError}
+            onFileChange={handleFileSelected}
+          />
+        )}
+
+        <div className="form-foot">
+          <label className="checkbox-line">
+            <input
+              type="checkbox"
+              checked={generateNow}
+              onChange={(e) => setGenerateNow(e.target.checked)}
+            />
+            <span>Generate answers right away</span>
+          </label>
+
+          <button
+            type="submit"
+            className="btn btn-primary"
+            disabled={submitting}
+          >
+            {submitting
+              ? generateNow
+                ? "Drafting…"
+                : "Creating…"
+              : generateNow
+                ? "Create and draft"
+                : "Create draft"}
+          </button>
+        </div>
+      </form>
+    </main>
   );
 }

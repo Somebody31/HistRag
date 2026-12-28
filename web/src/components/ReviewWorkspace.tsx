@@ -1,7 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
   generateProject,
-  getExportUrl,
   patchSection,
   regenerateSection,
   saveSectionToLibrary,
@@ -9,18 +8,37 @@ import {
 import {
   DOC_TYPE_LABELS,
   type ConfidenceBreakdown,
-  type ConfidenceLevel,
   type DraftSection,
   type ProjectDetail,
+  type ProjectSummary,
   type RetrievalHit,
   type SectionStatus,
 } from "../types";
+import type { EditorTab } from "../urlState";
+import {
+  ChevronIcon,
+  CloseIcon,
+  SegmentedControl,
+} from "./SharedControls";
+
+const EDITOR_OPTIONS = [
+  { value: "preview", label: "Read" },
+  { value: "edit", label: "Edit" },
+] as const;
+
+type DrawerTab = "sources" | "confidence" | "claims";
+
+const SOURCES_STEP = 6;
+const CLAIMS_STEP = 8;
 
 interface ReviewWorkspaceProps {
-  railOpen: boolean;
-  onOpenRail: () => void;
+  projects: ProjectSummary[];
   project: ProjectDetail | null;
+  loading: boolean;
   selectedSectionId: string | null;
+  editorMode: EditorTab;
+  onEditorModeChange: (tab: EditorTab) => void;
+  onSelectProject: (projectId: string) => void;
   onSelectSection: (sectionId: string) => void;
   onProjectUpdated: (project: ProjectDetail) => void;
   onSectionUpdated: (section: DraftSection) => void;
@@ -30,31 +48,39 @@ interface ReviewWorkspaceProps {
 }
 
 export function ReviewWorkspace({
-  railOpen,
-  onOpenRail,
+  projects,
   project,
+  loading,
   selectedSectionId,
+  editorMode,
+  onEditorModeChange,
+  onSelectProject,
+  onSelectSection,
   onProjectUpdated,
   onSectionUpdated,
   onNewDraftClick,
   onLibraryChanged,
   onNotify,
 }: ReviewWorkspaceProps) {
-  const [editorMode, setEditorMode] = useState<"preview" | "edit">("preview");
-  const [inspectorOpen, setInspectorOpen] = useState(true);
-  const [exportOpen, setExportOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerTab, setDrawerTab] = useState<DrawerTab>("sources");
+  const [switcherOpen, setSwitcherOpen] = useState(false);
   const [regenOpen, setRegenOpen] = useState(false);
 
   const [draftText, setDraftText] = useState("");
   const [guidance, setGuidance] = useState("");
   const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>([]);
-  const [highlightedCitationId, setHighlightedCitationId] = useState<string | null>(
-    null
-  );
+  const [highlightedCitationId, setHighlightedCitationId] = useState<
+    string | null
+  >(null);
   const [expandedSourceId, setExpandedSourceId] = useState<string | null>(null);
+  const [sourceLimit, setSourceLimit] = useState(SOURCES_STEP);
+  const [claimsLimit, setClaimsLimit] = useState(CLAIMS_STEP);
   const [busyAction, setBusyAction] = useState<string | null>(null);
 
   const sourceRefs = useRef<Record<string, HTMLElement | null>>({});
+  const switcherRef = useRef<HTMLDivElement | null>(null);
+  const regenRef = useRef<HTMLDivElement | null>(null);
 
   const activeIndex = project
     ? project.sections.findIndex((s) => s.id === selectedSectionId)
@@ -68,6 +94,7 @@ export function ReviewWorkspace({
       setGuidance("");
       setSelectedSourceIds([]);
       setHighlightedCitationId(null);
+      setExpandedSourceId(null);
       return;
     }
     setDraftText(activeSection.draft);
@@ -77,50 +104,84 @@ export function ReviewWorkspace({
       : activeSection.sources.map((s) => s.section_id);
     setSelectedSourceIds(initialIds);
     setHighlightedCitationId(null);
-    setEditorMode(activeSection.draft.trim() ? "preview" : "edit");
+    setExpandedSourceId(null);
+    setSourceLimit(SOURCES_STEP);
+    setClaimsLimit(CLAIMS_STEP);
     setRegenOpen(false);
   }, [activeSection?.id, activeSection?.updated_at]);
 
-  // Close popovers on Escape
+  // Close popovers and drawer on Escape or outside click
   useEffect(() => {
+    if (!switcherOpen && !regenOpen && !drawerOpen) return;
+
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        setExportOpen(false);
+        setSwitcherOpen(false);
+        setRegenOpen(false);
+        setDrawerOpen(false);
+      }
+    }
+
+    function onPointerDown(e: MouseEvent) {
+      const target = e.target as Node;
+      if (
+        switcherOpen &&
+        switcherRef.current &&
+        !switcherRef.current.contains(target)
+      ) {
+        setSwitcherOpen(false);
+      }
+      if (regenOpen && regenRef.current && !regenRef.current.contains(target)) {
         setRegenOpen(false);
       }
     }
+
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+    window.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [switcherOpen, regenOpen, drawerOpen]);
+
+  function openDrawer(tab: DrawerTab) {
+    setDrawerTab(tab);
+    setDrawerOpen(true);
+  }
 
   function handleCitationClick(citationId: string) {
-    setInspectorOpen(true);
+    setDrawerTab("sources");
+    setDrawerOpen(true);
     setHighlightedCitationId(citationId);
-    const hit = activeSection?.sources.find((s) => s.citation_id === citationId);
-    if (hit) {
+    const hitIndex =
+      activeSection?.sources.findIndex((s) => s.citation_id === citationId) ??
+      -1;
+    if (hitIndex >= 0 && activeSection) {
+      if (hitIndex >= sourceLimit) {
+        setSourceLimit(hitIndex + 1);
+      }
+      const hit = activeSection.sources[hitIndex];
       setExpandedSourceId(hit.section_id);
       window.setTimeout(() => {
         sourceRefs.current[hit.section_id]?.scrollIntoView({
           behavior: "smooth",
           block: "nearest",
         });
-      }, 40);
+      }, 90);
     }
   }
 
   async function handleGenerateAll() {
     if (!project) return;
+    setSwitcherOpen(false);
     setBusyAction("generate-all");
     try {
       const updated = await generateProject(project.id);
       onProjectUpdated(updated);
-      onNotify(
-        `Generated drafts for ${updated.sections.length} sections.`,
-        "success"
-      );
+      onNotify(`Generated drafts for "${updated.title}".`, "success");
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "Generation failed.";
+        error instanceof Error ? error.message : "Could not generate drafts.";
       onNotify(message, "error");
     } finally {
       setBusyAction(null);
@@ -138,11 +199,11 @@ export function ReviewWorkspace({
         selected_source_ids: selectedSourceIds,
       });
       onSectionUpdated(updated);
-      setEditorMode("preview");
+      onEditorModeChange("preview");
       onNotify(
         status === "approved"
           ? `Approved "${updated.title}".`
-          : `Saved edits to "${updated.title}".`,
+          : `Saved changes to "${updated.title}".`,
         "success"
       );
     } catch (error) {
@@ -164,11 +225,11 @@ export function ReviewWorkspace({
         selected_source_ids: selectedSourceIds,
       });
       onSectionUpdated(updated);
-      setEditorMode("preview");
+      onEditorModeChange("preview");
       onNotify(`Regenerated "${updated.title}".`, "success");
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "Regeneration failed.";
+        error instanceof Error ? error.message : "Could not regenerate section.";
       onNotify(message, "error");
     } finally {
       setBusyAction(null);
@@ -179,18 +240,13 @@ export function ReviewWorkspace({
     if (!activeSection) return;
     setBusyAction("save-library");
     try {
-      const result = await saveSectionToLibrary(activeSection.id);
+      await saveSectionToLibrary(activeSection.id);
       onSectionUpdated({ ...activeSection, saved_to_library: true });
       await onLibraryChanged();
-      onNotify(
-        `Saved to library (${result.filename}). Library now has ${result.total_sections} sections.`,
-        "success"
-      );
+      onNotify(`Saved "${activeSection.title}" to library.`, "success");
     } catch (error) {
       const message =
-        error instanceof Error
-          ? error.message
-          : "Could not save section to library.";
+        error instanceof Error ? error.message : "Could not save to library.";
       onNotify(message, "error");
     } finally {
       setBusyAction(null);
@@ -205,248 +261,316 @@ export function ReviewWorkspace({
     );
   }
 
+  if (loading && !project) {
+    return (
+      <main className="plinth" aria-busy="true" aria-label="Loading draft">
+        <div className="skeleton-stack">
+          <div className="skeleton-line" style={{ width: "36%" }} />
+          <div className="skeleton-line tall" style={{ width: "74%" }} />
+          <div className="skeleton-line" style={{ width: "58%" }} />
+          <div className="skeleton-line" style={{ width: "96%", marginTop: 18 }} />
+          <div className="skeleton-line" style={{ width: "90%" }} />
+          <div className="skeleton-line" style={{ width: "84%" }} />
+          <div className="skeleton-line" style={{ width: "72%" }} />
+        </div>
+      </main>
+    );
+  }
+
   if (!project) {
     return (
-      <>
-        <header className="view-header">
-          <div className="view-header-left">
-            {!railOpen && (
-              <button
-                type="button"
-                className="icon-btn"
-                onClick={onOpenRail}
-                title="Open sidebar"
-                aria-label="Open sidebar"
-              >
-                ☰
-              </button>
-            )}
-            <div className="breadcrumb">
-              <span className="breadcrumb-current">Drafts</span>
-            </div>
-          </div>
-        </header>
-        <main className="main-scroll">
-          <div className="empty-center">
-            <h1>No draft open</h1>
-            <p>
-              Select a draft from the sidebar or paste incoming RFP questions to
-              generate cited sections.
-            </p>
-            <div style={{ marginTop: 8 }}>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={onNewDraftClick}
-              >
-                + New draft
-              </button>
-            </div>
-          </div>
-        </main>
-      </>
+      <main className="plinth">
+        <div className="empty-state">
+          <h1>No drafts yet</h1>
+          <p>Create a draft from pasted questions or an uploaded template.</p>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={onNewDraftClick}
+          >
+            Create draft
+          </button>
+        </div>
+      </main>
     );
   }
 
   const isDirty = activeSection ? draftText !== activeSection.draft : false;
+  const hasDraftText = Boolean(draftText.trim());
+  const hasUndraftedSections = project.sections.some((s) => !s.draft.trim());
+  const confidence = activeSection?.confidence ?? null;
+
+  const savedSourceIds = activeSection
+    ? Array.isArray(activeSection.selected_source_ids)
+      ? activeSection.selected_source_ids
+      : activeSection.sources.map((s) => s.section_id)
+    : [];
+  const sourceSelectionChanged =
+    savedSourceIds.length !== selectedSourceIds.length ||
+    savedSourceIds.some((id) => !selectedSourceIds.includes(id));
+
+  const displayedSources = activeSection
+    ? activeSection.sources.slice(0, sourceLimit)
+    : [];
+  const remainingSources = activeSection
+    ? activeSection.sources.length - displayedSources.length
+    : 0;
 
   return (
     <>
-      <header className="view-header">
-        <div className="view-header-left">
-          {!railOpen && (
+      <main className="plinth">
+        <div className="plinth-top">
+          <div className="switcher-wrap" ref={switcherRef}>
             <button
               type="button"
-              className="icon-btn"
-              onClick={onOpenRail}
-              title="Open sidebar"
-              aria-label="Open sidebar"
-            >
-              ☰
-            </button>
-          )}
-          <div className="breadcrumb">
-            <span className="breadcrumb-root">{project.title}</span>
-            {activeSection && (
-              <>
-                <span className="breadcrumb-sep">/</span>
-                <span className="breadcrumb-current">
-                  Section {activeIndex + 1} of {project.sections.length}
-                </span>
-              </>
-            )}
-          </div>
-          {activeSection && <StatusPill status={activeSection.status} />}
-        </div>
-
-        <div className="view-header-right">
-          <button
-            type="button"
-            className="btn btn-ghost"
-            disabled={busyAction !== null}
-            onClick={() => void handleGenerateAll()}
-          >
-            {busyAction === "generate-all" ? "Generating…" : "Generate all"}
-          </button>
-
-          {activeSection && (
-            <button
-              type="button"
-              className={`pill pill-btn ${
-                activeSection.confidence
-                  ? `conf-${activeSection.confidence.level}`
-                  : "pill-muted"
-              }`}
-              onClick={() => setInspectorOpen((v) => !v)}
-              title={
-                inspectorOpen
-                  ? "Hide confidence & sources inspector"
-                  : "Show confidence & sources inspector"
-              }
-            >
-              {activeSection.confidence
-                ? `${capitalize(activeSection.confidence.level)} ${formatPercent(activeSection.confidence.overall)}`
-                : "Sources"}
-              <span aria-hidden="true">{inspectorOpen ? " ▸" : " ◂"}</span>
-            </button>
-          )}
-
-          <div className="popover-anchor">
-            <button
-              type="button"
-              className="btn btn-outline"
-              onClick={() => setExportOpen((v) => !v)}
-              aria-expanded={exportOpen}
+              className="section-switcher"
+              onClick={() => setSwitcherOpen((v) => !v)}
+              aria-expanded={switcherOpen}
               aria-haspopup="menu"
             >
-              Export ▾
+              <span className="switcher-text">
+                <span className="switcher-proj">{project.title}</span>
+                {activeSection && (
+                  <>
+                    <span className="switcher-sep" aria-hidden="true">
+                      <ChevronIcon direction="right" />
+                    </span>
+                    <span className="switcher-sec">
+                      Section {activeIndex + 1} of {project.sections.length}
+                    </span>
+                  </>
+                )}
+              </span>
+              <span className="switcher-caret" aria-hidden="true">
+                <ChevronIcon direction="down" />
+              </span>
             </button>
-            {exportOpen && (
-              <div className="popover-menu" role="menu">
-                <a
-                  className="popover-item"
-                  href={getExportUrl(project.id, "md")}
-                  download
-                  role="menuitem"
-                  onClick={() => setExportOpen(false)}
-                >
-                  <span>Markdown (.md)</span>
-                  <span className="dim small">.md</span>
-                </a>
-                <a
-                  className="popover-item"
-                  href={getExportUrl(project.id, "docx")}
-                  download
-                  role="menuitem"
-                  onClick={() => setExportOpen(false)}
-                >
-                  <span>Word document (.docx)</span>
-                  <span className="dim small">.docx</span>
-                </a>
+
+            {switcherOpen && (
+              <div className="popover popover-left popover-switcher" role="menu">
+                {projects.map((p) => {
+                  const isCurrent = p.id === project.id;
+                  return (
+                    <div key={p.id} className="switcher-group">
+                      <button
+                        type="button"
+                        className="switcher-proj-btn"
+                        onClick={() => {
+                          if (!isCurrent) {
+                            onSelectProject(p.id);
+                          }
+                          setSwitcherOpen(false);
+                        }}
+                      >
+                        <span>{p.title}</span>
+                        <span className="pop-item-meta">
+                          {p.approved_count}/{p.section_count}
+                        </span>
+                      </button>
+
+                      {isCurrent &&
+                        project.sections.map((sec, idx) => {
+                          const isSelected = sec.id === activeSection?.id;
+                          return (
+                            <button
+                              key={sec.id}
+                              type="button"
+                              role="menuitem"
+                              className={`pop-item ${isSelected ? "active" : ""}`}
+                              onClick={() => {
+                                onSelectSection(sec.id);
+                                setSwitcherOpen(false);
+                              }}
+                            >
+                              <span className="pop-item-left">
+                                <span>
+                                  {idx + 1}. {sec.title}
+                                </span>
+                              </span>
+                              <span className="pop-item-meta">
+                                {sec.confidence
+                                  ? formatPercent(sec.confidence.overall)
+                                  : "Draft"}
+                              </span>
+                            </button>
+                          );
+                        })}
+                    </div>
+                  );
+                })}
+
+                <div className="switcher-foot">
+                  {hasUndraftedSections ? (
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      disabled={busyAction !== null}
+                      onClick={() => void handleGenerateAll()}
+                    >
+                      {busyAction === "generate-all"
+                        ? "Generating…"
+                        : "Generate empty sections"}
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => {
+                      setSwitcherOpen(false);
+                      onNewDraftClick();
+                    }}
+                  >
+                    New draft
+                  </button>
+                </div>
               </div>
             )}
           </div>
+
+          {isDirty ? (
+            <span className="status-badge warn">Unsaved changes</span>
+          ) : activeSection?.status === "approved" ? (
+            <span className="status-badge approved">Approved</span>
+          ) : confidence?.level === "low" ? (
+            <span className="status-badge danger">Needs review</span>
+          ) : null}
         </div>
-      </header>
 
-      <div className="review-body">
-        <main className="main-scroll">
-          {!activeSection ? (
-            <div className="empty-center">
-              <h1>No sections in this draft</h1>
-            </div>
-          ) : (
-            <article className="doc-canvas">
-              <div className="doc-heading-block">
-                <h1>{activeSection.title}</h1>
-                {activeSection.prompt.trim() !== activeSection.title.trim() && (
-                  <p className="prompt-text">{activeSection.prompt}</p>
-                )}
-              </div>
+        {!activeSection ? (
+          <div className="empty-state">
+            <h1>No sections in this draft</h1>
+          </div>
+        ) : (
+          <>
+            <h1 className="plinth-title">{activeSection.title}</h1>
+            {activeSection.prompt.trim() !== activeSection.title.trim() && (
+              <p className="plinth-prompt">{activeSection.prompt}</p>
+            )}
 
-              <div className="draft-toolbar">
-                <div className="segmented" role="tablist" aria-label="Draft view">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={editorMode === "preview"}
-                    className={editorMode === "preview" ? "active" : ""}
-                    onClick={() => setEditorMode("preview")}
-                  >
-                    Preview
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={editorMode === "edit"}
-                    className={editorMode === "edit" ? "active" : ""}
-                    onClick={() => setEditorMode("edit")}
-                  >
-                    Edit
-                  </button>
-                </div>
+            <div className="control-strip">
+              <SegmentedControl
+                ariaLabel="Draft view"
+                options={EDITOR_OPTIONS}
+                value={editorMode}
+                onChange={onEditorModeChange}
+              />
 
-                {isDirty ? (
-                  <span className="unsaved-note">Unsaved changes</span>
-                ) : (
-                  <span className="dim small">
-                    {editorMode === "preview"
-                      ? "Click any [S#] citation to inspect its source"
-                      : "Editing draft text"}
+              {confidence ? (
+                <button
+                  type="button"
+                  className="confidence-link"
+                  onClick={() => openDrawer("confidence")}
+                  title="Inspect retrieval, grounding, and claim verification"
+                >
+                  <span
+                    className={`score-dot dot-${confidence.level}`}
+                    aria-hidden="true"
+                  />
+                  <span>Confidence</span>
+                  <span className="mono-text">
+                    {formatPercent(confidence.overall)}
                   </span>
-                )}
-              </div>
+                </button>
+              ) : activeSection.sources.length > 0 ? (
+                <button
+                  type="button"
+                  className="confidence-link"
+                  onClick={() => openDrawer("sources")}
+                >
+                  <span>Sources</span>
+                  <span className="mono-text">
+                    {activeSection.sources.length}
+                  </span>
+                </button>
+              ) : null}
+            </div>
 
-              {editorMode === "preview" ? (
-                draftText.trim() ? (
-                  <div className="draft-preview">
-                    {renderDraftWithCitations(
-                      draftText,
-                      activeSection.sources,
-                      highlightedCitationId,
-                      handleCitationClick
-                    )}
-                  </div>
-                ) : (
-                  <div className="empty-inline">
-                    No draft generated yet. Use <strong>Generate all</strong> or{" "}
-                    <strong>Regenerate</strong> to create a cited draft.
-                  </div>
-                )
+            {editorMode === "preview" ? (
+              hasDraftText ? (
+                <article className="prose">
+                  {renderDraftWithCitations(
+                    draftText,
+                    activeSection.sources,
+                    highlightedCitationId,
+                    handleCitationClick
+                  )}
+                </article>
               ) : (
-                <textarea
-                  className="draft-editor-textarea"
-                  rows={12}
-                  value={draftText}
-                  onChange={(e) => setDraftText(e.target.value)}
-                  placeholder="Write or refine the draft here…"
-                  aria-label="Edit draft text"
-                />
-              )}
-
-              <div className="action-strip">
-                <div className="action-strip-group">
+                <div className="empty-state">
+                  <p>This section has no draft yet.</p>
                   <button
                     type="button"
                     className="btn btn-primary"
-                    disabled={busyAction !== null || !draftText.trim()}
-                    onClick={() => void handlePatch("approved")}
+                    disabled={busyAction !== null}
+                    onClick={() => void handleRegenerate()}
                   >
-                    {busyAction === "approve" ? "Approving…" : "Approve"}
+                    {busyAction === "regenerate"
+                      ? "Generating…"
+                      : "Generate draft"}
                   </button>
+                </div>
+              )
+            ) : (
+              <div>
+                <label htmlFor="draft-editor" className="sr-only">
+                  Draft text
+                </label>
+                <textarea
+                  id="draft-editor"
+                  className="editor-area"
+                  value={draftText}
+                  onChange={(e) => setDraftText(e.target.value)}
+                  placeholder="Write or refine the draft"
+                />
+              </div>
+            )}
 
-                  {(isDirty || editorMode === "edit") && (
+            {hasDraftText && (
+              <div className="action-row">
+                <div className="action-group">
+                  {activeSection.status !== "approved" || isDirty ? (
                     <button
                       type="button"
-                      className="btn btn-secondary"
-                      disabled={busyAction !== null || !draftText.trim()}
+                      className="btn btn-primary"
+                      disabled={busyAction !== null}
+                      onClick={() => void handlePatch("approved")}
+                    >
+                      {busyAction === "approve"
+                        ? "Approving…"
+                        : "Approve section"}
+                    </button>
+                  ) : !activeSection.saved_to_library ? (
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      disabled={busyAction !== null}
+                      title="Add this approved answer to your library for future drafts"
+                      onClick={() => void handleSaveToLibrary()}
+                    >
+                      {busyAction === "save-library"
+                        ? "Saving…"
+                        : "Save to library"}
+                    </button>
+                  ) : (
+                    <span className="status-badge approved">In library</span>
+                  )}
+
+                  {isDirty && (
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      disabled={busyAction !== null}
                       onClick={() => void handlePatch("edited")}
                     >
-                      {busyAction === "save-edit" ? "Saving…" : "Save edit"}
+                      {busyAction === "save-edit"
+                        ? "Saving…"
+                        : "Save changes"}
                     </button>
                   )}
 
-                  <div className="popover-anchor">
+                  <div className="pop-anchor" ref={regenRef}>
                     <button
                       type="button"
                       className="btn btn-outline"
@@ -454,34 +578,55 @@ export function ReviewWorkspace({
                       onClick={() => setRegenOpen((v) => !v)}
                       aria-expanded={regenOpen}
                     >
-                      {busyAction === "regenerate"
-                        ? "Regenerating…"
-                        : "Regenerate ▾"}
+                      <span>
+                        {busyAction === "regenerate"
+                          ? "Regenerating…"
+                          : "Regenerate"}
+                      </span>
+                      <ChevronIcon direction="down" />
                     </button>
 
                     {regenOpen && (
-                      <div className="popover-menu popover-left popover-panel">
-                        <label className="field">
-                          <span>Optional guidance</span>
+                      <div className="popover popover-left popover-up popover-regen">
+                        <div className="field" style={{ marginBottom: 12 }}>
+                          <label htmlFor="regen-guidance" className="field-label">
+                            Guidance
+                          </label>
                           <input
+                            id="regen-guidance"
                             type="text"
+                            className="input"
                             value={guidance}
                             onChange={(e) => setGuidance(e.target.value)}
-                            placeholder="e.g. Keep concise in 2–3 sentences"
+                            placeholder="Keep concise in 2 to 3 sentences"
                           />
-                        </label>
-                        <div className="row-between">
-                          <span className="dim small">
-                            Using {selectedSourceIds.length} of{" "}
-                            {activeSection.sources.length} sources
-                          </span>
+                        </div>
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            gap: 10,
+                          }}
+                        >
                           <button
                             type="button"
-                            className="btn btn-primary btn-xs"
+                            className="btn btn-ghost btn-sm"
+                            onClick={() => {
+                              setRegenOpen(false);
+                              openDrawer("sources");
+                            }}
+                          >
+                            Sources ({selectedSourceIds.length}/
+                            {activeSection.sources.length})
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
                             disabled={busyAction !== null}
                             onClick={() => void handleRegenerate()}
                           >
-                            Run regenerate
+                            Regenerate section
                           </button>
                         </div>
                       </div>
@@ -489,271 +634,368 @@ export function ReviewWorkspace({
                   </div>
                 </div>
 
-                <div className="action-strip-group">
+                {activeSection.status === "approved" &&
+                  !isDirty &&
+                  !activeSection.saved_to_library && (
+                    <span className="mono-text" style={{ fontSize: 12, color: "var(--muted)" }}>
+                      Ready to archive
+                    </span>
+                  )}
+              </div>
+            )}
+          </>
+        )}
+      </main>
+
+      {/* Signature Right-Edge Vertical Inspection Tab */}
+      {activeSection && (
+        <button
+          type="button"
+          className={`edge-tab ${drawerOpen ? "is-hidden" : ""}`}
+          onClick={() =>
+            openDrawer(activeSection.sources.length > 0 ? "sources" : "confidence")
+          }
+          aria-expanded={drawerOpen}
+          aria-controls="gallery-evidence-drawer"
+        >
+          {confidence && (
+            <span
+              className={`score-dot dot-${confidence.level}`}
+              aria-hidden="true"
+            />
+          )}
+          <span>Evidence</span>
+          {confidence && (
+            <span className="mono-text">
+              {formatPercent(confidence.overall)}
+            </span>
+          )}
+        </button>
+      )}
+
+      {/* Right-Side Gallery Evidence Drawer */}
+      <div
+        className={`drawer-backdrop ${drawerOpen ? "is-open" : ""}`}
+        onClick={() => setDrawerOpen(false)}
+        aria-hidden={!drawerOpen}
+      />
+
+      <aside
+        id="gallery-evidence-drawer"
+        className={`evidence-drawer ${drawerOpen ? "is-open" : ""}`}
+        aria-label="Evidence and confidence"
+        aria-hidden={!drawerOpen}
+      >
+        <div className="drawer-head">
+          <h2 className="drawer-title">Evidence</h2>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setDrawerOpen(false)}
+            aria-label="Close evidence drawer"
+          >
+            <CloseIcon />
+          </button>
+        </div>
+
+        <div className="drawer-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={drawerTab === "sources"}
+            className={`drawer-tab ${drawerTab === "sources" ? "active" : ""}`}
+            onClick={() => setDrawerTab("sources")}
+          >
+            Sources ({activeSection?.sources.length ?? 0})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={drawerTab === "confidence"}
+            className={`drawer-tab ${drawerTab === "confidence" ? "active" : ""}`}
+            onClick={() => setDrawerTab("confidence")}
+          >
+            Confidence
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={drawerTab === "claims"}
+            className={`drawer-tab ${drawerTab === "claims" ? "active" : ""}`}
+            onClick={() => setDrawerTab("claims")}
+          >
+            Claims ({confidence?.claims.length ?? 0})
+          </button>
+        </div>
+
+        <div className="drawer-body">
+          {drawerTab === "sources" && activeSection && (
+            <>
+              {sourceSelectionChanged && (
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: 10,
+                  }}
+                >
+                  <span style={{ fontSize: 13, color: "var(--muted)" }}>
+                    {selectedSourceIds.length} of {activeSection.sources.length}{" "}
+                    selected
+                  </span>
                   <button
                     type="button"
-                    className="btn btn-ghost"
-                    disabled={
-                      busyAction !== null ||
-                      activeSection.status !== "approved" ||
-                      activeSection.saved_to_library
-                    }
-                    title={
-                      activeSection.status !== "approved"
-                        ? "Approve this section before saving it to the historical library"
-                        : activeSection.saved_to_library
-                          ? "Already saved in the historical library"
-                          : "Index approved text for future reuse"
-                    }
-                    onClick={() => void handleSaveToLibrary()}
+                    className="btn btn-primary btn-sm"
+                    disabled={busyAction !== null}
+                    onClick={() => void handleRegenerate()}
                   >
-                    {busyAction === "save-library"
-                      ? "Saving…"
-                      : activeSection.saved_to_library
-                        ? "In library"
-                        : "Save to library"}
+                    Apply selection
                   </button>
                 </div>
-              </div>
-            </article>
-          )}
-        </main>
-
-        {inspectorOpen && activeSection && (
-          <aside className="inspector" aria-label="Confidence and sources">
-            <ConfidenceSection confidence={activeSection.confidence} />
-
-            <section className="inspector-block">
-              <div className="row-between">
-                <h2 className="inspector-heading">
-                  Matched sources ({selectedSourceIds.length}/
-                  {activeSection.sources.length})
-                </h2>
-              </div>
+              )}
 
               {activeSection.sources.length === 0 ? (
-                <div className="small muted">No sources matched yet.</div>
+                <div className="drawer-empty">
+                  Generate this section to inspect retrieved historical sources.
+                </div>
               ) : (
-                <ul className="source-list">
-                  {activeSection.sources.map((hit) => {
+                <>
+                  {displayedSources.map((hit) => {
                     const checked = selectedSourceIds.includes(hit.section_id);
                     const isHighlighted =
                       highlightedCitationId === hit.citation_id;
                     const expanded =
                       expandedSourceId === hit.section_id || isHighlighted;
+
                     return (
-                      <li
+                      <article
                         key={hit.section_id}
                         ref={(el) => {
                           sourceRefs.current[hit.section_id] = el;
                         }}
-                        className={`source-row ${isHighlighted ? "highlighted" : ""} ${checked ? "" : "excluded"}`}
+                        className={`src-card ${isHighlighted ? "highlighted" : ""} ${checked ? "" : "unchecked"}`}
                       >
-                        <div className="row-between">
-                          <label className="source-check">
+                        <div className="src-card-top">
+                          <label className="src-check-label">
                             <input
                               type="checkbox"
                               checked={checked}
                               onChange={() => toggleSource(hit.section_id)}
                             />
-                            <span className="cite-tag">[{hit.citation_id}]</span>
+                            <span className="cite-chip">[{hit.citation_id}]</span>
                           </label>
-                          <span className="small muted tabular">
-                            {formatPercent(hit.score)} match
+                          <span className="mono-text" style={{ fontSize: 12, color: "var(--muted)" }}>
+                            {formatPercent(hit.score)}
                           </span>
                         </div>
 
-                        <div className="source-title">{hit.section_title}</div>
-                        <div className="small dim">
-                          {hit.doc_title} ·{" "}
-                          {DOC_TYPE_LABELS[hit.doc_type] ?? hit.doc_type}
+                        <div className="src-heading">{hit.section_title}</div>
+                        <div className="src-doc">
+                          {hit.doc_title} (
+                          {DOC_TYPE_LABELS[hit.doc_type] ?? hit.doc_type})
                         </div>
-
-                        <p
-                          className={`source-snippet ${expanded ? "expanded" : ""}`}
-                        >
+                        <p className={`src-excerpt ${expanded ? "expanded" : ""}`}>
                           {hit.content}
                         </p>
                         <button
                           type="button"
-                          className="link-btn"
-                          style={{ alignSelf: "flex-start" }}
+                          className="btn btn-ghost btn-sm"
+                          style={{ alignSelf: "flex-start", paddingLeft: 0 }}
                           onClick={() =>
-                            setExpandedSourceId(expanded ? null : hit.section_id)
+                            setExpandedSourceId(
+                              expanded ? null : hit.section_id
+                            )
                           }
                         >
                           {expanded ? "Show less" : "Read excerpt"}
                         </button>
-                      </li>
+                      </article>
                     );
                   })}
-                </ul>
+
+                  {remainingSources > 0 && (
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={() => setSourceLimit((n) => n + SOURCES_STEP)}
+                    >
+                      Show more
+                    </button>
+                  )}
+                </>
               )}
-            </section>
-          </aside>
-        )}
-      </div>
+            </>
+          )}
+
+          {drawerTab === "confidence" && (
+            <ConfidencePanel confidence={confidence} />
+          )}
+
+          {drawerTab === "claims" && (
+            <ClaimsPanel
+              confidence={confidence}
+              limit={claimsLimit}
+              onShowMore={() => setClaimsLimit((n) => n + CLAIMS_STEP)}
+              onCitationClick={handleCitationClick}
+            />
+          )}
+        </div>
+      </aside>
     </>
   );
 }
 
-function StatusPill({ status }: { status: SectionStatus }) {
-  const label =
-    status === "approved"
-      ? "Approved"
-      : status === "edited"
-        ? "Edited"
-        : "Pending";
-  return <span className={`pill status-${status}`}>{label}</span>;
-}
-
-function ConfidenceSection({
+function ConfidencePanel({
   confidence,
 }: {
   confidence: ConfidenceBreakdown | null;
 }) {
   if (!confidence) {
     return (
-      <section className="inspector-block">
-        <div className="row-between">
-          <h2 className="inspector-heading">Confidence</h2>
-          <span className="small dim">Not scored</span>
-        </div>
-        <p className="small muted" style={{ margin: 0 }}>
-          Calculated from retrieval strength (R), citation grounding (G), and
-          claim verification (V) once generated.
-        </p>
-      </section>
+      <div className="drawer-empty">
+        Confidence scores appear after this section is drafted.
+      </div>
     );
   }
 
-  const hasWarnings =
-    confidence.applied_caps.length > 0 ||
-    confidence.missing_details.length > 0 ||
-    confidence.unsupported_numbers.length > 0 ||
-    confidence.unsupported_claims.length > 0;
+  const levelLabel =
+    confidence.level === "high"
+      ? "High confidence"
+      : confidence.level === "medium"
+        ? "Medium confidence"
+        : "Low confidence";
+
+  const meters = [
+    {
+      label: "Source match",
+      weight: Math.round(confidence.weights.retrieval * 100),
+      value: confidence.retrieval_score,
+    },
+    {
+      label: "Citation grounding",
+      weight: Math.round(confidence.weights.grounding * 100),
+      value: confidence.grounding_score,
+    },
+    {
+      label: "Claim verification",
+      weight: Math.round(confidence.weights.verification * 100),
+      value: confidence.verification_score,
+    },
+  ];
 
   return (
-    <section className="inspector-block">
-      <div className="row-between">
+    <>
+      <div className="conf-hero">
         <div>
-          <h2 className="inspector-heading">Confidence</h2>
-          <div className={`small conf-text-${confidence.level}`}>
-            {confidence.level === "high"
-              ? "High confidence"
-              : confidence.level === "medium"
-                ? "Medium — inspect gaps"
-                : "Low — needs review"}
+          <div className={`conf-level ${confidence.level}`}>{levelLabel}</div>
+          <div style={{ fontSize: 12.5, color: "var(--muted)", marginTop: 2 }}>
+            Weighted source match, citations, and claim check
           </div>
         </div>
-        <div className={`overall-score conf-text-${confidence.level}`}>
-          {formatPercent(confidence.overall)}
+        <div className="conf-big">{formatPercent(confidence.overall)}</div>
+      </div>
+
+      {meters.map((m) => (
+        <div key={m.label} className="meter-row">
+          <div className="meter-top">
+            <span>
+              {m.label}{" "}
+              <span style={{ color: "var(--muted)" }}>({m.weight}%)</span>
+            </span>
+            <span className="mono-text">{formatPercent(m.value)}</span>
+          </div>
+          <div className="meter-track">
+            <div
+              className={`meter-fill ${scoreLevel(m.value)}`}
+              style={{ width: formatPercent(m.value) }}
+            />
+          </div>
         </div>
-      </div>
+      ))}
 
-      <div className="score-bars">
-        <ScoreBar
-          label="Retrieval (R)"
-          value={confidence.retrieval_score}
-          weight={confidence.weights.retrieval}
-          level={scoreLevel(confidence.retrieval_score)}
-        />
-        <ScoreBar
-          label="Grounding (G)"
-          value={confidence.grounding_score}
-          weight={confidence.weights.grounding}
-          level={scoreLevel(confidence.grounding_score)}
-        />
-        <ScoreBar
-          label="Verification (V)"
-          value={confidence.verification_score}
-          weight={confidence.weights.verification}
-          level={scoreLevel(confidence.verification_score)}
-        />
-      </div>
+      {confidence.applied_caps.map((cap, i) => (
+        <div key={`cap-${i}`} className="callout rose">
+          <strong>Safety cap:</strong> {cap}
+        </div>
+      ))}
 
-      {hasWarnings && (
-        <div className="warnings-list">
-          {confidence.applied_caps.map((cap, i) => (
-            <div key={`cap-${i}`} className="warning-item">
-              {cap}
-            </div>
-          ))}
-          {confidence.unsupported_numbers.length > 0 && (
-            <div className="warning-item">
-              <strong>Unverified numbers:</strong>{" "}
-              {confidence.unsupported_numbers.join(", ")}
-            </div>
-          )}
-          {confidence.unsupported_claims.map((claim, i) => (
-            <div key={`claim-${i}`} className="warning-item">
-              <strong>Unsupported:</strong> {claim}
-            </div>
-          ))}
-          {confidence.missing_details.length > 0 && (
-            <div className="warning-item warning-tbd">
-              <strong>Missing [TBD]:</strong>{" "}
-              {confidence.missing_details.join("; ")}
-            </div>
-          )}
+      {confidence.unsupported_numbers.length > 0 && (
+        <div className="callout rose">
+          <strong>Unverified numbers:</strong>{" "}
+          {confidence.unsupported_numbers.join(", ")}
         </div>
       )}
 
-      {confidence.claims.length > 0 && (
-        <details className="claims-details">
-          <summary>Claim check ({confidence.claims.length})</summary>
-          <ul className="claims-list">
-            {confidence.claims.map((item, i) => (
-              <li key={i} className={`claim-row verdict-${item.verdict}`}>
-                <div className="claim-top">
-                  <span className="claim-verdict">{item.verdict}</span>
-                  {item.citation_id && (
-                    <span className="cite-tag">[{item.citation_id}]</span>
-                  )}
-                </div>
-                <div>{item.claim}</div>
-                {item.evidence && (
-                  <div className="claim-evidence">“{item.evidence}”</div>
-                )}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-    </section>
+      {confidence.unsupported_claims.map((claim, i) => (
+        <div key={`unsup-${i}`} className="callout rose">
+          <strong>Unsupported:</strong> {claim}
+        </div>
+      ))}
+
+      {confidence.missing_details.map((detail, i) => (
+        <div key={`tbd-${i}`} className="callout">
+          <strong>Missing detail:</strong> {detail}
+        </div>
+      ))}
+    </>
   );
 }
 
-function ScoreBar({
-  label,
-  value,
-  weight,
-  level,
+function ClaimsPanel({
+  confidence,
+  limit,
+  onShowMore,
+  onCitationClick,
 }: {
-  label: string;
-  value: number;
-  weight: number;
-  level: ConfidenceLevel;
+  confidence: ConfidenceBreakdown | null;
+  limit: number;
+  onShowMore: () => void;
+  onCitationClick: (citationId: string) => void;
 }) {
-  const pct = Math.round(clamp(value) * 100);
+  if (!confidence || confidence.claims.length === 0) {
+    return (
+      <div className="drawer-empty">No claims verified for this section yet.</div>
+    );
+  }
+
+  const displayed = confidence.claims.slice(0, limit);
+  const remaining = confidence.claims.length - displayed.length;
+
   return (
-    <div className="score-bar-item">
-      <div className="score-bar-label">
-        <span>
-          {label} <span className="dim small">({Math.round(weight * 100)}%)</span>
-        </span>
-        <span className="tabular">{pct}%</span>
-      </div>
-      <div
-        className="bar-track"
-        role="progressbar"
-        aria-valuenow={pct}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      >
-        <div className={`bar-fill bar-${level}`} style={{ width: `${pct}%` }} />
-      </div>
-    </div>
+    <>
+      {displayed.map((item, idx) => (
+        <article key={idx} className="claim-card">
+          <div className="claim-top">
+            <span className={`verdict-tag verdict-${item.verdict}`}>
+              {item.verdict}
+            </span>
+            {item.citation_id && (
+              <button
+                type="button"
+                className="cite-chip"
+                onClick={() => onCitationClick(item.citation_id!)}
+              >
+                [{item.citation_id}]
+              </button>
+            )}
+          </div>
+          <div className="claim-text">{item.claim}</div>
+          {item.evidence && (
+            <div className="claim-quote">“{item.evidence}”</div>
+          )}
+        </article>
+      ))}
+      {remaining > 0 && (
+        <button
+          type="button"
+          className="btn btn-outline btn-sm"
+          onClick={onShowMore}
+        >
+          Show more
+        </button>
+      )}
+    </>
   );
 }
 
@@ -794,7 +1036,7 @@ function renderInlineTokens(
           title={
             isValid
               ? `Inspect source ${id}`
-              : `Citation ${id} not found in retrieved sources`
+              : `Citation ${id} not found in sources`
           }
         >
           {part}
@@ -822,12 +1064,15 @@ function renderDraftWithCitations(
   const blocks = text.split(/\n{2,}/);
 
   return blocks.map((block, bIdx) => {
-    const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+    const lines = block
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
     const bulletLines = lines.filter((l) => /^[-*•]\s+/.test(l));
 
     if (bulletLines.length > 0 && bulletLines.length === lines.length) {
       return (
-        <ul key={bIdx} className="draft-list">
+        <ul key={bIdx}>
           {lines.map((line, lIdx) => (
             <li key={lIdx}>
               {renderInlineTokens(
@@ -848,7 +1093,7 @@ function renderDraftWithCitations(
       const intro = lines.slice(0, firstBullet).join(" ");
       const items = lines.slice(firstBullet);
       return (
-        <div key={bIdx} className="draft-mixed-block">
+        <div key={bIdx}>
           {intro && (
             <p>
               {renderInlineTokens(
@@ -860,7 +1105,7 @@ function renderDraftWithCitations(
               )}
             </p>
           )}
-          <ul className="draft-list">
+          <ul>
             {items.map((line, lIdx) => (
               <li key={lIdx}>
                 {renderInlineTokens(
@@ -880,7 +1125,7 @@ function renderDraftWithCitations(
     const headingMatch = block.trim().match(/^#{1,4}\s+(.+)$/);
     if (headingMatch) {
       return (
-        <h3 key={bIdx} className="draft-subheading">
+        <h3 key={bIdx}>
           {renderInlineTokens(
             headingMatch[1],
             knownIds,
@@ -906,20 +1151,12 @@ function renderDraftWithCitations(
   });
 }
 
-function capitalize(s: string): string {
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
-
 function formatPercent(value: number): string {
-  return `${Math.round(clamp(value) * 100)}%`;
+  return `${Math.round(Math.max(0, Math.min(1, value)) * 100)}%`;
 }
 
-function clamp(value: number): number {
-  return Math.max(0, Math.min(1, value));
-}
-
-function scoreLevel(value: number): ConfidenceLevel {
-  if (value >= 0.8) return "high";
-  if (value >= 0.55) return "medium";
+function scoreLevel(value: number): "high" | "medium" | "low" {
+  if (value >= 0.78) return "high";
+  if (value >= 0.52) return "medium";
   return "low";
 }

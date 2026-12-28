@@ -1,17 +1,32 @@
-import { useCallback, useEffect, useState } from "react";
-import { getHealth, getLibrary, getProject, listProjects } from "./api";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  getExportUrl,
+  getHealth,
+  getLibrary,
+  getProject,
+  listProjects,
+} from "./api";
 import { LibraryView } from "./components/LibraryView";
 import { NewDraftView } from "./components/NewDraftView";
 import { ReviewWorkspace } from "./components/ReviewWorkspace";
+import {
+  ChevronIcon,
+  MarkdownIcon,
+  WordDocIcon,
+} from "./components/SharedControls";
 import type {
   DraftSection,
-  HealthResponse,
   HistoricalDocSummary,
   ProjectDetail,
   ProjectSummary,
 } from "./types";
-
-type ViewKey = "review" | "new" | "library";
+import {
+  readUrlState,
+  writeUrlState,
+  type EditorTab,
+  type InputTab,
+  type ViewKey,
+} from "./urlState";
 
 interface Toast {
   message: string;
@@ -19,19 +34,29 @@ interface Toast {
 }
 
 export default function App() {
-  const [view, setView] = useState<ViewKey>("review");
-  const [railOpen, setRailOpen] = useState(true);
+  const initialUrl = readUrlState();
 
-  const [health, setHealth] = useState<HealthResponse | null>(null);
-  const [healthError, setHealthError] = useState<string | null>(null);
+  const [view, setView] = useState<ViewKey>(initialUrl.view);
+  const [serverOffline, setServerOffline] = useState(false);
 
   const [documents, setDocuments] = useState<HistoricalDocSummary[]>([]);
   const [totalSections, setTotalSections] = useState(0);
-  const [libraryLoading, setLibraryLoading] = useState(false);
+  const [libraryLoading, setLibraryLoading] = useState(true);
+  const [libraryFilter, setLibraryFilter] = useState(initialUrl.q);
 
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
+  const [projectsLoading, setProjectsLoading] = useState(true);
   const [activeProject, setActiveProject] = useState<ProjectDetail | null>(null);
-  const [selectedSectionId, setSelectedSectionId] = useState<string | null>(null);
+  const [projectLoading, setProjectLoading] = useState(true);
+
+  const [selectedSectionId, setSelectedSectionId] = useState<string | null>(
+    initialUrl.section
+  );
+  const [editorTab, setEditorTab] = useState<EditorTab>(initialUrl.tab);
+  const [newInputTab, setNewInputTab] = useState<InputTab>(initialUrl.input);
+
+  const [exportOpen, setExportOpen] = useState(false);
+  const exportRef = useRef<HTMLDivElement | null>(null);
 
   const [toast, setToast] = useState<Toast | null>(null);
 
@@ -48,14 +73,31 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  // Close export menu on Escape or outside click
+  useEffect(() => {
+    if (!exportOpen) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setExportOpen(false);
+    }
+    function onDown(e: MouseEvent) {
+      if (exportRef.current && !exportRef.current.contains(e.target as Node)) {
+        setExportOpen(false);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onDown);
+    };
+  }, [exportOpen]);
+
   const refreshHealth = useCallback(async () => {
     try {
-      const data = await getHealth();
-      setHealth(data);
-      setHealthError(null);
-    } catch (error) {
-      setHealth(null);
-      setHealthError(error instanceof Error ? error.message : "Backend offline");
+      await getHealth();
+      setServerOffline(false);
+    } catch {
+      setServerOffline(true);
     }
   }, []);
 
@@ -82,60 +124,181 @@ export default function App() {
       return list;
     } catch {
       return [];
+    } finally {
+      setProjectsLoading(false);
     }
   }, []);
 
-  const openProject = useCallback(
-    async (projectId: string) => {
+  const loadProject = useCallback(
+    async (
+      projectId: string,
+      options?: {
+        preferredSectionId?: string | null;
+        switchView?: boolean;
+        pushHistory?: boolean;
+      }
+    ) => {
+      setProjectLoading(true);
       try {
         const detail = await getProject(projectId);
+        const preferred = options?.preferredSectionId;
+        const resolvedSection =
+          preferred && detail.sections.some((s) => s.id === preferred)
+            ? preferred
+            : (detail.sections[0]?.id ?? null);
+
         setActiveProject(detail);
-        setSelectedSectionId(detail.sections[0]?.id ?? null);
-        setView("review");
+        setSelectedSectionId(resolvedSection);
+
+        if (options?.switchView !== false) {
+          setView("review");
+          writeUrlState(
+            {
+              view: "review",
+              draft: detail.id,
+              section: resolvedSection,
+              tab: "preview",
+            },
+            { push: options?.pushHistory }
+          );
+          setEditorTab("preview");
+        }
       } catch (error) {
         notify(
-          error instanceof Error ? error.message : "Could not load project.",
+          error instanceof Error ? error.message : "Could not load draft.",
           "error"
         );
+      } finally {
+        setProjectLoading(false);
       }
     },
     [notify]
   );
 
+  // Initial load respecting URL parameters
   useEffect(() => {
     void refreshHealth();
     void refreshLibrary();
+
     void (async () => {
       const list = await refreshProjects();
-      if (list.length > 0) {
-        try {
-          const latest = await getProject(list[0].id);
-          setActiveProject(latest);
-          setSelectedSectionId(latest.sections[0]?.id ?? null);
-        } catch {
-          // Leave workspace empty if project cannot be loaded.
-        }
+      const targetId =
+        initialUrl.draft && list.some((p) => p.id === initialUrl.draft)
+          ? initialUrl.draft
+          : list[0]?.id;
+
+      if (targetId) {
+        await loadProject(targetId, {
+          preferredSectionId: initialUrl.section,
+          switchView: false,
+        });
+      } else {
+        setProjectLoading(false);
       }
     })();
-  }, [refreshHealth, refreshLibrary, refreshProjects]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  // Keep selectedSectionId valid when activeProject changes.
+  // Keep selectedSectionId valid when activeProject changes
   useEffect(() => {
     if (!activeProject || activeProject.sections.length === 0) {
       setSelectedSectionId(null);
       return;
     }
-    const exists = activeProject.sections.some((s) => s.id === selectedSectionId);
+    const exists = activeProject.sections.some(
+      (s) => s.id === selectedSectionId
+    );
     if (!exists) {
       setSelectedSectionId(activeProject.sections[0].id);
     }
   }, [activeProject, selectedSectionId]);
 
+  // Sync browser back/forward navigation with URL state
+  useEffect(() => {
+    function handlePopState() {
+      const next = readUrlState();
+      setView(next.view);
+      setLibraryFilter(next.q);
+      setEditorTab(next.tab);
+      setNewInputTab(next.input);
+      if (next.draft && next.draft !== activeProject?.id) {
+        void loadProject(next.draft, {
+          preferredSectionId: next.section,
+          switchView: false,
+        });
+      } else if (next.section) {
+        setSelectedSectionId(next.section);
+      }
+    }
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [activeProject?.id, loadProject]);
+
+  function navigateToView(nextView: ViewKey) {
+    setView(nextView);
+    setExportOpen(false);
+    writeUrlState(
+      {
+        view: nextView,
+        draft: activeProject?.id ?? null,
+        section: selectedSectionId,
+        tab: editorTab,
+        q: libraryFilter,
+        input: newInputTab,
+      },
+      { push: true }
+    );
+  }
+
+  function handleSelectSection(sectionId: string) {
+    setSelectedSectionId(sectionId);
+    writeUrlState(
+      {
+        view: "review",
+        draft: activeProject?.id ?? null,
+        section: sectionId,
+        tab: editorTab,
+      },
+      { push: false }
+    );
+  }
+
+  function handleSelectProject(projectId: string) {
+    void loadProject(projectId, { switchView: true, pushHistory: true });
+  }
+
+  function handleEditorTabChange(tab: EditorTab) {
+    setEditorTab(tab);
+    writeUrlState({ view: "review", tab }, { push: false });
+  }
+
+  function handleLibraryFilterChange(value: string) {
+    setLibraryFilter(value);
+    writeUrlState({ view: "library", q: value }, { push: false });
+  }
+
+  function handleNewInputTabChange(tab: InputTab) {
+    setNewInputTab(tab);
+    writeUrlState({ view: "new", input: tab }, { push: false });
+  }
+
   function handleProjectCreated(project: ProjectDetail) {
+    const firstSection = project.sections[0]?.id ?? null;
     setActiveProject(project);
-    setSelectedSectionId(project.sections[0]?.id ?? null);
-    void refreshProjects();
+    setSelectedSectionId(firstSection);
+    setProjectLoading(false);
     setView("review");
+    setEditorTab("preview");
+    writeUrlState(
+      {
+        view: "review",
+        draft: project.id,
+        section: firstSection,
+        tab: "preview",
+      },
+      { push: true }
+    );
+    void refreshProjects();
   }
 
   function handleProjectUpdated(project: ProjectDetail) {
@@ -159,168 +322,136 @@ export default function App() {
   }, [refreshLibrary, refreshHealth]);
 
   return (
-    <div className="app-frame">
-      {/* Collapsible Left Navigation Rail */}
-      <aside
-        className={`sidebar ${railOpen ? "" : "collapsed"}`}
-        aria-label="Workspace navigation"
-      >
-        <div className="sidebar-head">
+    <div className="museum-app">
+      <header className="top-nav">
+        <div className="top-nav-inner">
           <button
             type="button"
-            className="brand-btn"
-            onClick={() => setView(activeProject ? "review" : "library")}
+            className="brand"
+            onClick={() => navigateToView("review")}
           >
             <span className="brand-mark" aria-hidden="true">
               H
             </span>
             <span className="brand-name">HistRag</span>
           </button>
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={() => setRailOpen(false)}
-            title="Collapse sidebar"
-            aria-label="Collapse sidebar"
-          >
-            ‹
-          </button>
-        </div>
 
-        <nav className="sidebar-scroll">
-          <div className="rail-group">
+          <nav className="nav-links" aria-label="Workspace navigation">
             <button
               type="button"
-              className={`rail-item ${view === "new" ? "active" : ""}`}
-              onClick={() => setView("new")}
+              className={`nav-btn ${view === "review" ? "active" : ""}`}
+              onClick={() => navigateToView("review")}
             >
-              <span className="rail-item-main">
-                <span aria-hidden="true">+</span>
-                <span className="rail-item-label">New draft</span>
-              </span>
+              Review
             </button>
-
             <button
               type="button"
-              className={`rail-item ${view === "library" ? "active" : ""}`}
-              onClick={() => setView("library")}
+              className={`nav-btn ${view === "new" ? "active" : ""}`}
+              onClick={() => navigateToView("new")}
             >
-              <span className="rail-item-main">
-                <span className="rail-item-label">Historical library</span>
-              </span>
-              <span className="rail-count">{totalSections}</span>
+              New draft
             </button>
-          </div>
+            <button
+              type="button"
+              className={`nav-btn ${view === "library" ? "active" : ""}`}
+              onClick={() => navigateToView("library")}
+            >
+              <span>Library</span>
+              {totalSections > 0 && (
+                <span className="nav-count">{totalSections}</span>
+              )}
+            </button>
+          </nav>
 
-          <div className="rail-group">
-            <div className="rail-group-label">Drafts</div>
-            {projects.length === 0 ? (
-              <div className="small dim" style={{ padding: "4px 8px" }}>
-                No drafts yet
-              </div>
-            ) : (
-              projects.map((p) => {
-                const isCurrentProject =
-                  view === "review" && activeProject?.id === p.id;
-                return (
-                  <div key={p.id}>
-                    <button
-                      type="button"
-                      className={`rail-item ${isCurrentProject ? "active" : ""}`}
-                      onClick={() => void openProject(p.id)}
+          <div className="top-right" ref={exportRef}>
+            {serverOffline && (
+              <span className="offline-pill" role="status">
+                Server offline
+              </span>
+            )}
+
+            {view === "review" && activeProject && (
+              <div className="pop-anchor">
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setExportOpen((v) => !v)}
+                  aria-expanded={exportOpen}
+                  aria-haspopup="menu"
+                >
+                  <span>Export</span>
+                  <ChevronIcon direction="down" />
+                </button>
+                {exportOpen && (
+                  <div className="popover" role="menu">
+                    <a
+                      className="pop-item"
+                      href={getExportUrl(activeProject.id, "md")}
+                      download
+                      role="menuitem"
+                      onClick={() => setExportOpen(false)}
                     >
-                      <span className="rail-item-main">
-                        <span className="rail-item-label">{p.title}</span>
+                      <span className="pop-item-left">
+                        <MarkdownIcon />
+                        <span>Export Markdown</span>
                       </span>
-                      <span className="rail-count">
-                        {p.approved_count}/{p.section_count}
+                      <span className="pop-item-meta">.md</span>
+                    </a>
+                    <a
+                      className="pop-item"
+                      href={getExportUrl(activeProject.id, "docx")}
+                      download
+                      role="menuitem"
+                      onClick={() => setExportOpen(false)}
+                    >
+                      <span className="pop-item-left">
+                        <WordDocIcon />
+                        <span>Export Word</span>
                       </span>
-                    </button>
-
-                    {isCurrentProject && activeProject && (
-                      <ul className="rail-sections">
-                        {activeProject.sections.map((sec, idx) => {
-                          const isSelected = sec.id === selectedSectionId;
-                          return (
-                            <li key={sec.id}>
-                              <button
-                                type="button"
-                                className={`rail-section-btn ${isSelected ? "active" : ""}`}
-                                onClick={() => setSelectedSectionId(sec.id)}
-                                title={sec.title}
-                              >
-                                <span
-                                  className={`status-dot-sm dot-${sec.status}`}
-                                />
-                                <span className="rail-section-title">
-                                  {idx + 1}. {sec.title}
-                                </span>
-                                {sec.confidence && (
-                                  <span className="rail-count">
-                                    {Math.round(sec.confidence.overall * 100)}%
-                                  </span>
-                                )}
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
+                      <span className="pop-item-meta">.docx</span>
+                    </a>
                   </div>
-                );
-              })
+                )}
+              </div>
             )}
           </div>
-        </nav>
-
-        <div
-          className="sidebar-foot"
-          title={
-            health
-              ? `Model: ${health.embedding_model} | LLM: ${health.llm_model} | Fusion: ${health.fusion}`
-              : healthError ?? "Waiting for backend on :8000"
-          }
-        >
-          <span className={`status-dot ${health ? "online" : "offline"}`} />
-          <span className="sidebar-foot-text">
-            {health
-              ? `${shortModelName(health.embedding_model)} · ${health.device.toUpperCase()}`
-              : "Backend offline"}
-          </span>
         </div>
-      </aside>
+      </header>
 
-      {/* Main Canvas Stage */}
-      <div className="main-stage">
+      <div className="gallery-stage">
         {view === "review" && (
           <ReviewWorkspace
-            railOpen={railOpen}
-            onOpenRail={() => setRailOpen(true)}
+            projects={projects}
             project={activeProject}
+            loading={projectsLoading || projectLoading}
             selectedSectionId={selectedSectionId}
-            onSelectSection={setSelectedSectionId}
+            editorMode={editorTab}
+            onEditorModeChange={handleEditorTabChange}
+            onSelectProject={handleSelectProject}
+            onSelectSection={handleSelectSection}
             onProjectUpdated={handleProjectUpdated}
             onSectionUpdated={handleSectionUpdated}
-            onNewDraftClick={() => setView("new")}
+            onNewDraftClick={() => navigateToView("new")}
             onLibraryChanged={handleLibraryChanged}
             onNotify={notify}
           />
         )}
+
         {view === "new" && (
           <NewDraftView
-            railOpen={railOpen}
-            onOpenRail={() => setRailOpen(true)}
+            mode={newInputTab}
+            onModeChange={handleNewInputTabChange}
             onProjectCreated={handleProjectCreated}
             onNotify={notify}
           />
         )}
+
         {view === "library" && (
           <LibraryView
-            railOpen={railOpen}
-            onOpenRail={() => setRailOpen(true)}
             documents={documents}
-            totalSections={totalSections}
             loading={libraryLoading}
+            filterText={libraryFilter}
+            onFilterChange={handleLibraryFilterChange}
             onRefresh={handleLibraryChanged}
             onNotify={notify}
           />
@@ -336,19 +467,14 @@ export default function App() {
           <span>{toast.message}</span>
           <button
             type="button"
-            className="toast-close"
+            className="btn btn-ghost btn-sm"
             onClick={() => setToast(null)}
             aria-label="Dismiss notification"
           >
-            Close
+            Dismiss
           </button>
         </div>
       )}
     </div>
   );
-}
-
-function shortModelName(model: string): string {
-  const parts = model.split("/");
-  return parts[parts.length - 1] || model;
 }

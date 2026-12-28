@@ -1,81 +1,95 @@
-import { type DragEvent, type FormEvent, useEffect, useRef, useState } from "react";
+import { Fragment, type FormEvent, useEffect, useState } from "react";
 import { deleteLibraryDocument, ingestDocument } from "../api";
 import {
   DOC_TYPE_LABELS,
   type DocType,
   type HistoricalDocSummary,
 } from "../types";
+import {
+  ChevronIcon,
+  CloseIcon,
+  FileDropzone,
+  SegmentedControl,
+} from "./SharedControls";
 
 const DOC_TYPES = Object.keys(DOC_TYPE_LABELS) as DocType[];
+const DOC_LIST_STEP = 15;
+
+const INPUT_OPTIONS = [
+  { value: "file", label: "Upload file" },
+  { value: "paste", label: "Paste text" },
+] as const;
 
 interface LibraryViewProps {
-  railOpen: boolean;
-  onOpenRail: () => void;
   documents: HistoricalDocSummary[];
-  totalSections: number;
   loading: boolean;
+  filterText: string;
+  onFilterChange: (value: string) => void;
   onRefresh: () => Promise<void>;
   onNotify: (message: string, tone?: "info" | "success" | "error") => void;
 }
 
 export function LibraryView({
-  railOpen,
-  onOpenRail,
   documents,
-  totalSections,
   loading,
+  filterText,
+  onFilterChange,
   onRefresh,
   onNotify,
 }: LibraryViewProps) {
-  const [filterText, setFilterText] = useState("");
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [visibleLimit, setVisibleLimit] = useState(DOC_LIST_STEP);
 
   const [mode, setMode] = useState<"file" | "paste">("file");
   const [title, setTitle] = useState("");
   const [docType, setDocType] = useState<DocType>("security_policy");
   const [text, setText] = useState("");
   const [file, setFile] = useState<File | null>(null);
-  const [dragging, setDragging] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-
   useEffect(() => {
-    if (!drawerOpen) return;
+    if (!modalOpen) return;
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setDrawerOpen(false);
+      if (e.key === "Escape") setModalOpen(false);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [drawerOpen]);
+  }, [modalOpen]);
 
-  function handleDrop(event: DragEvent<HTMLDivElement>) {
-    event.preventDefault();
-    setDragging(false);
-    const dropped = event.dataTransfer.files?.[0];
-    if (dropped) {
-      setFile(dropped);
-      setMode("file");
-      if (!title.trim()) {
-        setTitle(dropped.name.replace(/\.[^.]+$/, ""));
-      }
+  useEffect(() => {
+    setVisibleLimit(DOC_LIST_STEP);
+  }, [filterText]);
+
+  function openModal() {
+    setFormError(null);
+    setModalOpen(true);
+  }
+
+  function handleFileSelected(chosen: File | null) {
+    setFile(chosen);
+    setFormError(null);
+    if (chosen && !title.trim()) {
+      setTitle(chosen.name.replace(/\.[^.]+$/, ""));
     }
   }
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (mode === "file" && !file) {
-      onNotify("Choose a .md, .txt, .pdf, or .docx file to upload.", "error");
+      setFormError("Choose a file to upload.");
       return;
     }
     if (mode === "paste" && !text.trim()) {
-      onNotify("Paste some document text before indexing.", "error");
+      setFormError("Enter document text.");
       return;
     }
 
+    setFormError(null);
     setSubmitting(true);
     try {
       const result = await ingestDocument({
@@ -87,17 +101,13 @@ export function LibraryView({
       setTitle("");
       setText("");
       setFile(null);
-      if (fileInputRef.current) fileInputRef.current.value = "";
-      setDrawerOpen(false);
+      setModalOpen(false);
       await onRefresh();
-      onNotify(
-        `Indexed "${result.document.title}" (${result.sections_indexed} sections).`,
-        "success"
-      );
+      onNotify(`Added "${result.document.title}" to library.`, "success");
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "Could not index document.";
-      onNotify(message, "error");
+        error instanceof Error ? error.message : "Could not add document.";
+      setFormError(message);
     } finally {
       setSubmitting(false);
     }
@@ -108,15 +118,24 @@ export function LibraryView({
     try {
       await deleteLibraryDocument(doc.id);
       setConfirmDeleteId(null);
+      setExpandedId(null);
       await onRefresh();
-      onNotify(`Removed "${doc.title}" from the library.`, "success");
+      onNotify(`Deleted "${doc.title}".`, "success");
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "Could not remove document.";
+        error instanceof Error ? error.message : "Could not delete document.";
       onNotify(message, "error");
     } finally {
       setDeletingId(null);
     }
+  }
+
+  function toggleRow(docId: string) {
+    setExpandedId((prev) => {
+      const next = prev === docId ? null : docId;
+      if (next !== confirmDeleteId) setConfirmDeleteId(null);
+      return next;
+    });
   }
 
   const query = filterText.trim().toLowerCase();
@@ -131,219 +150,259 @@ export function LibraryView({
       )
     : documents;
 
+  const displayedDocs = visibleDocs.slice(0, visibleLimit);
+  const remainingCount = visibleDocs.length - displayedDocs.length;
+  const showSkeleton = loading && documents.length === 0;
+  const hasDocuments = documents.length > 0;
+
   return (
     <>
-      <header className="view-header">
-        <div className="view-header-left">
-          {!railOpen && (
+      <main className="plinth plinth-wide">
+        <div className="lib-head">
+          <h1 className="plinth-title" style={{ marginBottom: 0 }}>
+            Library
+          </h1>
+          {hasDocuments && (
             <button
               type="button"
-              className="icon-btn"
-              onClick={onOpenRail}
-              title="Open sidebar"
-              aria-label="Open sidebar"
+              className="btn btn-primary"
+              onClick={openModal}
             >
-              ☰
+              Add document
             </button>
           )}
-          <div className="breadcrumb">
-            <span className="breadcrumb-current">Historical library</span>
-            <span className="dim small tabular" style={{ marginLeft: 4 }}>
-              {documents.length} docs · {totalSections} sections
-            </span>
+        </div>
+
+        {(hasDocuments || filterText) && (
+          <div className="lib-toolbar">
+            <input
+              type="search"
+              className="input lib-search"
+              placeholder="Filter documents"
+              value={filterText}
+              onChange={(e) => onFilterChange(e.target.value)}
+              aria-label="Filter documents"
+            />
           </div>
-        </div>
+        )}
 
-        <div className="view-header-right">
-          <input
-            type="search"
-            className="search-input"
-            placeholder="Filter documents…"
-            value={filterText}
-            onChange={(e) => setFilterText(e.target.value)}
-            aria-label="Filter historical documents"
-          />
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={() => void onRefresh()}
-            disabled={loading}
+        {showSkeleton ? (
+          <div
+            className="skeleton-stack"
+            aria-busy="true"
+            aria-label="Loading library"
           >
-            {loading ? "Refreshing…" : "Refresh"}
-          </button>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => setDrawerOpen(true)}
-          >
-            + Add document
-          </button>
-        </div>
-      </header>
-
-      <main className="main-scroll">
-        {documents.length === 0 ? (
-          <div className="empty-center">
-            <h1>No historical documents indexed</h1>
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div
+                key={i}
+                className="skeleton-line"
+                style={{ width: `${55 + (i % 3) * 14}%`, height: 18 }}
+              />
+            ))}
+          </div>
+        ) : !hasDocuments ? (
+          <div className="empty-state">
+            <h1>No documents in library</h1>
             <p>
-              Add past policies, RFPs, or manuals to build your searchable
-              citation library.
+              Add past policies, proposals, or manuals to cite them when
+              drafting answers.
             </p>
-            <div style={{ marginTop: 8 }}>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => setDrawerOpen(true)}
-              >
-                + Add document
-              </button>
-            </div>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={openModal}
+            >
+              Add document
+            </button>
           </div>
         ) : visibleDocs.length === 0 ? (
-          <div className="empty-center">
+          <div className="empty-state">
             <h1>No matching documents</h1>
-            <p>No documents matched “{filterText}”.</p>
+            <p>No documents match “{filterText}”.</p>
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => onFilterChange("")}
+            >
+              Clear filter
+            </button>
           </div>
         ) : (
-          <div className="library-table-container">
-            <table className="doc-table">
+          <div className="table-wrap">
+            <table className="lib-table">
               <thead>
                 <tr>
                   <th>Title</th>
                   <th>Type</th>
-                  <th>Source</th>
-                  <th className="num">Sections</th>
-                  <th>Added</th>
-                  <th className="actions-col" />
+                  <th>Origin</th>
+                  <th style={{ width: 32 }} aria-label="Expand row" />
                 </tr>
               </thead>
               <tbody>
-                {visibleDocs.map((doc) => {
+                {displayedDocs.map((doc) => {
+                  const expanded = expandedId === doc.id;
                   const confirming = confirmDeleteId === doc.id;
                   const deleting = deletingId === doc.id;
                   return (
-                    <tr key={doc.id}>
-                      <td>
-                        <div className="doc-title-cell">{doc.title}</div>
-                        {doc.filename && (
-                          <div className="doc-filename">{doc.filename}</div>
-                        )}
-                      </td>
-                      <td>
-                        <span className="tag">
+                    <Fragment key={doc.id}>
+                      <tr
+                        className="lib-row"
+                        tabIndex={0}
+                        aria-expanded={expanded}
+                        onClick={() => toggleRow(doc.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            toggleRow(doc.id);
+                          }
+                        }}
+                      >
+                        <td className="doc-name">{doc.title}</td>
+                        <td style={{ color: "var(--muted)", whiteSpace: "nowrap" }}>
                           {DOC_TYPE_LABELS[doc.doc_type] ?? doc.doc_type}
-                        </span>
-                      </td>
-                      <td>
-                        <span
-                          className={`tag ${doc.source === "approved_draft" ? "tag-approved" : ""}`}
-                        >
+                        </td>
+                        <td style={{ color: "var(--muted)", whiteSpace: "nowrap" }}>
                           {doc.source === "approved_draft"
                             ? "Approved draft"
                             : "Imported"}
-                        </span>
-                      </td>
-                      <td className="num">{doc.section_count}</td>
-                      <td className="muted nowrap">
-                        {formatShortDate(doc.created_at)}
-                      </td>
-                      <td className="actions-col">
-                        {confirming ? (
-                          <div className="inline-confirm">
-                            <button
-                              type="button"
-                              className="btn btn-danger btn-xs"
-                              disabled={deleting}
-                              onClick={() => void handleDelete(doc)}
-                            >
-                              {deleting ? "Removing…" : "Confirm"}
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-ghost btn-xs"
-                              disabled={deleting}
-                              onClick={() => setConfirmDeleteId(null)}
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        ) : (
-                          <button
-                            type="button"
-                            className="btn btn-ghost btn-xs row-action-reveal"
-                            onClick={() => setConfirmDeleteId(doc.id)}
-                          >
-                            Delete
-                          </button>
-                        )}
-                      </td>
-                    </tr>
+                        </td>
+                        <td style={{ textAlign: "right", color: "var(--muted)" }}>
+                          <ChevronIcon direction={expanded ? "down" : "right"} />
+                        </td>
+                      </tr>
+
+                      {expanded && (
+                        <tr>
+                          <td colSpan={4} className="doc-detail-cell">
+                            <div className="doc-detail-inner">
+                              <div className="doc-detail-meta">
+                                {doc.filename && (
+                                  <span className="mono-text">{doc.filename}</span>
+                                )}
+                                <span className="mono-text">
+                                  {doc.section_count}{" "}
+                                  {doc.section_count === 1
+                                    ? "section"
+                                    : "sections"}
+                                </span>
+                              </div>
+
+                              <div className="doc-detail-actions">
+                                {confirming ? (
+                                  <>
+                                    <button
+                                      type="button"
+                                      className="btn btn-danger btn-sm"
+                                      disabled={deleting}
+                                      onClick={() => void handleDelete(doc)}
+                                    >
+                                      {deleting
+                                        ? "Deleting…"
+                                        : "Delete document"}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="btn btn-ghost btn-sm"
+                                      disabled={deleting}
+                                      onClick={() => setConfirmDeleteId(null)}
+                                    >
+                                      Cancel
+                                    </button>
+                                  </>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    className="btn btn-ghost btn-sm"
+                                    onClick={() => setConfirmDeleteId(doc.id)}
+                                  >
+                                    Delete document
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
                   );
                 })}
               </tbody>
             </table>
+
+            {remainingCount > 0 && (
+              <div style={{ marginTop: 20, textAlign: "center" }}>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setVisibleLimit((n) => n + DOC_LIST_STEP)}
+                >
+                  Show more
+                </button>
+              </div>
+            )}
           </div>
         )}
       </main>
 
-      {drawerOpen && (
+      {modalOpen && (
         <div
-          className="drawer-backdrop"
+          className="modal-backdrop"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setDrawerOpen(false);
+            if (e.target === e.currentTarget) setModalOpen(false);
           }}
           role="dialog"
           aria-modal="true"
-          aria-labelledby="add-doc-drawer-title"
+          aria-labelledby="add-doc-modal-title"
         >
-          <div className="drawer-panel">
-            <div className="drawer-head">
-              <h2 id="add-doc-drawer-title">Add historical document</h2>
+          <div className="modal">
+            <div className="modal-head">
+              <h2 id="add-doc-modal-title" className="drawer-title">
+                Add document
+              </h2>
               <button
                 type="button"
                 className="icon-btn"
-                onClick={() => setDrawerOpen(false)}
-                aria-label="Close drawer"
+                onClick={() => setModalOpen(false)}
+                aria-label="Close"
               >
-                ×
+                <CloseIcon />
               </button>
             </div>
 
-            <form className="drawer-body" onSubmit={handleSubmit}>
-              <div className="segmented" role="tablist" aria-label="Input method">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === "file"}
-                  className={mode === "file" ? "active" : ""}
-                  onClick={() => setMode("file")}
-                >
-                  Upload file
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === "paste"}
-                  className={mode === "paste" ? "active" : ""}
-                  onClick={() => setMode("paste")}
-                >
-                  Paste text
-                </button>
+            <form onSubmit={handleSubmit}>
+              <div className="field">
+                <SegmentedControl
+                  ariaLabel="Input method"
+                  options={INPUT_OPTIONS}
+                  value={mode}
+                  onChange={(next) => {
+                    setMode(next);
+                    setFormError(null);
+                  }}
+                />
               </div>
 
-              <label className="field">
-                <span>Document title</span>
+              <div className="field">
+                <label htmlFor="lib-doc-title" className="field-label">
+                  Title
+                </label>
                 <input
+                  id="lib-doc-title"
                   type="text"
-                  placeholder="e.g. Incident Response Policy 2025"
+                  className="input"
+                  placeholder="Incident Response Policy 2025"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                 />
-              </label>
+              </div>
 
-              <label className="field">
-                <span>Document type</span>
+              <div className="field">
+                <label htmlFor="lib-doc-type" className="field-label">
+                  Type
+                </label>
                 <select
+                  id="lib-doc-type"
+                  className="select"
                   value={docType}
                   onChange={(e) => setDocType(e.target.value as DocType)}
                 >
@@ -353,75 +412,45 @@ export function LibraryView({
                     </option>
                   ))}
                 </select>
-              </label>
+              </div>
 
               {mode === "file" ? (
-                <div
-                  className={`dropzone ${dragging ? "dragging" : ""} ${file ? "has-file" : ""}`}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setDragging(true);
-                  }}
-                  onDragLeave={() => setDragging(false)}
-                  onDrop={handleDrop}
-                  onClick={() => fileInputRef.current?.click()}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      fileInputRef.current?.click();
-                    }
-                  }}
-                >
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept=".md,.txt,.pdf,.docx"
-                    hidden
+                <FileDropzone
+                  id="lib-doc-file"
+                  label="File"
+                  file={file}
+                  error={formError}
+                  onFileChange={handleFileSelected}
+                />
+              ) : (
+                <div className="field">
+                  <label htmlFor="lib-doc-text" className="field-label">
+                    Document text
+                  </label>
+                  <textarea
+                    id="lib-doc-text"
+                    className="textarea"
+                    rows={8}
+                    placeholder="Paste document text"
+                    value={text}
                     onChange={(e) => {
-                      const chosen = e.target.files?.[0] ?? null;
-                      setFile(chosen);
-                      if (chosen && !title.trim()) {
-                        setTitle(chosen.name.replace(/\.[^.]+$/, ""));
-                      }
+                      setText(e.target.value);
+                      if (formError) setFormError(null);
                     }}
                   />
-                  {file ? (
-                    <>
-                      <strong>{file.name}</strong>
-                      <span className="muted small">
-                        {(file.size / 1024).toFixed(1)} KB — click to replace
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <strong>Drop a file or click to browse</strong>
-                      <span className="muted small">
-                        Markdown (.md), text (.txt), PDF (.pdf), Word (.docx)
-                      </span>
-                    </>
+                  {formError && (
+                    <div className="field-error" role="alert">
+                      {formError}
+                    </div>
                   )}
                 </div>
-              ) : (
-                <label className="field">
-                  <span>Document text</span>
-                  <textarea
-                    rows={10}
-                    placeholder={
-                      "## Data encryption\nAll customer data is encrypted at rest using AES-256…"
-                    }
-                    value={text}
-                    onChange={(e) => setText(e.target.value)}
-                  />
-                </label>
               )}
 
-              <div className="row-between" style={{ marginTop: "auto", paddingTop: 12 }}>
+              <div className="form-foot">
                 <button
                   type="button"
                   className="btn btn-ghost"
-                  onClick={() => setDrawerOpen(false)}
+                  onClick={() => setModalOpen(false)}
                 >
                   Cancel
                 </button>
@@ -430,7 +459,7 @@ export function LibraryView({
                   className="btn btn-primary"
                   disabled={submitting}
                 >
-                  {submitting ? "Indexing…" : "Index document"}
+                  {submitting ? "Adding…" : "Add document"}
                 </button>
               </div>
             </form>
@@ -439,14 +468,4 @@ export function LibraryView({
       )}
     </>
   );
-}
-
-function formatShortDate(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
 }
